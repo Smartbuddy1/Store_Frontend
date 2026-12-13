@@ -164,7 +164,7 @@ const StockOut = () => {
   useEffect(() => {
     let active = true;
     fetchMasters();
-    api.staff.getAll().then(staff => {
+    api.staff.getAssignable().then(staff => {
       if (active) setStaffList(staff);
     }).catch(error => console.error('Failed to fetch staff:', error));
     return () => { active = false; };
@@ -244,6 +244,7 @@ const StockOut = () => {
       }
 
       await fetchData();
+      await fetchMasters();
 
       // Reset form fields
       setEditingId(null);
@@ -277,6 +278,7 @@ const StockOut = () => {
       try {
         await api.stockOut.delete(id);
         await fetchData();
+        await fetchMasters();
       } catch (err) {
         alert('Delete failed: ' + err.message);
       }
@@ -348,6 +350,7 @@ const StockOut = () => {
 
       toast.success(`Successfully recorded return of ${returnQty} ${entry.unit || 'units'}`);
       await fetchData(); // Refresh the list from the server
+      await fetchMasters();
     } catch (err) {
       toast.error('Failed to process return: ' + err.message);
     }
@@ -367,10 +370,11 @@ const StockOut = () => {
 
   const handleExportPDF = async () => {
     const data = await fetchAllFilteredData();
-    const tableColumn = ["DATE & TIME", "ITEM CODE", "ITEM NAME", "CATEGORY", "HANDOVER TO", "QUANTITY"];
+    const tableColumn = ["DATE & TIME", "ITEM CODE", "ITEM NAME", "CATEGORY", "HANDOVER TO", "QUANTITY DISPATCHED", "CURRENT STOCK"];
     const tableRows = [];
     data.forEach(item => {
-      tableRows.push([`${item.date} ${formatTime12h(item.time)}`.trimEnd(), item.itemCode, item.itemName, item.category, item.handoverTo, item.quantity]);
+      tableRows.push([`${item.date} ${formatTime12h(item.time)}`.trimEnd(), item.itemCode, item.itemName, item.category,
+        item.handoverTo, item.quantity, currentStockMap[item.itemCode] ?? 0]);
     });
     await exportToPDF("Stock Out Report", tableColumn, tableRows, "stock_out.pdf");
   };
@@ -383,7 +387,8 @@ const StockOut = () => {
       "ITEM NAME": item.itemName,
       "CATEGORY": item.category,
       "HANDOVER TO": item.handoverTo,
-      "QUANTITY": item.quantity
+      "QUANTITY DISPATCHED": item.quantity,
+      "CURRENT STOCK": currentStockMap[item.itemCode] ?? 0
     }));
     exportToExcel(excelData, "StockOut", "stock_out.xlsx");
   };
@@ -896,7 +901,8 @@ const StockOut = () => {
           const currentRecords = stockEntries;
           return (
             <>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <div className="stock-out-table-scroll">
+              <table style={{ width: '100%', minWidth: '1120px', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid #e2e8f0' }}>
                     <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
@@ -922,6 +928,9 @@ const StockOut = () => {
                     </th>
                     <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px', textAlign: 'right' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'flex-end' }}>{t('QUANTITY DISPATCHED')}</div>
+                    </th>
+                    <th title={t('Available stock after all recorded movements')} style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px', textAlign: 'right' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'flex-end' }}>{t('CURRENT STOCK')}</div>
                     </th>
                     <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px', textAlign: 'center' }}>
                       {t('ACTION')}
@@ -989,6 +998,9 @@ const StockOut = () => {
                           )}
                         </div>
                       </td>
+                      <td style={{ padding: '1.25rem 1rem', textAlign: 'right', whiteSpace: 'nowrap', color: 'var(--slate-700)', fontWeight: '700' }}>
+                        {currentStockMap[entry.itemCode] ?? 0} {entry.unit}
+                      </td>
                       <td style={{ padding: '1.25rem 1rem', textAlign: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
                           <button onClick={() => setViewingItem(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}><Eye size={16} /></button>
@@ -1006,20 +1018,21 @@ const StockOut = () => {
                   ))}
                   {stockEntries.length === 0 && !loading && (
                     <tr>
-                      <td colSpan="9" style={{ padding: '2rem', textAlign: 'center', color: 'var(--slate-400)' }}>
+                      <td colSpan="10" style={{ padding: '2rem', textAlign: 'center', color: 'var(--slate-400)' }}>
                         No stock out entries match the current filters.
                       </td>
                     </tr>
                   )}
                   {loading && (
                     <tr>
-                      <td colSpan="9" style={{ padding: '2rem', textAlign: 'center', color: 'var(--slate-500)' }}>
+                      <td colSpan="10" style={{ padding: '2rem', textAlign: 'center', color: 'var(--slate-500)' }}>
                         Loading records...
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
+              </div>
 
               {/* Pagination UI */}
               <div style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>

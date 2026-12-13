@@ -1,21 +1,22 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import Layout from './components/Layout';
 import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import ItemMaster from './pages/ItemMaster';
-import StockIn from './pages/StockIn';
-import StockOut from './pages/StockOut';
-import SiteOut from './pages/SiteOut';
-import CurrentStock from './pages/CurrentStock';
-import Masters from './pages/Masters';
-import Tools from './pages/Tools';
-import Alerts from './pages/Alerts';
-import SiteDispatch from './pages/SiteDispatch';
-import KitsMaster from './pages/KitsMaster';
-import Requisition from './pages/Requisition';
+
+const Layout = lazy(() => import('./components/Layout'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const ItemMaster = lazy(() => import('./pages/ItemMaster'));
+const StockIn = lazy(() => import('./pages/StockIn'));
+const StockOut = lazy(() => import('./pages/StockOut'));
+const SiteOut = lazy(() => import('./pages/SiteOut'));
+const CurrentStock = lazy(() => import('./pages/CurrentStock'));
+const Masters = lazy(() => import('./pages/Masters'));
+const Tools = lazy(() => import('./pages/Tools'));
+const Alerts = lazy(() => import('./pages/Alerts'));
+const SiteDispatch = lazy(() => import('./pages/SiteDispatch'));
+const KitsMaster = lazy(() => import('./pages/KitsMaster'));
+const Requisition = lazy(() => import('./pages/Requisition'));
 
 // Optional: Protected Route Wrapper if you want to keep authentication logic
 const ProtectedRoute = ({ children }) => {
@@ -38,7 +39,9 @@ function App() {
           {/* Protected Layout Routes */}
           <Route path="/" element={
             <ProtectedRoute>
-              <Layout />
+              <Suspense fallback={<p role="status">Loading…</p>}>
+                <Layout />
+              </Suspense>
             </ProtectedRoute>
           }>
             {/* Redirect / to /dashboard */}

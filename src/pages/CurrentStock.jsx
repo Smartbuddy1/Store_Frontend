@@ -73,13 +73,13 @@ const CurrentStock = () => {
   const currentRecords = filteredData.slice(indexOfFirst, indexOfLast);
 
   const handleExportPDF = async () => {
-    const tableColumn = ["ITEM CODE", "ITEM NAME", "CATEGORY", "TOTAL IN", "TOTAL OUT", "CURRENT STOCK", "STATUS"];
+    const tableColumn = ["ITEM CODE", "ITEM NAME", "CATEGORY", "TOTAL IN", "TOTAL OUT", "MIN STOCK", "CURRENT STOCK", "STATUS"];
     const tableRows = [];
     filteredData.forEach(item => {
       let status = 'Good';
       if (item.currentQty <= 0) status = 'Empty';
       else if (item.currentQty <= item.minStock) status = 'Low';
-      tableRows.push([item.code, item.name, item.category, item.totalIn, item.totalOut, item.currentQty, status]);
+      tableRows.push([item.code, item.name, item.category, item.totalIn, item.totalOut, item.minStock, item.currentQty, status]);
     });
     await exportToPDF("Current Stock Report", tableColumn, tableRows, "current_stock.pdf");
   };
@@ -103,6 +103,7 @@ const CurrentStock = () => {
         "CATEGORY": item.category,
         "TOTAL IN": item.totalIn,
         "TOTAL OUT": item.totalOut,
+        "MIN STOCK": item.minStock,
         "CURRENT STOCK": item.currentQty,
         "STATUS": status
       };

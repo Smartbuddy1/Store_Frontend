@@ -174,6 +174,7 @@ const StockIn = () => {
         category: entry.category,
         quantity: entry.quantity,
         source: entry.source,
+        receivedFrom: entry.receivedFrom,
         supplierId: entry.supplierId,
         supplierName: entry.supplierName,
         unit: entry.item?.unit || itemsMaster[entry.itemCode]?.unit || 'Nos',
@@ -198,8 +199,10 @@ const StockIn = () => {
     let active = true;
     let supplierRequest = 0;
     fetchMasters();
-    api.staff.getAll().then(staff => {
-      if (active) setStaffList(staff);
+    api.staff.getAssignable().then(staff => {
+      if (!active) return;
+      setStaffList(staff);
+      setNewSource(current => staff.some(person => person.name === current) ? current : '');
     }).catch(error => console.error('Failed to fetch staff:', error));
     const refreshSuppliers = () => {
       const request = ++supplierRequest;
@@ -229,7 +232,7 @@ const StockIn = () => {
   const [newItemName, setNewItemName] = useState('');
   const [newCategory, setNewCategory] = useState('');
   const [newQuantity, setNewQuantity] = useState('');
-  const [newSource, setNewSource] = useState(localStorage.getItem('lastReceivedFrom') || 'mr. suhas bachhav');
+  const [newSource, setNewSource] = useState('');
   const [newSupplier, setNewSupplier] = useState(null);
   const [newSubUnit, setNewSubUnit] = useState('Nos');
   const [editingId, setEditingId] = useState(null);
@@ -356,6 +359,11 @@ const StockIn = () => {
       alert(t('Please fill all mandatory fields.'));
       return;
     }
+    if (!staffList.some(person => person.name === newSource)) {
+      alert(t('Select a staff member or worker assigned to a current position.'));
+      setNewSource('');
+      return;
+    }
 
     try {
       let finalQty = parseFloat(newQuantity);
@@ -391,8 +399,6 @@ const StockIn = () => {
       setNewQuantity('');
       setNewSupplier(null);
 
-      localStorage.setItem('lastReceivedFrom', newSource);
-
       setIsModalOpen(false);
       toast.success('Successfully Stocked In!');
     } catch (err) {
@@ -408,7 +414,7 @@ const StockIn = () => {
     setNewItemName(entry.itemName);
     setNewCategory(entry.category);
     setNewQuantity(entry.quantity.toString());
-    setNewSource(entry.source);
+    setNewSource(staffList.some(person => person.name === entry.source) ? entry.source : '');
     setNewSupplier(entry.supplierId ? { id: entry.supplierId, name: entry.supplierName } : null);
     setIsModalOpen(true);
   };
@@ -440,7 +446,7 @@ const StockIn = () => {
     setNewItemName('');
     setNewCategory('');
     setNewQuantity('');
-    setNewSource('Supplier');
+    setNewSource('');
     setNewSupplier(null);
     setIsModalOpen(true);
   };
@@ -454,7 +460,7 @@ const StockIn = () => {
     setNewItemName('');
     setNewCategory('');
     setNewQuantity('');
-    setNewSource('mr. suhas bachhav');
+    setNewSource('');
     setNewSupplier(null);
     setIsModalOpen(false);
   };
@@ -483,12 +489,12 @@ const StockIn = () => {
 
   const handleExportPDF = async () => {
     const data = await fetchAllFilteredData();
-    const tableColumn = ["DATE & TIME", "ITEM CODE", "ITEM NAME", "CATEGORY", "SOURCE", "SUPPLIER NAME", "QUANTITY"];
+    const tableColumn = ["DATE & TIME", "ITEM CODE", "ITEM NAME", "CATEGORY", "RECEIVED FROM", "SUPPLIER NAME", "QUANTITY"];
     const tableRows = [];
     data.forEach(item => {
       tableRows.push([
         `${item.date} ${formatTime12h(item.time)}`.trimEnd(), item.itemCode, item.itemName, item.category,
-        item.source, item.supplierName ?? '', item.quantity
+        (item.isSiteOutReturn ? item.receivedFrom : item.source) ?? '', item.supplierName ?? '', item.quantity
       ]);
     });
     await exportToPDF("Stock In Report", tableColumn, tableRows, "stock_in.pdf");
@@ -501,7 +507,7 @@ const StockIn = () => {
       "ITEM CODE": item.itemCode,
       "ITEM NAME": item.itemName,
       "CATEGORY": item.category,
-      "SOURCE": item.source,
+      "RECEIVED FROM": (item.isSiteOutReturn ? item.receivedFrom : item.source) ?? '',
       "SUPPLIER NAME": item.supplierName ?? '',
       "QUANTITY": item.quantity
     }));
@@ -511,7 +517,6 @@ const StockIn = () => {
   const sourceOptions = staffList.map(person => (
     <option key={person.id} value={person.name} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{person.name}</option>
   ));
-  const savedSourceIsMissing = newSource && !staffList.some(person => person.name === newSource);
 
   return (
     <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
@@ -717,7 +722,7 @@ const StockIn = () => {
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Received From')}<RequiredMark /></label>
             <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
               <select className="stock-person-select" value={newSource} onChange={(e) => setNewSource(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
-                {savedSourceIsMissing && <option value={newSource}>{newSource}</option>}
+                <option value="">{t('Select staff or worker')}</option>
                 {sourceOptions}
               </select>
             </div>
@@ -757,7 +762,7 @@ const StockIn = () => {
                 setNewItemName('');
                 setNewCategory('');
                 setNewQuantity('');
-                setNewSource('mr. suhas bachhav');
+                setNewSource('');
                 setNewSupplier(null);
               }}
               style={{
@@ -869,7 +874,7 @@ const StockIn = () => {
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Received From')}<RequiredMark /></label>
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
                   <select className="stock-person-select" value={newSource} onChange={(e) => setNewSource(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
-                    {savedSourceIsMissing && <option value={newSource}>{newSource}</option>}
+                    <option value="">{t('Select staff or worker')}</option>
                     {sourceOptions}
                   </select>
                 </div>
@@ -1137,7 +1142,7 @@ const StockIn = () => {
                         {entry.unit}
                       </td>
                       <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>
-                        {entry.source}
+                        {(entry.isSiteOutReturn ? entry.receivedFrom : entry.source) || '—'}
                       </td>
                       <td className="stock-in-supplier-cell">{entry.supplierName ?? '—'}</td>
                       <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
@@ -1257,7 +1262,9 @@ const StockIn = () => {
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Received From:</span>
-                <span style={{ color: 'var(--slate-900)' }}>{viewingItem.source}</span>
+                <span style={{ color: 'var(--slate-900)' }}>
+                  {(viewingItem.isSiteOutReturn ? viewingItem.receivedFrom : viewingItem.source) || '—'}
+                </span>
               </div>
               {viewingItem.supplierName && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>

@@ -4,10 +4,8 @@ const getBaseUrl = () => {
     // In production, always use the defined API URL to prevent Mixed Content errors over HTTPS
     return import.meta.env.VITE_API_URL || '/api';
   }
-  // During local dev, dynamically use the host so network devices can connect
-  const host = window.location.hostname;
-  const apiHost = host === 'localhost' ? '127.0.0.1' : host;
-  return `http://${apiHost}:5001/api`;
+  // Keep LAN clients on the Vite origin and forward API requests through its proxy.
+  return '/api';
 };
 
 const BASE_URL = getBaseUrl();
@@ -115,6 +113,7 @@ const api = {
   // ========================
   staff: {
     getAll: () => fetchWithCache(`${BASE_URL}/staff`, { headers: getAuthHeaders(), cache: 'no-store' }, 0),
+    getAssignable: () => fetchWithCache(`${BASE_URL}/staff?assignedOnly=true`, { headers: getAuthHeaders(), cache: 'no-store' }, 0),
     getRoles: () => fetchWithCache(`${BASE_URL}/staff/roles`, { headers: getAuthHeaders(), cache: 'no-store' }, 0),
     createRole: (name) => apiFetch(`${BASE_URL}/staff/roles`, {
       method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ name })
@@ -177,7 +176,7 @@ const api = {
     },
     getAllPaginated: (params = {}) => {
       const query = new URLSearchParams(params).toString();
-      return fetchWithCache(`${BASE_URL}/stock-in/paginated${query ? `?${query}` : ''}`, { headers: getAuthHeaders() }, 30000);
+      return fetchWithCache(`${BASE_URL}/stock-in/paginated${query ? `?${query}` : ''}`, { headers: getAuthHeaders() }, 0);
     },
     create: (body) => apiFetch(`${BASE_URL}/stock-in`, {
       method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
@@ -217,10 +216,25 @@ const api = {
     create: (body) => apiFetch(`${BASE_URL}/site-out`, {
       method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(handleResponse),
+    createBatch: (body) => apiFetch(`${BASE_URL}/site-out/batch`, {
+      method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
     update: (id, body) => apiFetch(`${BASE_URL}/site-out/${id}`, {
       method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(handleResponse),
     delete: id => apiFetch(`${BASE_URL}/site-out/${id}`, {
+      method: 'DELETE', headers: getAuthHeaders()
+    }).then(handleResponse),
+    createStandaloneReturn: body => apiFetch(`${BASE_URL}/site-out/returns`, {
+      method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
+    createReturnsBatch: body => apiFetch(`${BASE_URL}/site-out/returns/batch`, {
+      method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
+    updateReturn: (returnId, body) => apiFetch(`${BASE_URL}/site-out/returns/${returnId}`, {
+      method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
+    deleteReturn: returnId => apiFetch(`${BASE_URL}/site-out/returns/${returnId}`, {
       method: 'DELETE', headers: getAuthHeaders()
     }).then(handleResponse),
     createReturn: (id, body) => apiFetch(`${BASE_URL}/site-out/${id}/returns`, {

@@ -63,7 +63,7 @@ const Tools = () => {
     try {
       const [tools, staff, logs] = await Promise.all([
         api.tools.getAllTools(),
-        api.staff.getAll(),
+        api.staff.getAssignable(),
         api.tools.getAllLogs()
       ]);
       setToolsMaster(tools);

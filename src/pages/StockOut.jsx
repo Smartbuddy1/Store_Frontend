@@ -1,3 +1,4 @@
+import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -546,11 +547,11 @@ const StockOut = () => {
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Handover To')}<RequiredMark /></label>
             <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
               <Users size={18} color='var(--text-secondary)' />
-              <select className="stock-person-select" value={newHandoverTo} onChange={(e) => setNewHandoverTo(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
+              <SearchableSelect aria-label={t("Handover To")} className="stock-person-select" value={newHandoverTo} onValueChange={nextValue => setNewHandoverTo(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                 <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>-- Select --</option>
                 {savedHandoverIsMissing && <option value={newHandoverTo}>{newHandoverTo}</option>}
                 {handoverOptions}
-              </select>
+              </SearchableSelect>
             </div>
           </div>
 
@@ -704,11 +705,11 @@ const StockOut = () => {
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Handover To')}<RequiredMark /></label>
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
                   <Users size={18} color='var(--text-secondary)' />
-                  <select className="stock-person-select" value={newHandoverTo} onChange={(e) => setNewHandoverTo(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
+                  <SearchableSelect aria-label={t("Handover To")} className="stock-person-select" value={newHandoverTo} onValueChange={nextValue => setNewHandoverTo(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                     <option value="">-- Select --</option>
                     {savedHandoverIsMissing && <option value={newHandoverTo}>{newHandoverTo}</option>}
                     {handoverOptions}
-                  </select>
+                  </SearchableSelect>
                 </div>
               </div>
 
@@ -806,9 +807,9 @@ const StockOut = () => {
           ))}
         </select>
 
-        <select
+        <SearchableSelect aria-label={t("Filter by handover to")}
           value={selectedHandover}
-          onChange={(e) => { setSelectedHandover(e.target.value); setCurrentPage(1); }}
+          onValueChange={nextValue => { setSelectedHandover(nextValue); setCurrentPage(1); }}
           style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', minWidth: '150px', cursor: 'pointer' }}
         >
           <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>All Staff/Helpers</option>
@@ -819,7 +820,7 @@ const StockOut = () => {
           ])].filter(Boolean).sort().map(person => (
             <option key={person} value={person} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{person}</option>
           ))}
-        </select>
+        </SearchableSelect>
       </div>
 
       <div style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '2rem', padding: '1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>

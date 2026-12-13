@@ -1,3 +1,4 @@
+import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -16,15 +17,15 @@ const SupplierSelect = ({ id, suppliers, status, selection, onSelect }) => {
   return (
     <div>
       <label className="form-label" htmlFor={id}>{t('Supplier Name')}</label>
-      <select id={id} className="form-input stock-person-select" value={selection?.id ?? ''}
-        onChange={event => onSelect(suppliers.find(supplier => supplier.id === event.target.value) ?? null)}
+      <SearchableSelect id={id} className="form-input stock-person-select" value={selection?.id ?? ''}
+        onValueChange={nextValue => onSelect(suppliers.find(supplier => supplier.id === nextValue) ?? null)}
         disabled={status !== 'ready' || (suppliers.length === 0 && !selection)}>
         <option value="">{t(placeholder)}</option>
         {selection && !suppliers.some(supplier => supplier.id === selection.id) && (
           <option value={selection.id}>{selection.name}</option>
         )}
         {suppliers.map(supplier => <option key={supplier.id} value={supplier.id}>{supplier.name}</option>)}
-      </select>
+      </SearchableSelect>
     </div>
   );
 };
@@ -721,10 +722,10 @@ const StockIn = () => {
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Received From')}<RequiredMark /></label>
             <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
-              <select className="stock-person-select" value={newSource} onChange={(e) => setNewSource(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
+              <SearchableSelect aria-label={t("Received From")} className="stock-person-select" value={newSource} onValueChange={nextValue => setNewSource(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                 <option value="">{t('Select staff or worker')}</option>
                 {sourceOptions}
-              </select>
+              </SearchableSelect>
             </div>
           </div>
 
@@ -873,10 +874,10 @@ const StockIn = () => {
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Received From')}<RequiredMark /></label>
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
-                  <select className="stock-person-select" value={newSource} onChange={(e) => setNewSource(e.target.value)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
+                  <SearchableSelect aria-label={t("Received From")} className="stock-person-select" value={newSource} onValueChange={nextValue => setNewSource(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                     <option value="">{t('Select staff or worker')}</option>
                     {sourceOptions}
-                  </select>
+                  </SearchableSelect>
                 </div>
               </div>
 
@@ -974,9 +975,9 @@ const StockIn = () => {
           ))}
         </select>
 
-        <select
+        <SearchableSelect aria-label={t("Filter by received from")}
           value={selectedSource}
-          onChange={(e) => { setSelectedSource(e.target.value); setCurrentPage(1); }}
+          onValueChange={nextValue => { setSelectedSource(nextValue); setCurrentPage(1); }}
           style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', minWidth: '150px', cursor: 'pointer' }}
         >
           <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>All Sources</option>
@@ -987,7 +988,7 @@ const StockIn = () => {
           ])].filter(Boolean).sort().map(src => (
             <option key={src} value={src} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{src}</option>
           ))}
-        </select>
+        </SearchableSelect>
       </div>
 
       <div style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '2rem', padding: '1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>

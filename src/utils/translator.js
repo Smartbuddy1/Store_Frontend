@@ -18,6 +18,13 @@ export const t = (key) => {
   if (lang === 'en') return key;
 
   const dict = {
+    'Search name...': 'नाव शोधा...',
+    'Select Name': 'नाव निवडा',
+    'All Names': 'सर्व नावे',
+    'Search tool name or code...': 'साधनाचे नाव किंवा कोड शोधा...',
+    'No matching names': 'जुळणारे नाव सापडले नाही',
+    'Filter by received from': 'माल कोणाकडून मिळाला त्यानुसार शोधा',
+    'Filter by handover to': 'माल कोणाला दिला त्यानुसार शोधा',
     // Layout & Navigation
     'Dashboard': 'डॅशबोर्ड',
     'Item Master': 'वस्तूंची यादी',

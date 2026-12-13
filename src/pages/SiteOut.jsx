@@ -1,3 +1,4 @@
+import SearchableSelect from '../components/SearchableSelect';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import RequiredMark from '../components/RequiredMark';
 import { Check, ClipboardList, Download, Edit, Eye, FileSpreadsheet, FileText, Hash, Package, RotateCcw, Search, Tag, Trash2 } from 'lucide-react';
@@ -759,13 +760,13 @@ const SiteOut = () => {
             </div>}
             <div className="form-group">
               <label className="form-label" htmlFor="site-out-staff">{t('Handover To')}<RequiredMark /></label>
-              <select id="site-out-staff" className="form-input stock-person-select" value={formValues.staffId ?? 'recorded'}
-                onChange={event => updateDispatch('staffId', event.target.value === 'recorded' ? null : event.target.value)}
+              <SearchableSelect id="site-out-staff" className="form-input stock-person-select" value={formValues.staffId ?? 'recorded'}
+                onValueChange={nextValue => updateDispatch('staffId', nextValue === 'recorded' ? null : nextValue)}
                 disabled={!canSelectStaff || saving} required>
                 <option value="">{t(staffPlaceholder)}</option>
                 {recordedHandover && <option value="recorded">{recordedHandover}</option>}
                 {staff.map(person => <option key={person.id} value={person.id}>{person.name}{person.type && ` (${person.type})`}</option>)}
-              </select>
+              </SearchableSelect>
             </div>
           </div>
           {edit?.returns.length > 0 && (
@@ -883,12 +884,12 @@ const SiteOut = () => {
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="site-return-received-from">{t('Received From')}<RequiredMark /></label>
-              <select id="site-return-received-from" className="form-input stock-person-select" value={returnForm.staffId}
-                onChange={event => setReturnForm(previous => ({ ...previous, staffId: event.target.value }))}
+              <SearchableSelect id="site-return-received-from" className="form-input stock-person-select" value={returnForm.staffId}
+                onValueChange={nextValue => setReturnForm(previous => ({ ...previous, staffId: nextValue }))}
                 disabled={staffStatus !== 'ready' || returnSaving} required>
                 <option value="">{t(staffPlaceholder)}</option>
                 {staff.map(person => <option key={person.id} value={person.id}>{person.name}{person.type && ` (${person.type})`}</option>)}
-              </select>
+              </SearchableSelect>
             </div>
             <ReturnCondition id="site-return-condition" value={returnForm.condition}
               onChange={condition => setReturnForm(previous => ({ ...previous, condition }))} />
@@ -934,11 +935,11 @@ const SiteOut = () => {
               <option value="">{t('All Categories')}</option>
               {returnCategories.map(category => <option key={category} value={category}>{category}</option>)}
             </select>
-            <select className="form-input stock-person-select" aria-label={t('All Staff/Helpers')} value={returnQuery.receivedFrom}
-              onChange={event => setReturnQuery(previous => ({ ...previous, receivedFrom: event.target.value }))}>
+            <SearchableSelect className="form-input stock-person-select" aria-label={t('All Staff/Helpers')} value={returnQuery.receivedFrom}
+              onValueChange={nextValue => setReturnQuery(previous => ({ ...previous, receivedFrom: nextValue }))}>
               <option value="">{t('All Staff/Helpers')}</option>
               {receivedFromOptions.map(name => <option key={name} value={name}>{name}</option>)}
-            </select>
+            </SearchableSelect>
           </div>
           <div className="site-out-date-filters">
             <fieldset>
@@ -1034,11 +1035,11 @@ const SiteOut = () => {
             <option value="">{t('All Categories')}</option>
             {categories.map(category => <option key={category} value={category}>{category}</option>)}
           </select>
-          <select className="form-input stock-person-select" aria-label={t('All Staff/Helpers')} value={query.handover_to}
-            onChange={event => updateFilter('handover_to', event.target.value)}>
+          <SearchableSelect className="form-input stock-person-select" aria-label={t('All Staff/Helpers')} value={query.handover_to}
+            onValueChange={nextValue => updateFilter('handover_to', nextValue)}>
             <option value="">{t('All Staff/Helpers')}</option>
             {handoverNames.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>
+          </SearchableSelect>
         </div>
         <div className="site-out-date-filters">
           <fieldset>
@@ -1195,15 +1196,15 @@ const SiteOut = () => {
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="site-return-record-edit-person">{t('Received From')}<RequiredMark /></label>
-                  <select id="site-return-record-edit-person" className="form-input stock-person-select"
+                  <SearchableSelect id="site-return-record-edit-person" className="form-input stock-person-select"
                     value={returnRecordDraft.receivedFrom}
-                    onChange={event => setReturnRecordDraft(previous => ({ ...previous, receivedFrom: event.target.value }))}
+                    onValueChange={nextValue => setReturnRecordDraft(previous => ({ ...previous, receivedFrom: nextValue }))}
                     required>
                     <option value="">{t('Select staff or helper')}</option>
                     {returnRecordDraft.receivedFrom && !staff.some(person => person.name === returnRecordDraft.receivedFrom) &&
                       <option value={returnRecordDraft.receivedFrom}>{returnRecordDraft.receivedFrom}</option>}
                     {staff.map(person => <option key={person.id} value={person.name}>{person.name}{person.type && ` (${person.type})`}</option>)}
-                  </select>
+                  </SearchableSelect>
                 </div>
                 <ReturnCondition id="site-return-record-edit-condition" value={returnRecordDraft.condition}
                   onChange={condition => setReturnRecordDraft(previous => ({ ...previous, condition }))} />

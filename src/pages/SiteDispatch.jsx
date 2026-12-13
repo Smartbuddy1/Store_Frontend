@@ -1,3 +1,4 @@
+import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
 import { Package, Plus, Send, CheckCircle, Tag, Hash, Users, Trash2, ClipboardList, Search, Download, FileSpreadsheet, Edit } from 'lucide-react';
@@ -366,12 +367,12 @@ const SiteDispatch = () => {
 
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Handover To')}<RequiredMark /></label>
-            <select value={handoverTo} onChange={(e) => setHandoverTo(e.target.value)} disabled={isGenerated} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
+            <SearchableSelect aria-label={t("Handover To")} value={handoverTo} onValueChange={nextValue => setHandoverTo(nextValue)} disabled={isGenerated} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
               <option value="">-- Select --</option>
               {staffList.map(s => (
                 <option key={s.id} value={s.name}>{s.name}</option>
               ))}
-            </select>
+            </SearchableSelect>
           </div>
         </div>
 

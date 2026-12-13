@@ -1,3 +1,4 @@
+import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark, { RequiredField } from '../components/RequiredMark';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -30,8 +31,8 @@ const Tools = () => {
   const [editingToolCode, setEditingToolCode] = useState('');
   const [editingToolName, setEditingToolName] = useState('');
 
-  // States for Helpers
-  const [helpers, setHelpers] = useState([]);
+  // People assigned to positions in Staff Master
+  const [staff, setStaff] = useState([]);
 
   // States for Tool Issuance Log
   const [toolsLog, setToolsLog] = useState([]);
@@ -67,7 +68,7 @@ const Tools = () => {
         api.tools.getAllLogs()
       ]);
       setToolsMaster(tools);
-      setHelpers(staff.filter(p => p.type !== 'Staff'));
+      setStaff(staff);
       setToolsLog(logs);
     } catch (error) {
       console.error('Failed to fetch tools data:', error);
@@ -147,7 +148,7 @@ const Tools = () => {
     }
   };
 
-  // Issue Tool to Helper
+  // Issue Tool
   const handleIssueTool = async () => {
     if (!selectedTool || !selectedHelper || !issueTime) {
       alert(t('Please fill all mandatory fields.'));
@@ -228,6 +229,9 @@ const Tools = () => {
     }
   };
 
+  const staffOptions = staff.map(person => (
+    <option key={person.id} value={person.name}>{person.name}{person.type && ` (${person.type})`}</option>
+  ));
   const filteredLogs = toolsLog.filter(log => {
     const matchesSearch = log.toolName.toLowerCase().includes(searchTerm.toLowerCase()) || log.toolCode.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesHelper = filterHelper === '' || log.helperName === filterHelper;
@@ -240,7 +244,7 @@ const Tools = () => {
   const currentRecords = filteredLogs.slice(indexOfFirst, indexOfFirst + recordsPerPage);
 
   const handleExportPDF = async () => {
-    const tableColumn = ["DATE", "TOOL CODE", "TOOL NAME", "HELPER NAME", "OUT TIME", "RETURN TIME", "STATUS"];
+    const tableColumn = ["DATE", "TOOL CODE", "TOOL NAME", "NAME", "OUT TIME", "RETURN TIME", "STATUS"];
     const tableRows = [];
     filteredLogs.forEach(log => {
       tableRows.push([log.date, log.toolCode, log.toolName, log.helperName, formatTime12h(log.issueTime), formatTime12h(log.returnTime) || 'Pending', log.status]);
@@ -253,7 +257,7 @@ const Tools = () => {
       "DATE": log.date,
       "TOOL CODE": log.toolCode,
       "TOOL NAME": log.toolName,
-      "HELPER NAME": log.helperName,
+      "NAME": log.helperName,
       "OUT TIME": formatTime12h(log.issueTime),
       "RETURN TIME": formatTime12h(log.returnTime) || 'Pending',
       "STATUS": log.status
@@ -278,22 +282,21 @@ const Tools = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--slate-600)', marginBottom: '0.4rem' }}>{t('Select Tool')}<RequiredMark /></label>
-                <select value={editToolCode} onChange={e => setEditToolCode(e.target.value)}
+                <SearchableSelect required searchPlaceholder={t('Search tool name or code...')} aria-label={t('Select Tool')} value={editToolCode} onValueChange={setEditToolCode}
                   style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
                   {toolsMaster.map(tool => (
                     <option key={tool.toolCode} value={tool.toolCode} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{tool.toolName} ({tool.toolCode})</option>
                   ))}
-                </select>
+                </SearchableSelect>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--slate-600)', marginBottom: '0.4rem' }}>{t('Select Helper')}<RequiredMark /></label>
-                <select value={editHelperName} onChange={e => setEditHelperName(e.target.value)}
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--slate-600)', marginBottom: '0.4rem' }}>{t('Select Name')}<RequiredMark /></label>
+                <SearchableSelect required aria-label={t('Select Name')} value={editHelperName} onValueChange={setEditHelperName}
                   style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
-                  {helpers.map((h, i) => (
-                    <option key={i} value={h.name} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{h.name}</option>
-                  ))}
-                </select>
+                  {editHelperName && !staff.some(person => person.name === editHelperName) && <option value={editHelperName}>{editHelperName}</option>}
+                  {staffOptions}
+                </SearchableSelect>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: editStatus?.toUpperCase() === 'RETURNED' ? '1fr 1fr' : '1fr', gap: '1rem' }}>
@@ -469,27 +472,25 @@ const Tools = () => {
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Tool')}<RequiredMark /></label>
           <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 0.5rem' }}>
             <PenTool size={18} color='var(--slate-500)' />
-            <select value={selectedTool} onChange={(e) => setSelectedTool(e.target.value)}
+            <SearchableSelect required searchPlaceholder={t('Search tool name or code...')} aria-label={t('Select Tool')} value={selectedTool} onValueChange={setSelectedTool}
               style={{ border: 'none', outline: 'none', padding: '0.65rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent' }}>
               <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>-- Select Tool --</option>
               {toolsMaster.map(tool => (
                 <option key={tool.toolCode} value={tool.toolCode} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{tool.toolName} ({tool.toolCode})</option>
               ))}
-            </select>
+            </SearchableSelect>
           </div>
         </div>
 
         <div style={{ flex: '2', minWidth: '200px' }}>
-          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Helper')}<RequiredMark /></label>
+          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Name')}<RequiredMark /></label>
           <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 0.5rem' }}>
             <Users size={18} color='var(--slate-500)' />
-            <select value={selectedHelper} onChange={(e) => setSelectedHelper(e.target.value)}
+            <SearchableSelect required aria-label={t('Select Name')} value={selectedHelper} onValueChange={setSelectedHelper}
               style={{ border: 'none', outline: 'none', padding: '0.65rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent' }}>
-              <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>-- Select Helper --</option>
-              {helpers.map((h, i) => (
-                <option key={i} value={h.name} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{h.name}</option>
-              ))}
-            </select>
+              <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{t('Select Name')}</option>
+              {staffOptions}
+            </SearchableSelect>
           </div>
         </div>
 
@@ -518,13 +519,11 @@ const Tools = () => {
             style={{ padding: '0.65rem 1rem 0.65rem 2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', width: '100%', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }} />
         </div>
 
-        <select value={filterHelper} onChange={(e) => setFilterHelper(e.target.value)}
+        <SearchableSelect aria-label={t('All Names')} value={filterHelper} onValueChange={setFilterHelper}
           style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', minWidth: '200px', cursor: 'pointer' }}>
-          <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>All Helpers</option>
-          {helpers.map((h, idx) => (
-            <option key={idx} value={h.name} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{h.name}</option>
-          ))}
-        </select>
+          <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{t('All Names')}</option>
+          {staffOptions}
+        </SearchableSelect>
 
         <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}
           style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', minWidth: '200px', cursor: 'pointer' }}>
@@ -542,7 +541,7 @@ const Tools = () => {
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('DATE')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('TOOL CODE')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('TOOL NAME')}</th>
-              <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('HELPER NAME')}</th>
+              <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('NAME')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('OUT TIME')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('RETURN TIME')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'center' }}>{t('ACTION / STATUS')}</th>

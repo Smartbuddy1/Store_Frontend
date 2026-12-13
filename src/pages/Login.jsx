@@ -70,7 +70,7 @@ const Login = () => {
       </button>
 
       {/* Centered Auth Card */}
-      <div className="auth-card" style={{ width: '100%', maxWidth: '400px', backgroundColor: theme === 'dark' ? 'var(--surface-bg)' : 'var(--surface-bg)', borderRadius: '24px', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08)', zIndex: 10, padding: '2.5rem 2rem' }}>
+      <div className="auth-card" style={{ width: '100%', maxWidth: '400px', backgroundColor: 'var(--surface-bg)', borderRadius: '24px', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08)', zIndex: 10, padding: '2.5rem 2rem' }}>
         {/* Top Header Section */}
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <img
@@ -152,7 +152,7 @@ const Login = () => {
             <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
               <a
                 href="#"
-                style={{ color: 'var(--primary-color)', fontSize: '0.85rem', fontWeight: '500', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
+                style={{ color: 'var(--primary-text)', fontSize: '0.85rem', fontWeight: '500', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
                 onClick={(e) => {
                   e.preventDefault();
                   alert("Please contact your administrator to reset your password.");

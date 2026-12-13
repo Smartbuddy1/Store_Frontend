@@ -366,7 +366,7 @@ const ItemMaster = () => {
               onChange={(e) => setNewItemName(e.target.value)}
               placeholder="e.g. CWX-VALVE- 1 inch"
               style={{
-                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                 outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box'
               }}
             />
@@ -378,7 +378,7 @@ const ItemMaster = () => {
               value={newItemCategory}
               onChange={(e) => setNewItemCategory(e.target.value)}
               style={{
-                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                 outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box', backgroundColor: 'var(--surface-bg)'
               }}
             >
@@ -395,7 +395,7 @@ const ItemMaster = () => {
               value={newUnit}
               onChange={(e) => setNewUnit(e.target.value)}
               style={{
-                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                 outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box', backgroundColor: 'var(--surface-bg)'
               }}
             >
@@ -417,7 +417,7 @@ const ItemMaster = () => {
               }}
               placeholder="e.g. 5"
               style={{
-                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                 outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box'
               }}
             />
@@ -462,7 +462,7 @@ const ItemMaster = () => {
                   {t('Upload Photo')} ({newItemPhotos.length}/4)
                 </button>
                 {showPhotoDropdown && (
-                  <div style={{ position: 'absolute', top: '100%', left: 0, marginTop: '0.5rem', backgroundColor: '#fff', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', zIndex: 10 }}>
+                  <div style={{ position: 'absolute', top: '100%', left: 0, marginTop: '0.5rem', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', zIndex: 10 }}>
                     <div
                       onClick={() => {
                         setShowPhotoDropdown(false);
@@ -517,7 +517,7 @@ const ItemMaster = () => {
             <button
               onClick={handleSaveItem}
               style={{
-                padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-color)',
+                padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)',
                 color: '#ffffff', fontWeight: '600', cursor: 'pointer'
               }}
             >
@@ -562,7 +562,7 @@ const ItemMaster = () => {
                   onChange={(e) => setEditItemName(e.target.value)}
                   placeholder="e.g. CWX-VALVE- 1 inch"
                   style={{
-                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                     outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box'
                   }}
                 />
@@ -574,7 +574,7 @@ const ItemMaster = () => {
                   value={editItemCategory}
                   onChange={(e) => setEditItemCategory(e.target.value)}
                   style={{
-                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                     outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box', backgroundColor: 'var(--surface-bg)'
                   }}
                 >
@@ -591,7 +591,7 @@ const ItemMaster = () => {
                   value={editUnit}
                   onChange={(e) => setEditUnit(e.target.value)}
                   style={{
-                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                     outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box', backgroundColor: 'var(--surface-bg)'
                   }}
                 >
@@ -614,7 +614,7 @@ const ItemMaster = () => {
                   }}
                   placeholder="e.g. 5"
                   style={{
-                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1',
+                    width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)',
                     outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box'
                   }}
                 />
@@ -658,7 +658,7 @@ const ItemMaster = () => {
                       {editItemPhotos.length > 0 ? t('Add/Change Photo') : t('Upload Photo')} ({editItemPhotos.length}/4)
                     </button>
                     {showEditPhotoDropdown && (
-                      <div style={{ position: 'absolute', top: '100%', left: 0, marginTop: '0.5rem', backgroundColor: '#fff', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', zIndex: 10 }}>
+                      <div style={{ position: 'absolute', top: '100%', left: 0, marginTop: '0.5rem', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', zIndex: 10 }}>
                         <div
                           onClick={() => {
                             setShowEditPhotoDropdown(false);
@@ -716,7 +716,7 @@ const ItemMaster = () => {
               <button
                 onClick={handleSaveEditItem}
                 style={{
-                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-color)',
+                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)',
                   color: '#ffffff', fontWeight: '600', cursor: 'pointer'
                 }}
               >
@@ -729,10 +729,10 @@ const ItemMaster = () => {
 
       {/* Export Buttons */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
-        <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+        <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <Download size={18} /> PDF
         </button>
-        <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+        <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <FileSpreadsheet size={18} /> Excel
         </button>
       </div>
@@ -792,7 +792,7 @@ const ItemMaster = () => {
       }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
-            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid #e2e8f0' }}>
+            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>{t('ITEM CODE')}</div>
               </th>
@@ -809,7 +809,7 @@ const ItemMaster = () => {
           </thead>
           <tbody>
             {currentRecords.map((item, index) => (
-              <tr key={item.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+              <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
                 <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{item.code}</td>
                 <td style={{ padding: '1.25rem 1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -838,11 +838,11 @@ const ItemMaster = () => {
                 <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: '600', fontSize: '0.95rem' }}>{item.minStock}</td>
                 <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                   <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
-                    <button onClick={() => setViewingItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}><Eye size={16} /></button>
-                    <button onClick={() => handleEditItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--slate-600)' }}><Edit size={16} /></button>
+                    <button onClick={() => setViewingItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--success-text)' }}><Eye size={16} /></button>
+                    <button onClick={() => handleEditItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--slate-600)' }}><Edit size={16} /></button>
                     <button type="button" onClick={() => handleDeleteItem(item)} disabled={deletingId !== null}
                       aria-label={`${t('Delete')} ${item.code}`} title={t('Delete')}
-                      style={{ backgroundColor: '#ef4444', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--surface-bg)' }}><Trash2 size={16} /></button>
+                      style={{ backgroundColor: 'var(--danger-button)', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}><Trash2 size={16} /></button>
                   </div>
                 </td>
               </tr>
@@ -857,7 +857,7 @@ const ItemMaster = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
               Previous
             </button>
             <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>
@@ -866,7 +866,7 @@ const ItemMaster = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages || totalPages === 0}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
               Next
             </button>
           </div>
@@ -887,7 +887,7 @@ const ItemMaster = () => {
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', overflow: 'hidden',
             display: 'flex', flexDirection: 'column', maxHeight: '90vh'
           }}>
-            <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+            <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Item Details')}</h2>
               <button
                 onClick={() => setViewingItem(null)}
@@ -897,19 +897,19 @@ const ItemMaster = () => {
               </button>
             </div>
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Code:</span>
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.code}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Name:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.name}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Category:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.category}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Unit:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.unit}</span>
               </div>
@@ -918,7 +918,7 @@ const ItemMaster = () => {
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.minStock}</span>
               </div>
               {viewingItem.photos && viewingItem.photos.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '1px solid #f1f5f9', paddingTop: '1rem', marginTop: '0.5rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '1px solid var(--divider)', paddingTop: '1rem', marginTop: '0.5rem' }}>
                   <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Photos:</span>
                   <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '10px' }}>
                     {viewingItem.photos.map((photo, idx) => (
@@ -930,11 +930,11 @@ const ItemMaster = () => {
                 </div>
               )}
             </div>
-            <div style={{ padding: '1.5rem', backgroundColor: 'var(--slate-50)', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'flex-end', flexShrink: 0 }}>
+            <div style={{ padding: '1.5rem', backgroundColor: 'var(--slate-50)', borderTop: '1px solid var(--divider)', display: 'flex', justifyContent: 'flex-end', flexShrink: 0 }}>
               <button
                 onClick={() => setViewingItem(null)}
                 style={{
-                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: 'var(--surface-bg)',
+                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--surface-bg)',
                   color: 'var(--slate-600)', fontWeight: '600', cursor: 'pointer'
                 }}
               >
@@ -960,7 +960,7 @@ const ItemMaster = () => {
               ×
             </button>
             <div style={{ position: 'relative', width: '100%', backgroundColor: 'var(--surface-bg)', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2)' }}>
-              <img src={viewingPhoto.photos[photoSlideIndex]} alt={viewingPhoto.name} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: '#f1f5f9' }} />
+              <img src={viewingPhoto.photos[photoSlideIndex]} alt={viewingPhoto.name} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: 'var(--slate-100)' }} />
 
               {viewingPhoto.photos.length > 1 && (
                 <>

@@ -400,7 +400,7 @@ const Masters = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
 
         {/* Kits Master Link Section */}
-        <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', padding: '1.5rem', backgroundColor: 'var(--surface-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden', padding: '1.5rem', backgroundColor: 'var(--surface-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', margin: '0 0 0.5rem 0', color: 'var(--slate-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Package size={22} color="#3b82f6" />
@@ -408,14 +408,14 @@ const Masters = () => {
             </h2>
             <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.95rem' }}>Define reusable sets of items (e.g. 1 Toilet = 1 Pan + 2 Pipes) for fast Site Dispatch.</p>
           </div>
-          <Link to="/kits-master" style={{ textDecoration: 'none', backgroundColor: '#3b82f6', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 'bold' }}>
+          <Link to="/kits-master" style={{ textDecoration: 'none', backgroundColor: 'var(--primary-button)', color: 'white', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 'bold' }}>
             Manage Kits
           </Link>
         </div>
 
         {/* Categories Section */}
-        <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden' }}>
-          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Tag size={20} color="#3b82f6" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 2: Category Master</h2>
           </div>
@@ -427,7 +427,7 @@ const Masters = () => {
                   placeholder="Category Name (e.g. Electrical)"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
-                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
                 />
               </RequiredField>
               <RequiredField style={{ flex: 1 }}>
@@ -436,12 +436,12 @@ const Masters = () => {
                   placeholder="Prefix (e.g. EX)"
                   value={newCatPrefix}
                   onChange={(e) => setNewCatPrefix(e.target.value)}
-                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', outline: 'none', textTransform: 'uppercase' }}
+                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', textTransform: 'uppercase' }}
                 />
               </RequiredField>
               <button
                 onClick={addCategory}
-                style={{ backgroundColor: '#3b82f6', color: 'var(--surface-bg)', border: 'none', borderRadius: '6px', padding: '0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold' }}
+                style={{ backgroundColor: 'var(--primary-button)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold' }}
               >
                 <Plus size={18} /> Add
               </button>
@@ -482,7 +482,7 @@ const Masters = () => {
               <tbody>
                 {currentCategories.map((cat, i) => {
                   return (
-                    <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={i} style={{ borderBottom: '1px solid var(--divider)' }}>
                       <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstCat + i + 1}</td>
 
                       {editingCatId === cat.id ? (
@@ -493,7 +493,7 @@ const Masters = () => {
                                 type="text"
                                 value={editCatName}
                                 onChange={(e) => setEditCatName(e.target.value)}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid var(--border-color)' }}
                               />
                             </RequiredField>
                           </td>
@@ -503,14 +503,14 @@ const Masters = () => {
                                 type="text"
                                 value={editCatPrefix}
                                 onChange={(e) => setEditCatPrefix(e.target.value.toUpperCase())}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid var(--border-color)' }}
                               />
                             </RequiredField>
                           </td>
                           <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                              <button onClick={saveEditCategory} style={{ background: '#10b981', color: 'white', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Save</button>
-                              <button onClick={() => setEditingCatId(null)} style={{ background: '#cbd5e1', color: 'var(--slate-800)', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Cancel</button>
+                              <button onClick={saveEditCategory} style={{ background: 'var(--success-button)', color: 'white', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Save</button>
+                              <button onClick={() => setEditingCatId(null)} style={{ background: 'var(--slate-300)', color: 'var(--slate-800)', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Cancel</button>
                             </div>
                           </td>
                         </>
@@ -518,7 +518,7 @@ const Masters = () => {
                         <>
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{cat.name}</td>
                           <td style={{ padding: '0.75rem 1rem' }}>
-                            <span style={{ backgroundColor: '#e0f2fe', color: '#0369a1', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.8rem' }}>
+                            <span style={{ backgroundColor: 'var(--info-bg)', color: 'var(--info-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.8rem' }}>
                               {cat.prefix}
                             </span>
                           </td>
@@ -528,10 +528,10 @@ const Masters = () => {
                                 setEditingCatId(cat.id);
                                 setEditCatName(cat.name);
                                 setEditCatPrefix(cat.prefix);
-                              }} style={{ background: 'none', border: 'none', color: '#3b82f6', cursor: 'pointer', padding: '0.25rem' }}>
+                              }} style={{ background: 'none', border: 'none', color: 'var(--primary-text)', cursor: 'pointer', padding: '0.25rem' }}>
                                 <Edit size={16} />
                               </button>
-                              <button onClick={() => deleteCategory(cat.id)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.25rem' }}>
+                              <button onClick={() => deleteCategory(cat.id)} style={{ background: 'none', border: 'none', color: 'var(--danger-text)', cursor: 'pointer', padding: '0.25rem' }}>
                                 <Trash2 size={16} />
                               </button>
                             </div>
@@ -552,7 +552,7 @@ const Masters = () => {
                 <button
                   onClick={() => setCatPage(prev => Math.max(prev - 1, 1))}
                   disabled={catPage === 1}
-                  style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: catPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: catPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                  style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: catPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: catPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                   Previous
                 </button>
                 <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>
@@ -561,7 +561,7 @@ const Masters = () => {
                 <button
                   onClick={() => setCatPage(prev => Math.min(prev + 1, totalCatPages))}
                   disabled={catPage === totalCatPages || totalCatPages === 0}
-                  style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (catPage === totalCatPages || totalCatPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (catPage === totalCatPages || totalCatPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                  style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (catPage === totalCatPages || totalCatPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (catPage === totalCatPages || totalCatPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                   Next
                 </button>
               </div>
@@ -570,8 +570,8 @@ const Masters = () => {
         </div>
 
         {/* Staff/Helpers Section */}
-        <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden' }}>
-          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Users size={20} color="#10b981" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 3: Staff & Helpers Master</h2>
           </div>
@@ -583,7 +583,7 @@ const Masters = () => {
                   placeholder="Full Name..."
                   value={newPersonName}
                   onChange={(e) => setNewPersonName(e.target.value)}
-                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
                 />
               </RequiredField>
               <RequiredField style={{ flex: 1 }}>
@@ -591,7 +591,7 @@ const Masters = () => {
                   aria-label={t('Select a role')}
                   value={newPersonType}
                   onChange={(e) => setNewPersonType(e.target.value)}
-                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', outline: 'none', backgroundColor: 'var(--surface-bg)' }}
+                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)' }}
                 >
                   <option value="" disabled>{t('Select a role')}</option>
                   {roleNames.map((r) => (
@@ -604,9 +604,9 @@ const Masters = () => {
                 onClick={openRoleManager}
                 title="Manage Staff Roles"
                 style={{
-                  backgroundColor: '#f8fafc',
-                  color: '#334155',
-                  border: '1px solid #cbd5e1',
+                  backgroundColor: 'var(--slate-50)',
+                  color: 'var(--slate-700)',
+                  border: '1px solid var(--border-color)',
                   borderRadius: '6px',
                   padding: '0 0.85rem',
                   display: 'flex',
@@ -622,7 +622,7 @@ const Masters = () => {
               </button>
               <button
                 onClick={addStaff}
-                style={{ backgroundColor: '#10b981', color: 'var(--surface-bg)', border: 'none', borderRadius: '6px', padding: '0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
+                style={{ backgroundColor: 'var(--success-button)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
               >
                 <Plus size={18} /> Add
               </button>
@@ -663,13 +663,13 @@ const Masters = () => {
               <tbody>
                 {currentStaff.map((person, i) => {
                   return (
-                    <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={i} style={{ borderBottom: '1px solid var(--divider)' }}>
                       <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstStaff + i + 1}</td>
                       <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{person.name}</td>
                       <td style={{ padding: '0.75rem 1rem' }}>
                         <span style={{
-                          backgroundColor: person.type === 'Staff' ? '#dcfce7' : person.type === 'Helper' ? '#fef3c7' : '#e0f2fe',
-                          color: person.type === 'Staff' ? '#166534' : person.type === 'Helper' ? '#b45309' : '#0369a1',
+                          backgroundColor: person.type === 'Staff' ? 'var(--success-bg)' : person.type === 'Helper' ? 'var(--warning-bg)' : 'var(--info-bg)',
+                          color: person.type === 'Staff' ? 'var(--success-text)' : person.type === 'Helper' ? 'var(--warning-text)' : 'var(--info-text)',
                           padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.8rem',
                           display: 'inline-flex', alignItems: 'center', gap: '0.25rem'
                         }}>
@@ -684,11 +684,11 @@ const Masters = () => {
                             setEditPersonName(person.name);
                             setEditPersonType(person.type);
                           }}
-                          style={{ background: 'none', border: 'none', color: '#0ea5e9', cursor: 'pointer', padding: '0.25rem', marginRight: '0.5rem' }}
+                          style={{ background: 'none', border: 'none', color: 'var(--info-text)', cursor: 'pointer', padding: '0.25rem', marginRight: '0.5rem' }}
                         >
                           <Edit size={16} />
                         </button>
-                        <button onClick={() => deleteStaff(person.id)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.25rem' }}>
+                        <button onClick={() => deleteStaff(person.id)} style={{ background: 'none', border: 'none', color: 'var(--danger-text)', cursor: 'pointer', padding: '0.25rem' }}>
                           <Trash2 size={16} />
                         </button>
                       </td>
@@ -706,7 +706,7 @@ const Masters = () => {
                 <button
                   onClick={() => setStaffPage(prev => Math.max(prev - 1, 1))}
                   disabled={staffPage === 1}
-                  style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: staffPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: staffPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                  style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: staffPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: staffPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                   Previous
                 </button>
                 <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>
@@ -715,7 +715,7 @@ const Masters = () => {
                 <button
                   onClick={() => setStaffPage(prev => Math.min(prev + 1, totalStaffPages))}
                   disabled={staffPage === totalStaffPages || totalStaffPages === 0}
-                  style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (staffPage === totalStaffPages || totalStaffPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (staffPage === totalStaffPages || totalStaffPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                  style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (staffPage === totalStaffPages || totalStaffPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (staffPage === totalStaffPages || totalStaffPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                   Next
                 </button>
               </div>
@@ -724,8 +724,8 @@ const Masters = () => {
         </div>
 
         {/* Setting 4: Units Master Section */}
-        <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden' }}>
-          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Scale size={20} color="#f59e0b" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 4: Units Master</h2>
           </div>
@@ -738,12 +738,12 @@ const Masters = () => {
                   value={newUnitName}
                   onChange={(e) => setNewUnitName(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') addUnit(); }}
-                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
                 />
               </RequiredField>
               <button
                 onClick={addUnit}
-                style={{ backgroundColor: '#f59e0b', color: 'white', border: 'none', borderRadius: '6px', padding: '0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
+                style={{ backgroundColor: 'var(--warning-button)', color: 'white', border: 'none', borderRadius: '6px', padding: '0 1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 'bold', whiteSpace: 'nowrap' }}
               >
                 <Plus size={18} /> Add
               </button>
@@ -782,7 +782,7 @@ const Masters = () => {
                 {units
                   .filter(u => (u.name || '').toLowerCase().includes(unitSearch.toLowerCase()))
                   .map((u, i) => (
-                    <tr key={u.id || i} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={u.id || i} style={{ borderBottom: '1px solid var(--divider)' }}>
                       <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{i + 1}</td>
                       {editingUnitId === u.id ? (
                         <>
@@ -797,7 +797,7 @@ const Masters = () => {
                                   if (e.key === 'Escape') setEditingUnitId(null);
                                 }}
                                 autoFocus
-                                style={{ width: '100%', maxWidth: '250px', padding: '0.4rem 0.6rem', borderRadius: '4px', border: '1px solid #cbd5e1', outline: 'none' }}
+                                style={{ width: '100%', maxWidth: '250px', padding: '0.4rem 0.6rem', borderRadius: '4px', border: '1px solid var(--border-color)', outline: 'none' }}
                               />
                             </RequiredField>
                           </td>
@@ -806,13 +806,13 @@ const Masters = () => {
                               <button
                                 onClick={saveEditUnit}
                                 disabled={isSavingUnit}
-                                style={{ background: '#10b981', color: 'white', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: isSavingUnit ? 'not-allowed' : 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}
+                                style={{ background: 'var(--success-button)', color: 'white', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: isSavingUnit ? 'not-allowed' : 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}
                               >
                                 {isSavingUnit ? 'Saving...' : 'Save'}
                               </button>
                               <button
                                 onClick={() => setEditingUnitId(null)}
-                                style={{ background: '#cbd5e1', color: 'var(--slate-800)', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}
+                                style={{ background: 'var(--slate-300)', color: 'var(--slate-800)', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}
                               >
                                 Cancel
                               </button>
@@ -822,7 +822,7 @@ const Masters = () => {
                       ) : (
                         <>
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>
-                            <span style={{ backgroundColor: '#fef3c7', color: '#b45309', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.85rem' }}>
+                            <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.85rem' }}>
                               {u.name}
                             </span>
                           </td>
@@ -830,14 +830,14 @@ const Masters = () => {
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', alignItems: 'center' }}>
                               <button
                                 onClick={() => handleOpenEditUnit(u)}
-                                style={{ background: 'none', border: 'none', color: '#3b82f6', cursor: 'pointer', padding: '0.25rem' }}
+                                style={{ background: 'none', border: 'none', color: 'var(--primary-text)', cursor: 'pointer', padding: '0.25rem' }}
                                 title="Edit Unit"
                               >
                                 <Edit size={16} />
                               </button>
                               <button
                                 onClick={() => deleteUnit(u.id, u.name)}
-                                style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.25rem' }}
+                                style={{ background: 'none', border: 'none', color: 'var(--danger-text)', cursor: 'pointer', padding: '0.25rem' }}
                                 title="Delete Unit"
                               >
                                 <Trash2 size={16} />
@@ -880,7 +880,7 @@ const Masters = () => {
                 type="text"
                 value={editPersonName}
                 onChange={(e) => setEditPersonName(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none' }}
               />
             </div>
 
@@ -890,7 +890,7 @@ const Masters = () => {
                 id="staff-edit-role"
                 value={editPersonType}
                 onChange={(e) => setEditPersonType(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', backgroundColor: 'var(--surface-bg)' }}
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)' }}
               >
                 <option value="" disabled={Boolean(currentEditType)}>{t(currentEditType ? 'Select a role' : 'Unassigned')}</option>
                 {currentEditType && !roleNames.includes(currentEditType) && <option value={currentEditType}>{currentEditType}</option>}
@@ -903,13 +903,13 @@ const Masters = () => {
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
               <button
                 onClick={() => setEditingStaffId(null)}
-                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: 'var(--surface-bg)', fontWeight: 'bold', cursor: 'pointer', color: 'var(--slate-700)' }}
+                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--surface-bg)', fontWeight: 'bold', cursor: 'pointer', color: 'var(--slate-700)' }}
               >
                 Cancel
               </button>
               <button
                 onClick={saveEditStaff}
-                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#0ea5e9', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}
+                style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--info-button)', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}
               >
                 Save Changes
               </button>

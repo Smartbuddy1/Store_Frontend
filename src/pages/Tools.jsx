@@ -320,7 +320,7 @@ const Tools = () => {
                   Cancel
                 </button>
                 <button onClick={handleSaveEdit}
-                  style={{ padding: '0.65rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  style={{ padding: '0.65rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)', color: 'white', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <Save size={16} /> Save Changes
                 </button>
               </div>
@@ -335,18 +335,18 @@ const Tools = () => {
           <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Track borrowed tools and equipment')}</p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+          <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
             <Download size={18} /> PDF
           </button>
-          <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+          <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
             <FileSpreadsheet size={18} /> Excel
           </button>
           <button onClick={() => setIsManageToolsOpen(true)}
-            style={{ backgroundColor: 'transparent', color: '#7c3aed', border: '1.5px solid #7c3aed', padding: '0.65rem 1.25rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            style={{ backgroundColor: 'transparent', color: 'var(--violet-text)', border: '1.5px solid currentColor', padding: '0.65rem 1.25rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
             <Edit size={16} /> Manage Tools ({toolsMaster.length})
           </button>
           <button onClick={handleOpenAddTool}
-            style={{ backgroundColor: 'var(--primary-color)', color: '#ffffff', border: 'none', padding: '0.65rem 1.25rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            style={{ backgroundColor: 'var(--primary-button)', color: '#ffffff', border: 'none', padding: '0.65rem 1.25rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
             <Plus size={18} /> {t('Add New Tool')}
           </button>
         </div>
@@ -354,21 +354,21 @@ const Tools = () => {
 
       {/* Add New Tool Inline Form */}
       {isAddToolOpen && (
-        <div style={{ backgroundColor: '#e0f2fe', padding: '1.5rem', borderRadius: '12px', border: '1px solid #bae6fd', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+        <div style={{ backgroundColor: 'var(--info-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
           <div style={{ flex: '1' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#0369a1', marginBottom: '0.5rem' }}>{t('Tool Code')}<RequiredMark /></label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--info-text)', marginBottom: '0.5rem' }}>{t('Tool Code')}<RequiredMark /></label>
             <input type="text" value={newToolCode} onChange={e => setNewToolCode(e.target.value)}
-              style={{ width: '100%', padding: '0.65rem', borderRadius: '6px', border: '1px solid #7dd3fc', outline: 'none' }} />
+              style={{ width: '100%', padding: '0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }} />
           </div>
           <div style={{ flex: '2' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: '#0369a1', marginBottom: '0.5rem' }}>{t('Tool Name')}<RequiredMark /></label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--info-text)', marginBottom: '0.5rem' }}>{t('Tool Name')}<RequiredMark /></label>
             <input type="text" placeholder="e.g. Angle Grinder" value={newToolName} onChange={e => setNewToolName(e.target.value)}
-              style={{ width: '100%', padding: '0.65rem', borderRadius: '6px', border: '1px solid #7dd3fc', outline: 'none' }} />
+              style={{ width: '100%', padding: '0.65rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }} />
           </div>
-          <button onClick={handleAddNewTool} style={{ backgroundColor: '#0ea5e9', color: 'white', border: 'none', padding: '0.65rem 1.5rem', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', height: '42px' }}>
+          <button onClick={handleAddNewTool} style={{ backgroundColor: 'var(--info-button)', color: 'white', border: 'none', padding: '0.65rem 1.5rem', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', height: '42px' }}>
             {t('Save Tool')}
           </button>
-          <button onClick={() => setIsAddToolOpen(false)} style={{ backgroundColor: 'transparent', color: '#0369a1', border: 'none', fontWeight: 'bold', cursor: 'pointer', padding: '0.65rem', height: '42px' }}>
+          <button onClick={() => setIsAddToolOpen(false)} style={{ backgroundColor: 'transparent', color: 'var(--info-text)', border: 'none', fontWeight: 'bold', cursor: 'pointer', padding: '0.65rem', height: '42px' }}>
             {t('Cancel')}
           </button>
         </div>
@@ -427,7 +427,7 @@ const Tools = () => {
                         {editingToolId === tool.id ? (
                           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                             <button onClick={() => handleSaveToolEdit(tool.id)}
-                              style={{ backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                              style={{ backgroundColor: 'var(--success-button)', color: 'white', border: 'none', borderRadius: '6px', padding: '0.35rem 0.75rem', cursor: 'pointer', fontWeight: '600', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                               <Save size={14} /> Save
                             </button>
                             <button onClick={() => setEditingToolId(null)}
@@ -439,12 +439,12 @@ const Tools = () => {
                           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                             <button onClick={() => handleStartEditTool(tool)}
                               title="Edit Tool"
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b82f6', padding: '4px', display: 'flex', alignItems: 'center' }}>
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-text)', padding: '4px', display: 'flex', alignItems: 'center' }}>
                               <Edit size={16} />
                             </button>
                             <button onClick={() => handleDeleteTool(tool.id, tool.toolName)}
                               title="Delete Tool"
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', padding: '4px', display: 'flex', alignItems: 'center' }}>
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-text)', padding: '4px', display: 'flex', alignItems: 'center' }}>
                               <Trash2 size={16} />
                             </button>
                           </div>
@@ -467,10 +467,10 @@ const Tools = () => {
       )}
 
       {/* Issue Tool Form */}
-      <div style={{ backgroundColor: 'var(--slate-50)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+      <div style={{ backgroundColor: 'var(--slate-50)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '2', minWidth: '200px' }}>
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Tool')}<RequiredMark /></label>
-          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
             <PenTool size={18} color='var(--slate-500)' />
             <SearchableSelect required searchPlaceholder={t('Search tool name or code...')} aria-label={t('Select Tool')} value={selectedTool} onValueChange={setSelectedTool}
               style={{ border: 'none', outline: 'none', padding: '0.65rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent' }}>
@@ -484,7 +484,7 @@ const Tools = () => {
 
         <div style={{ flex: '2', minWidth: '200px' }}>
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Name')}<RequiredMark /></label>
-          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
             <Users size={18} color='var(--slate-500)' />
             <SearchableSelect required aria-label={t('Select Name')} value={selectedHelper} onValueChange={setSelectedHelper}
               style={{ border: 'none', outline: 'none', padding: '0.65rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent' }}>
@@ -496,7 +496,7 @@ const Tools = () => {
 
         <div style={{ flex: '1', minWidth: '150px' }}>
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Issue Time')}<RequiredMark /></label>
-          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '0 0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
             <Clock size={18} color='var(--slate-500)' />
             <input type="time" value={issueTime}
               onChange={e => setIssueTime(e.target.value)}
@@ -505,7 +505,7 @@ const Tools = () => {
         </div>
 
         <button onClick={handleIssueTool}
-          style={{ backgroundColor: '#8b5cf6', color: 'white', border: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', height: '42px' }}>
+          style={{ backgroundColor: 'var(--violet-button)', color: 'white', border: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', height: '42px' }}>
           Issue Tool
         </button>
       </div>
@@ -537,7 +537,7 @@ const Tools = () => {
       <div style={{ backgroundColor: 'var(--surface-bg)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
-            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid #e2e8f0' }}>
+            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('DATE')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('TOOL CODE')}</th>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('TOOL NAME')}</th>
@@ -549,19 +549,19 @@ const Tools = () => {
           </thead>
           <tbody>
             {currentRecords.map((log) => (
-              <tr key={log.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+              <tr key={log.id} style={{ borderBottom: '1px solid var(--divider)' }}>
                 <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{log.date}</td>
                 <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>{log.toolCode}</td>
                 <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-700)' }}>{log.toolName}</td>
                 <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{log.helperName}</td>
                 <td style={{ padding: '1.25rem 1rem' }}>
-                  <span style={{ backgroundColor: '#fef3c7', color: '#b45309', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
+                  <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
                     {formatTime12h(log.issueTime)}
                   </span>
                 </td>
                 <td style={{ padding: '1.25rem 1rem' }}>
                   {log.returnTime ? (
-                    <span style={{ backgroundColor: '#dcfce7', color: '#166534', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
+                    <span style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
                       {formatTime12h(log.returnTime)}
                     </span>
                   ) : (
@@ -572,25 +572,25 @@ const Tools = () => {
                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
                     {log.status?.toUpperCase() === 'ISSUED' && (
                       <button onClick={() => handleMarkReturned(log.id)}
-                        style={{ backgroundColor: '#10b981', color: 'white', border: 'none', padding: '0.4rem 0.75rem', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem' }}>
+                        style={{ backgroundColor: 'var(--success-button)', color: 'white', border: 'none', padding: '0.4rem 0.75rem', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem' }}>
                         <CheckCircle size={13} /> Returned
                       </button>
                     )}
                     {log.status?.toUpperCase() === 'RETURNED' && (
-                      <span style={{ color: '#10b981', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem' }}>
+                      <span style={{ color: 'var(--success-text)', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem' }}>
                         <CheckCircle size={15} /> Returned
                       </span>
                     )}
                     {log.status?.toUpperCase() === 'ISSUED' && (
                       <button onClick={() => handleOpenEdit(log)}
                         title="Edit"
-                        style={{ backgroundColor: '#3b82f6', color: 'white', border: 'none', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                        style={{ backgroundColor: 'var(--primary-button)', color: 'white', border: 'none', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
                         <Edit size={14} />
                       </button>
                     )}
                     <button onClick={() => handleDeleteLog(log.id)}
                       title="Delete"
-                      style={{ backgroundColor: '#ef4444', color: 'white', border: 'none', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
+                      style={{ backgroundColor: 'var(--danger-button)', color: 'white', border: 'none', padding: '0.4rem 0.6rem', borderRadius: '6px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -608,18 +608,18 @@ const Tools = () => {
         </table>
 
         {/* Pagination */}
-        <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem', borderTop: '1px solid #e2e8f0' }}>
+        <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem', borderTop: '1px solid var(--divider)' }}>
           <span>Showing {filteredLogs.length > 0 ? (Math.min(indexOfFirst + recordsPerPage, filteredLogs.length)) - indexOfFirst : 0} of {filteredLogs.length} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: currentPage === 1 ? '#f8fafc' : '#ffffff', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-600)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-600)' }}>
               Previous
             </button>
             <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>
               Page {currentPage} of {totalPages || 1}
             </span>
             <button onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages || totalPages === 0}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? '#f8fafc' : '#ffffff', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-600)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-600)' }}>
               Next
             </button>
           </div>

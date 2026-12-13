@@ -640,7 +640,7 @@ const StockIn = () => {
                                 justifyContent: 'center',
                                 gap: '0.5rem',
                                 padding: '0.6rem 1rem',
-                                backgroundColor: '#10b981',
+                                backgroundColor: 'var(--success-button)',
                                 color: '#ffffff',
                                 border: 'none',
                                 borderRadius: '8px',
@@ -691,7 +691,7 @@ const StockIn = () => {
                               display: 'flex',
                               alignItems: 'center',
                               gap: '0.5rem',
-                              color: '#10b981',
+                              color: 'var(--success-text)',
                               fontWeight: '600',
                               fontSize: '0.875rem',
                               backgroundColor: 'var(--surface-bg)'
@@ -776,7 +776,7 @@ const StockIn = () => {
             <button
               onClick={handleSaveStock}
               style={{
-                padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981',
+                padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--success-button)',
                 color: '#ffffff', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem'
               }}
             >
@@ -920,7 +920,7 @@ const StockIn = () => {
                 <button
                   onClick={handleSaveStock}
                   style={{
-                    padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981',
+                    padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--success-button)',
                     color: '#ffffff', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem'
                   }}
                 >
@@ -935,10 +935,10 @@ const StockIn = () => {
 
       {/* Export Buttons */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
-        <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+        <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <Download size={18} /> PDF
         </button>
-        <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+        <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <FileSpreadsheet size={18} /> Excel
         </button>
       </div>
@@ -1073,7 +1073,7 @@ const StockIn = () => {
             <>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid #e2e8f0' }}>
+                  <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
                     <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>{t('DATE')}</div>
                     </th>
@@ -1106,7 +1106,7 @@ const StockIn = () => {
                 </thead>
                 <tbody>
                   {currentRecords.map((entry) => (
-                    <tr key={entry.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <tr key={entry.id} style={{ borderBottom: '1px solid var(--divider)' }}>
                       <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{entry.date}</td>
                       <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{formatTime12h(entry.time) || 'N/A'}</td>
                       <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>{entry.itemCode}</td>
@@ -1148,7 +1148,7 @@ const StockIn = () => {
                       <td className="stock-in-supplier-cell">{entry.supplierName ?? '—'}</td>
                       <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                         <span style={{
-                          backgroundColor: '#dcfce7', color: '#166534',
+                          backgroundColor: 'var(--success-bg)', color: 'var(--success-text)',
                           padding: '0.35rem 0.75rem', borderRadius: '20px',
                           fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap'
                         }}>
@@ -1161,13 +1161,13 @@ const StockIn = () => {
                       </td>
                       <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
-                          <button onClick={() => setViewingItem(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}><Eye size={16} /></button>
+                          <button onClick={() => setViewingItem(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--success-text)' }}><Eye size={16} /></button>
                           {entry.isSiteOutReturn ? (
                             <Link to="/site-out">{t('Site Out Return')}</Link>
                           ) : (
                             <>
-                              <button onClick={() => handleEditStock(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--slate-600)' }}><Edit size={16} /></button>
-                              <button onClick={() => handleDeleteStock(entry.id)} style={{ backgroundColor: '#ef4444', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--surface-bg)' }}><Trash2 size={16} /></button>
+                              <button onClick={() => handleEditStock(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--slate-600)' }}><Edit size={16} /></button>
+                              <button onClick={() => handleDeleteStock(entry.id)} style={{ backgroundColor: 'var(--danger-button)', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}><Trash2 size={16} /></button>
                             </>
                           )}
                         </div>
@@ -1198,7 +1198,7 @@ const StockIn = () => {
                   <button
                     onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                     disabled={currentPage === 1}
-                    style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                    style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                     Previous
                   </button>
                   <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>
@@ -1207,7 +1207,7 @@ const StockIn = () => {
                   <button
                     onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                     disabled={currentPage === totalPages || totalPages === 0}
-                    style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+                    style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
                     Next
                   </button>
                 </div>
@@ -1231,7 +1231,7 @@ const StockIn = () => {
             backgroundColor: 'var(--surface-bg)', borderRadius: '16px', width: '100%', maxWidth: '500px',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', overflow: 'hidden'
           }}>
-            <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Stock In Details')}</h2>
               <button
                 onClick={() => setViewingItem(null)}
@@ -1241,48 +1241,48 @@ const StockIn = () => {
               </button>
             </div>
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Date:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.date}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Code:</span>
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.itemCode}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Name:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.itemName}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Category:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.category}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Unit:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.unit}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Received From:</span>
                 <span style={{ color: 'var(--slate-900)' }}>
                   {(viewingItem.isSiteOutReturn ? viewingItem.receivedFrom : viewingItem.source) || '—'}
                 </span>
               </div>
               {viewingItem.supplierName && (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                   <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>{t('Supplier Name')}</span>
                   <span style={{ color: 'var(--slate-900)' }}>{viewingItem.supplierName}</span>
                 </div>
               )}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Quantity Added:</span>
-                <span style={{ color: '#166534', fontWeight: 'bold' }}>+ {viewingItem.quantity}</span>
+                <span style={{ color: 'var(--success-text)', fontWeight: 'bold' }}>+ {viewingItem.quantity}</span>
               </div>
             </div>
-            <div style={{ padding: '1.5rem', backgroundColor: 'var(--slate-50)', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'flex-end' }}>
+            <div style={{ padding: '1.5rem', backgroundColor: 'var(--slate-50)', borderTop: '1px solid var(--divider)', display: 'flex', justifyContent: 'flex-end' }}>
               <button
                 onClick={() => setViewingItem(null)}
                 style={{
-                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: 'var(--surface-bg)',
+                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--surface-bg)',
                   color: 'var(--slate-600)', fontWeight: '600', cursor: 'pointer'
                 }}
               >
@@ -1312,7 +1312,7 @@ const StockIn = () => {
                 const photos = getAllPhotos(viewingPhoto.photoUrl);
                 return (
                   <>
-                    <img src={photos[photoSlideIndex] || photos[0]} alt={viewingPhoto.itemName} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: '#f1f5f9' }} />
+                    <img src={photos[photoSlideIndex] || photos[0]} alt={viewingPhoto.itemName} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: 'var(--slate-100)' }} />
 
                     {photos.length > 1 && (
                       <>
@@ -1548,7 +1548,7 @@ const StockIn = () => {
                 onClick={handleSaveMasterItem}
                 disabled={isSavingMasterItem}
                 style={{
-                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981',
+                  padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--success-button)',
                   color: '#ffffff', fontWeight: '600', cursor: isSavingMasterItem ? 'not-allowed' : 'pointer',
                   display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: isSavingMasterItem ? 0.7 : 1
                 }}

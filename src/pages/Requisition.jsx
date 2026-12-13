@@ -349,7 +349,7 @@ const Requisition = () => {
                   <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.code}</td>
                   <td style={{ padding: '1rem', color: 'var(--text-primary)', fontWeight: '500' }}>{item.name}</td>
                   <td style={{ padding: '1rem', color: 'var(--slate-500)' }}>{item.category.toUpperCase()}</td>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? '#ef4444' : '#f59e0b', textAlign: 'right' }}>
+                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : 'var(--warning-text)', textAlign: 'right' }}>
                     {item.currentQty} <span style={{ fontSize: '0.78rem', fontWeight: '400', color: 'var(--slate-500)' }}>{item.unit || 'Nos'}</span>
                   </td>
                   <td style={{ padding: '1rem', textAlign: 'center' }}>
@@ -367,7 +367,7 @@ const Requisition = () => {
                       />
                     )}
                   </td>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? '#ef4444' : item.currentQty <= item.minStock ? '#f59e0b' : '#10b981', textAlign: 'right' }}>
+                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : item.currentQty <= item.minStock ? 'var(--warning-text)' : 'var(--success-text)', textAlign: 'right' }}>
                     {item.currentQty <= 0 ? "OUT OF STOCK" : item.currentQty <= item.minStock ? "LOW STOCK" : "GOOD STOCK"}
                   </td>
                 </tr>
@@ -437,14 +437,14 @@ const Requisition = () => {
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', alignItems: 'center' }}>
                         <button 
                           onClick={() => setSelectedHistory(req)}
-                          style={{ backgroundColor: 'transparent', color: 'var(--primary-color)', border: '1px solid var(--primary-color)', padding: '0.25rem 0.75rem', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer' }}
+                          style={{ backgroundColor: 'transparent', color: 'var(--primary-text)', border: '1px solid var(--primary-color)', padding: '0.25rem 0.75rem', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer' }}
                         >
                           {t('View Items')}
                         </button>
                         <button
                           onClick={() => handleDeleteRequisition(req.id)}
                           title="Delete"
-                          style={{ backgroundColor: 'transparent', color: '#ef4444', border: '1px solid #ef4444', padding: '0.25rem 0.5rem', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                          style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1px solid currentColor', padding: '0.25rem 0.5rem', borderRadius: '4px', fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                         >
                           <Trash2 size={14} />
                         </button>
@@ -491,10 +491,10 @@ const Requisition = () => {
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Generate material requisition for out of stock items or kits')}</p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <button disabled={exporting} onClick={() => handleExport('PDF')} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button disabled={exporting} onClick={() => handleExport('PDF')} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
               <FileText size={18} /> {selectedItems.size > 0 ? `PDF (${selectedItems.size})` : t('PDF')}
             </button>
-            <button disabled={exporting} onClick={() => handleExport('EXCEL')} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button disabled={exporting} onClick={() => handleExport('EXCEL')} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
               <FileSpreadsheet size={18} /> {selectedItems.size > 0 ? `Excel (${selectedItems.size})` : t('Excel')}
             </button>
           </div>
@@ -510,7 +510,7 @@ const Requisition = () => {
               padding: '1rem 1.5rem',
               fontSize: '1rem',
               fontWeight: 'bold',
-              color: activeTab === 'REGULAR' ? '#2563eb' : 'var(--slate-500)',
+              color: activeTab === 'REGULAR' ? 'var(--primary-text)' : 'var(--slate-500)',
               borderBottom: activeTab === 'REGULAR' ? '2px solid #2563eb' : '2px solid transparent',
               cursor: 'pointer',
               display: 'flex',
@@ -528,7 +528,7 @@ const Requisition = () => {
               padding: '1rem 1.5rem',
               fontSize: '1rem',
               fontWeight: 'bold',
-              color: activeTab === 'KIT' ? '#2563eb' : 'var(--slate-500)',
+              color: activeTab === 'KIT' ? 'var(--primary-text)' : 'var(--slate-500)',
               borderBottom: activeTab === 'KIT' ? '2px solid #2563eb' : '2px solid transparent',
               cursor: 'pointer',
               display: 'flex',
@@ -605,7 +605,7 @@ const Requisition = () => {
                       <div style={{ fontWeight: 'bold', color: 'var(--slate-900)', fontSize: '0.9rem' }}>{item.code}</div>
                       <div style={{ color: 'var(--slate-500)', fontSize: '0.85rem' }}>{item.name}</div>
                     </div>
-                    <button style={{ backgroundColor: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: '4px', padding: '0.25rem 0.75rem', fontSize: '0.8rem', cursor: 'pointer' }}>
+                    <button style={{ backgroundColor: 'var(--primary-button)', color: 'white', border: 'none', borderRadius: '4px', padding: '0.25rem 0.75rem', fontSize: '0.8rem', cursor: 'pointer' }}>
                       Add
                     </button>
                   </div>
@@ -631,7 +631,7 @@ const Requisition = () => {
             </div>
           ) : filteredData.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '4rem 1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px dashed var(--border-color)' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '64px', height: '64px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+              <div style={{ backgroundColor: 'var(--slate-100)', width: '64px', height: '64px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                 <AlertTriangle size={32} color="var(--slate-400)" />
               </div>
               <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--slate-800)', fontSize: '1.25rem' }}>{t('No items found')}</h3>
@@ -699,7 +699,7 @@ const Requisition = () => {
             renderTable(kitReqItems, t('Kit Requisition Items'))
           ) : (
             <div style={{ textAlign: 'center', padding: '4rem 1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px dashed var(--border-color)' }}>
-              <div style={{ backgroundColor: '#f1f5f9', width: '64px', height: '64px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
+              <div style={{ backgroundColor: 'var(--slate-100)', width: '64px', height: '64px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                 <CheckSquare size={32} color="var(--slate-400)" />
               </div>
               <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--slate-800)', fontSize: '1.25rem' }}>{t('No Kit Selected')}</h3>
@@ -734,7 +734,7 @@ const Requisition = () => {
                     <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.itemCode}</td>
                       <td style={{ padding: '1rem', color: 'var(--text-primary)' }}>{item.itemName}</td>
-                      <td style={{ padding: '1rem', color: 'var(--primary-color)', textAlign: 'right', fontWeight: 'bold' }}>{item.reqQty}</td>
+                      <td style={{ padding: '1rem', color: 'var(--primary-text)', textAlign: 'right', fontWeight: 'bold' }}>{item.reqQty}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -742,7 +742,7 @@ const Requisition = () => {
             </div>
             
             <div style={{ marginTop: '1.5rem', textAlign: 'right' }}>
-              <button onClick={() => setSelectedHistory(null)} style={{ backgroundColor: 'var(--primary-color)', color: 'white', padding: '0.5rem 1.5rem', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+              <button onClick={() => setSelectedHistory(null)} style={{ backgroundColor: 'var(--primary-button)', color: 'white', padding: '0.5rem 1.5rem', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
                 {t('Close')}
               </button>
             </div>

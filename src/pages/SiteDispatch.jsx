@@ -380,7 +380,7 @@ const SiteDispatch = () => {
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button
               onClick={handleGenerate}
-              style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+              style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
             >
               <Package size={18} /> {t('Generate Checklist')}
             </button>
@@ -402,7 +402,7 @@ const SiteDispatch = () => {
               <ClipboardList size={20} color='#3b82f6' />
               {t('Dispatch Checklist')}
             </h2>
-            <button onClick={handlePrintChecklistPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            <button onClick={handlePrintChecklistPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
               <Download size={18} /> Print PDF
             </button>
           </div>
@@ -440,7 +440,7 @@ const SiteDispatch = () => {
             <button
               onClick={handleDispatch}
               disabled={loading}
-              style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#10b981', color: 'white', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: loading ? 0.7 : 1 }}
+              style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--success-button)', color: 'white', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: loading ? 0.7 : 1 }}
             >
               <Send size={18} /> {loading ? 'Processing...' : t('Add Dispatch')}
             </button>
@@ -473,10 +473,10 @@ const SiteDispatch = () => {
                 style={{ width: '100%', padding: '0.6rem 1rem 0.6rem 2.2rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none' }}
               />
             </div>
-            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1px solid #dc2626', padding: '0.4rem 1rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1px solid currentColor', padding: '0.4rem 1rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
               <Download size={18} /> PDF
             </button>
-            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1px solid #059669', padding: '0.4rem 1rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1px solid currentColor', padding: '0.4rem 1rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
               <FileSpreadsheet size={18} /> Excel
             </button>
           </div>
@@ -515,7 +515,7 @@ const SiteDispatch = () => {
                     <td style={{ padding: '1rem', color: 'var(--slate-700)' }}>{item.handoverTo}</td>
                     <td style={{ padding: '1rem', textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
-                        <button onClick={() => handleDeleteDispatch(item.ids)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }}>
+                        <button onClick={() => handleDeleteDispatch(item.ids)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-text)' }}>
                           <Trash2 size={18} />
                         </button>
                       </div>

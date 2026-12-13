@@ -142,7 +142,7 @@ const KitsMaster = () => {
           <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>Kits / Packages Master</h1>
           <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>Define reusable sets of items for bulk dispatch</p>
         </div>
-        <button onClick={openAddModal} style={{ backgroundColor: '#3b82f6', color: 'white', border: 'none', padding: '0.5rem 1.25rem', borderRadius: '8px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+        <button onClick={openAddModal} style={{ backgroundColor: 'var(--primary-button)', color: 'white', border: 'none', padding: '0.5rem 1.25rem', borderRadius: '8px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
           <Plus size={18} /> Add New Kit
         </button>
       </div>
@@ -156,10 +156,10 @@ const KitsMaster = () => {
                 <h3 style={{ margin: 0, fontWeight: 'bold', color: 'var(--slate-900)' }}>{kit.kitName}</h3>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button onClick={() => openEditModal(kit)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b82f6' }}>
+                <button onClick={() => openEditModal(kit)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-text)' }}>
                   <Edit size={18} />
                 </button>
-                <button onClick={() => handleDelete(kit.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }}>
+                <button onClick={() => handleDelete(kit.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-text)' }}>
                   <Trash2 size={18} />
                 </button>
               </div>
@@ -178,7 +178,7 @@ const KitsMaster = () => {
                 </thead>
                 <tbody>
                   {kit.kitItems.map((ki, i) => (
-                    <tr key={i} style={{ borderBottom: i !== kit.kitItems.length-1 ? '1px solid #f1f5f9' : 'none' }}>
+                    <tr key={i} style={{ borderBottom: i !== kit.kitItems.length-1 ? '1px solid var(--divider)' : 'none' }}>
                       <td style={{ padding: '0.5rem 0', color: 'var(--slate-700)' }}>{ki.item.itemName}</td>
                       <td style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: 'bold', color: 'var(--slate-900)' }}>{ki.quantity}</td>
                     </tr>
@@ -210,7 +210,7 @@ const KitsMaster = () => {
 
             <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ fontWeight: 'bold' }}>Kit Items</h3>
-              <button onClick={addKitItemRow} style={{ backgroundColor: 'var(--slate-100)', color: '#3b82f6', border: 'none', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <button onClick={addKitItemRow} style={{ backgroundColor: 'var(--slate-100)', color: 'var(--primary-text)', border: 'none', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Plus size={16} /> Add Item
               </button>
             </div>
@@ -323,7 +323,7 @@ const KitsMaster = () => {
                       </div>
                     </td>
                     <td style={{ padding: '0.75rem', textAlign: 'center', verticalAlign: 'top' }}>
-                      <button onClick={() => removeKitItem(i)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}>
+                      <button onClick={() => removeKitItem(i)} style={{ background: 'none', border: 'none', color: 'var(--danger-text)', cursor: 'pointer' }}>
                         <Trash2 size={18} />
                       </button>
                     </td>
@@ -349,7 +349,7 @@ const KitsMaster = () => {
               <button onClick={() => setIsModalOpen(false)} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'transparent', cursor: 'pointer', fontWeight: 'bold' }}>
                 Cancel
               </button>
-              <button onClick={handleSaveKit} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: '#3b82f6', color: 'white', cursor: 'pointer', fontWeight: 'bold' }}>
+              <button onClick={handleSaveKit} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)', color: 'white', cursor: 'pointer', fontWeight: 'bold' }}>
                 Save Kit
               </button>
             </div>

@@ -137,10 +137,10 @@ const Alerts = () => {
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Monitor items that need immediate attention or restocking')}</p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <Download size={18} /> PDF
           </button>
-            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <FileSpreadsheet size={18} /> Excel
           </button>
           </div>
@@ -194,40 +194,40 @@ const Alerts = () => {
       <div style={{ marginBottom: '3rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
           <AlertTriangle size={24} color="#ef4444" />
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#b91c1c', margin: 0 }}>Out of Stock</h2>
-          <span style={{ backgroundColor: '#fee2e2', color: '#ef4444', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--danger-text)', margin: 0 }}>Out of Stock</h2>
+          <span style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
             {outOfStockItems.length} Items
           </span>
         </div>
 
-        <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #fecaca', borderRadius: '12px', overflow: 'hidden' }}>
+        <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
-              <tr style={{ backgroundColor: '#fef2f2', borderBottom: '1px solid #fecaca' }}>
-                <th style={{ color: '#991b1b', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
-                <th style={{ color: '#991b1b', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM NAME')}</th>
-                <th style={{ color: '#991b1b', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('CATEGORY')}</th>
-                <th style={{ color: '#991b1b', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('UNIT')}</th>
-                <th style={{ color: '#991b1b', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('CURRENT QTY')}</th>
+              <tr style={{ backgroundColor: 'var(--danger-bg)', borderBottom: '1px solid var(--border-color)' }}>
+                <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
+                <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM NAME')}</th>
+                <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('CATEGORY')}</th>
+                <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('UNIT')}</th>
+                <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('CURRENT QTY')}</th>
               </tr>
             </thead>
             <tbody>
               {currentOutRecords.map((item) => (
-                <tr key={item.id} style={{ borderBottom: '1px solid #fef2f2' }}>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: '#7f1d1d' }}>{item.code}</td>
-                  <td style={{ padding: '1rem', color: '#991b1b', fontWeight: '600' }}>{item.name}</td>
+                <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
+                  <td style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--danger-text)' }}>{item.code}</td>
+                  <td style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '600' }}>{item.name}</td>
                   <td style={{ padding: '1rem' }}>
-                    <span style={{ backgroundColor: '#fee2e2', color: '#991b1b', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
+                    <span style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
                   </td>
-                  <td style={{ padding: '1rem', color: '#991b1b', fontWeight: '500' }}>{item.unit}</td>
-                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: '#ef4444', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '500' }}>{item.unit}</td>
+                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--danger-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
                     {item.currentQty}
                   </td>
                 </tr>
               ))}
               {outOfStockItems.length === 0 && (
                 <tr>
-                  <td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: '#ef4444', fontWeight: 'bold' }}>
+                  <td colSpan="5" style={{ padding: '2rem', textAlign: 'center', color: 'var(--danger-text)', fontWeight: 'bold' }}>
                     Great! No items are currently out of stock.
                   </td>
                 </tr>
@@ -243,16 +243,16 @@ const Alerts = () => {
             <button
               onClick={() => setOutPage(prev => Math.max(prev - 1, 1))}
               disabled={outPage === 1}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #fecaca', borderRadius: '4px', backgroundColor: outPage === 1 ? '#fef2f2' : '#ffffff', cursor: outPage === 1 ? 'not-allowed' : 'pointer', color: '#991b1b' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--border-color)', borderRadius: '4px', backgroundColor: outPage === 1 ? 'var(--danger-bg)' : 'var(--surface-bg)', cursor: outPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--danger-text)' }}>
               Previous
             </button>
-            <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: '#7f1d1d' }}>
+            <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--danger-text)' }}>
               Page {outPage} of {totalOutPages || 1}
             </span>
             <button
               onClick={() => setOutPage(prev => Math.min(prev + 1, totalOutPages))}
               disabled={outPage === totalOutPages || totalOutPages === 0}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #fecaca', borderRadius: '4px', backgroundColor: (outPage === totalOutPages || totalOutPages === 0) ? '#fef2f2' : '#ffffff', cursor: (outPage === totalOutPages || totalOutPages === 0) ? 'not-allowed' : 'pointer', color: '#991b1b' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--border-color)', borderRadius: '4px', backgroundColor: (outPage === totalOutPages || totalOutPages === 0) ? 'var(--danger-bg)' : 'var(--surface-bg)', cursor: (outPage === totalOutPages || totalOutPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--danger-text)' }}>
               Next
             </button>
           </div>
@@ -265,44 +265,44 @@ const Alerts = () => {
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
           <AlertCircle size={24} color="#f59e0b" />
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#b45309', margin: 0 }}>Low Stock</h2>
-          <span style={{ backgroundColor: '#fef3c7', color: '#f59e0b', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--warning-text)', margin: 0 }}>Low Stock</h2>
+          <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
             {lowStockItems.length} Items
           </span>
         </div>
 
-        <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid #fde68a', borderRadius: '12px', overflow: 'hidden' }}>
+        <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
-              <tr style={{ backgroundColor: '#fffbeb', borderBottom: '1px solid #fde68a' }}>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM NAME')}</th>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('CATEGORY')}</th>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('UNIT')}</th>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('MIN STOCK')}</th>
-                <th style={{ color: '#92400e', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('CURRENT QTY')}</th>
+              <tr style={{ backgroundColor: 'var(--warning-bg)', borderBottom: '1px solid var(--border-color)' }}>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM NAME')}</th>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('CATEGORY')}</th>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('UNIT')}</th>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('MIN STOCK')}</th>
+                <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'right' }}>{t('CURRENT QTY')}</th>
               </tr>
             </thead>
             <tbody>
               {currentLowRecords.map((item) => (
-                <tr key={item.id} style={{ borderBottom: '1px solid #fffbeb' }}>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: '#78350f' }}>{item.code}</td>
-                  <td style={{ padding: '1rem', color: '#92400e', fontWeight: '600' }}>{item.name}</td>
+                <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
+                  <td style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--warning-text)' }}>{item.code}</td>
+                  <td style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '600' }}>{item.name}</td>
                   <td style={{ padding: '1rem' }}>
-                    <span style={{ backgroundColor: '#fef3c7', color: '#92400e', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
+                    <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
                   </td>
-                  <td style={{ padding: '1rem', color: '#92400e', fontWeight: '500' }}>{item.unit}</td>
-                  <td style={{ padding: '1rem', textAlign: 'right', color: '#b45309', fontWeight: '600' }}>
+                  <td style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '500' }}>{item.unit}</td>
+                  <td style={{ padding: '1rem', textAlign: 'right', color: 'var(--warning-text)', fontWeight: '600' }}>
                     {item.minStock}
                   </td>
-                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: '#f59e0b', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--warning-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
                     {item.currentQty}
                   </td>
                 </tr>
               ))}
               {lowStockItems.length === 0 && (
                 <tr>
-                  <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: '#f59e0b', fontWeight: 'bold' }}>
+                  <td colSpan="6" style={{ padding: '2rem', textAlign: 'center', color: 'var(--warning-text)', fontWeight: 'bold' }}>
                     All items have sufficient stock above minimum levels.
                   </td>
                 </tr>
@@ -318,16 +318,16 @@ const Alerts = () => {
             <button
               onClick={() => setLowPage(prev => Math.max(prev - 1, 1))}
               disabled={lowPage === 1}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #fde68a', borderRadius: '4px', backgroundColor: lowPage === 1 ? '#fffbeb' : '#ffffff', cursor: lowPage === 1 ? 'not-allowed' : 'pointer', color: '#92400e' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--border-color)', borderRadius: '4px', backgroundColor: lowPage === 1 ? 'var(--warning-bg)' : 'var(--surface-bg)', cursor: lowPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--warning-text)' }}>
               Previous
             </button>
-            <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: '#78350f' }}>
+            <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--warning-text)' }}>
               Page {lowPage} of {totalLowPages || 1}
             </span>
             <button
               onClick={() => setLowPage(prev => Math.min(prev + 1, totalLowPages))}
               disabled={lowPage === totalLowPages || totalLowPages === 0}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #fde68a', borderRadius: '4px', backgroundColor: (lowPage === totalLowPages || totalLowPages === 0) ? '#fffbeb' : '#ffffff', cursor: (lowPage === totalLowPages || totalLowPages === 0) ? 'not-allowed' : 'pointer', color: '#92400e' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--border-color)', borderRadius: '4px', backgroundColor: (lowPage === totalLowPages || totalLowPages === 0) ? 'var(--warning-bg)' : 'var(--surface-bg)', cursor: (lowPage === totalLowPages || totalLowPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--warning-text)' }}>
               Next
             </button>
           </div>

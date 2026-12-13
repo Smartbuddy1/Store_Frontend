@@ -67,8 +67,8 @@ const Footer = () => {
               fontWeight: '500'
             }}>
               <span>Comprehensive Inventory & Stock Management</span>
-              <span style={{ color: 'var(--border-color)' }}>•</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#10b981', fontWeight: '600' }}>
+              <span style={{ color: 'var(--text-secondary)' }}>•</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--success-text)', fontWeight: '600' }}>
                 <span style={{
                   width: '6px',
                   height: '6px',
@@ -98,7 +98,7 @@ const Footer = () => {
             borderRadius: '999px',
             backgroundColor: 'rgba(59, 130, 246, 0.08)',
             border: '1px solid rgba(59, 130, 246, 0.2)',
-            color: '#3b82f6',
+            color: 'var(--primary-text)',
             fontSize: '0.78rem',
             fontWeight: '600'
           }}>
@@ -114,7 +114,7 @@ const Footer = () => {
             borderRadius: '999px',
             backgroundColor: 'rgba(16, 185, 129, 0.08)',
             border: '1px solid rgba(16, 185, 129, 0.2)',
-            color: '#10b981',
+            color: 'var(--success-text)',
             fontSize: '0.78rem',
             fontWeight: '600'
           }}>
@@ -130,7 +130,7 @@ const Footer = () => {
             borderRadius: '999px',
             backgroundColor: 'rgba(139, 92, 246, 0.08)',
             border: '1px solid rgba(139, 92, 246, 0.2)',
-            color: '#8b5cf6',
+            color: 'var(--violet-text)',
             fontSize: '0.78rem',
             fontWeight: '600'
           }}>
@@ -148,7 +148,7 @@ const Footer = () => {
               borderRadius: '999px',
               backgroundColor: 'rgba(249, 115, 22, 0.1)',
               border: '1px solid rgba(249, 115, 22, 0.3)',
-              color: '#f97316',
+              color: 'var(--warning-text)',
               fontSize: '0.78rem',
               fontWeight: '700',
               textDecoration: 'none',
@@ -206,7 +206,7 @@ const Footer = () => {
           <Link to="/contact-us" style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}>
             Contact Us
           </Link>
-          <a href="tel:9359604384" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#f97316', textDecoration: 'none', fontWeight: '700' }}>
+          <a href="tel:9359604384" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--warning-text)', textDecoration: 'none', fontWeight: '700' }}>
             <PhoneCall size={13} /> 9359604384
           </a>
         </div>
@@ -219,7 +219,7 @@ const Footer = () => {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              color: '#3b82f6',
+              color: 'var(--primary-text)',
               fontWeight: '700',
               textDecoration: 'none',
               display: 'inline-flex',

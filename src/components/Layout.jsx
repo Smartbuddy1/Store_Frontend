@@ -255,8 +255,8 @@ const Layout = () => {
                   position: 'absolute',
                   top: '-2px',
                   right: '-4px',
-                  backgroundColor: '#ef4444',
-                  color: 'var(--surface-bg)',
+                  backgroundColor: 'var(--danger-button)',
+                  color: '#fff',
                   fontSize: '0.65rem',
                   fontWeight: 'bold',
                   width: '18px',
@@ -302,7 +302,7 @@ const Layout = () => {
                   border: '1px solid var(--border-color)'
                 }}>
                   {/* Top Blue Section */}
-                  <div style={{ backgroundColor: '#3b82f6', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div style={{ backgroundColor: '#1d4ed8', padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <div style={{ 
                       width: '70px', height: '70px', borderRadius: '50%', backgroundColor: 'var(--slate-300)', 
                       display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem',
@@ -314,25 +314,25 @@ const Layout = () => {
                         <User size={40} color='var(--slate-600)' />
                       )}
                     </div>
-                    <h3 style={{ color: 'var(--surface-bg)', fontSize: '1.1rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '0.5rem', letterSpacing: '0.5px' }}>
+                    <h3 style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '0.5rem', letterSpacing: '0.5px' }}>
                       {(user?.name || user?.username || 'User').toUpperCase()}
                     </h3>
-                    <span style={{ backgroundColor: 'rgba(255,255,255,0.3)', color: 'var(--surface-bg)', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 'bold' }}>
+                    <span style={{ backgroundColor: 'rgba(0,0,0,0.15)', color: '#fff', padding: '0.2rem 1rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 'bold' }}>
                       {(user?.role || 'User').toUpperCase()}
                     </span>
                   </div>
 
                   {/* Middle Dark Section */}
-                  <div style={{ backgroundColor: 'var(--slate-800)', padding: '1.5rem' }}>
-                    <p style={{ color: 'var(--slate-400)', fontSize: '0.75rem', fontWeight: 'bold', marginBottom: '1rem', letterSpacing: '1px' }}>ACCOUNT DETAILS</p>
+                  <div style={{ backgroundColor: '#1e293b', color: '#fff', padding: '1.5rem' }}>
+                    <p style={{ color: '#cbd5e1', fontSize: '0.75rem', fontWeight: 'bold', marginBottom: '1rem', letterSpacing: '1px' }}>ACCOUNT DETAILS</p>
                     
-                    <div style={{ backgroundColor: 'var(--slate-900)', padding: '1rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.75rem' }}>
+                    <div style={{ backgroundColor: '#0f172a', padding: '1rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.75rem' }}>
                       <div style={{ backgroundColor: 'rgba(59, 130, 246, 0.2)', padding: '0.5rem', borderRadius: '50%' }}>
                         <Phone size={18} color="#3b82f6" />
                       </div>
                       <div>
-                        <p style={{ color: 'var(--surface-bg)', fontWeight: 'bold', fontSize: '1rem', marginBottom: '0.1rem' }}>{user?.mobile || 'N/A'}</p>
-                        <p style={{ color: 'var(--slate-400)', fontSize: '0.8rem' }}>User ID / Mobile</p>
+                        <p style={{ color: '#fff', fontWeight: 'bold', fontSize: '1rem', marginBottom: '0.1rem' }}>{user?.mobile || 'N/A'}</p>
+                        <p style={{ color: '#cbd5e1', fontSize: '0.8rem' }}>User ID / Mobile</p>
                       </div>
                     </div>
 
@@ -341,17 +341,17 @@ const Layout = () => {
                         <Shield size={18} color="#10b981" />
                       </div>
                       <div>
-                        <p style={{ color: 'var(--surface-bg)', fontWeight: 'bold', fontSize: '1rem', marginBottom: '0.1rem' }}>{user?.role} Access</p>
-                        <p style={{ color: 'var(--slate-400)', fontSize: '0.8rem' }}>Security Level</p>
+                        <p style={{ color: '#fff', fontWeight: 'bold', fontSize: '1rem', marginBottom: '0.1rem' }}>{user?.role} Access</p>
+                        <p style={{ color: '#cbd5e1', fontSize: '0.8rem' }}>Security Level</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Bottom Logout Section */}
-                  <div style={{ backgroundColor: 'var(--slate-900)', padding: '1rem', borderTop: '1px solid #334155', display: 'flex', justifyContent: 'center' }}>
+                  <div style={{ backgroundColor: '#0f172a', padding: '1rem', borderTop: '1px solid #334155', display: 'flex', justifyContent: 'center' }}>
                     <button 
                       onClick={(e) => { e.stopPropagation(); handleLogout(); }}
-                      style={{ background: 'transparent', border: 'none', color: '#ef4444', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
+                      style={{ background: 'transparent', border: 'none', color: '#fda4af', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
                     >
                       <LogOut size={18} /> {t('Secure Logout')}
                     </button>

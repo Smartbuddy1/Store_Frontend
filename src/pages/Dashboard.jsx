@@ -87,7 +87,7 @@ const Dashboard = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, fontFamily: 'var(--font-heading)' }}>
-            {t('Welcome to')} <span style={{ color: 'var(--primary-color)' }}>{t('Dashboard')}</span>
+            {t('Welcome to')} <span style={{ color: 'var(--primary-text)' }}>{t('Dashboard')}</span>
           </h1>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem', fontSize: '1.05rem', fontFamily: 'var(--font-sans)' }}>
             {t('Hello Admin, here is your system overview.')}
@@ -138,7 +138,7 @@ const Dashboard = () => {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--divider)',
             }}>
               {/* Left Side: Label, Number, Badge */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -149,8 +149,8 @@ const Dashboard = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.25rem',
-                  backgroundColor: stat.badgeType === 'success' ? '#dcfce7' : '#fee2e2',
-                  color: stat.badgeType === 'success' ? '#10b981' : '#ef4444',
+                  backgroundColor: `var(--${stat.badgeType}-bg)`,
+                  color: `var(--${stat.badgeType}-text)`,
                   padding: '0.25rem 0.5rem',
                   borderRadius: '20px',
                   fontSize: '0.75rem',
@@ -166,7 +166,7 @@ const Dashboard = () => {
               {/* Right Side: Icon */}
               <div style={{ 
                 backgroundColor: stat.color, 
-                color: 'var(--surface-bg)', 
+                color: '#fff',
                 width: '64px', height: '64px', 
                 borderRadius: '16px', 
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -186,9 +186,9 @@ const Dashboard = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
           
           <Link to="/item-master" state={{ openAddModal: true }} style={{ textDecoration: 'none' }}>
-            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ backgroundColor: '#e0e7ff', color: '#4f46e5', padding: '0.75rem', borderRadius: '10px' }}><Package size={24} /></div>
+                <div style={{ backgroundColor: 'var(--violet-bg)', color: 'var(--violet-text)', padding: '0.75rem', borderRadius: '10px' }}><Package size={24} /></div>
                 <div>
                   <h4 style={{ margin: 0, color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('Add New Item')}</h4>
                   <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.85rem', marginTop: '0.2rem' }}>{t('Create new master item')}</p>
@@ -198,9 +198,9 @@ const Dashboard = () => {
             </div>
           </Link>
           <Link to="/stock-in" state={{ openAddModal: true }} style={{ textDecoration: 'none' }}>
-            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ backgroundColor: '#dcfce7', color: '#10b981', padding: '0.75rem', borderRadius: '10px' }}><ArrowDownCircle size={24} /></div>
+                <div style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success-text)', padding: '0.75rem', borderRadius: '10px' }}><ArrowDownCircle size={24} /></div>
                 <div>
                   <h4 style={{ margin: 0, color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('Add Stock In')}</h4>
                   <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.85rem', marginTop: '0.2rem' }}>{t('Record incoming items')}</p>
@@ -211,9 +211,9 @@ const Dashboard = () => {
           </Link>
 
           <Link to="/stock-out" state={{ openAddModal: true }} style={{ textDecoration: 'none' }}>
-            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ backgroundColor: '#fee2e2', color: '#ef4444', padding: '0.75rem', borderRadius: '10px' }}><ArrowUpCircle size={24} /></div>
+                <div style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)', padding: '0.75rem', borderRadius: '10px' }}><ArrowUpCircle size={24} /></div>
                 <div>
                   <h4 style={{ margin: 0, color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('Add Dispatch')}</h4>
                   <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.85rem', marginTop: '0.2rem' }}>{t('Dispatch inventory')}</p>
@@ -224,9 +224,9 @@ const Dashboard = () => {
           </Link>
 
           <Link to="/tools" state={{ openAddModal: true }} style={{ textDecoration: 'none' }}>
-            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ backgroundColor: '#fef3c7', color: '#d97706', padding: '0.75rem', borderRadius: '10px' }}><Wrench size={24} /></div>
+                <div style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.75rem', borderRadius: '10px' }}><Wrench size={24} /></div>
                 <div>
                   <h4 style={{ margin: 0, color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('Add Tool')}</h4>
                   <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.85rem', marginTop: '0.2rem' }}>{t('Record new tool')}</p>
@@ -237,9 +237,9 @@ const Dashboard = () => {
           </Link>
 
           <Link to="/requisition" style={{ textDecoration: 'none' }}>
-            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
+            <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ backgroundColor: '#cffafe', color: '#0891b2', padding: '0.75rem', borderRadius: '10px' }}><ClipboardList size={24} /></div>
+                <div style={{ backgroundColor: 'var(--info-bg)', color: 'var(--info-text)', padding: '0.75rem', borderRadius: '10px' }}><ClipboardList size={24} /></div>
                 <div>
                   <h4 style={{ margin: 0, color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('Add Requisition')}</h4>
                   <p style={{ margin: 0, color: 'var(--slate-500)', fontSize: '0.85rem', marginTop: '0.2rem' }}>{t('Create material requisition')}</p>
@@ -256,7 +256,7 @@ const Dashboard = () => {
       <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
         
         {/* Bar Chart: Last 7 Days Stock In vs Out */}
-        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
+        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--slate-800)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Activity size={20} color="#3b82f6" /> {t('Last 7 Days (Stock In vs Out)')}
           </h2>
@@ -273,15 +273,19 @@ const Dashboard = () => {
                     <stop offset="95%" stopColor="#ef4444" stopOpacity={0.4}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="displayDate" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b', fontWeight: 500 }} dy={10} minTickGap={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b', fontWeight: 500 }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--divider)" />
+                <XAxis dataKey="displayDate" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)', fontWeight: 500 }} dy={10} minTickGap={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)', fontWeight: 500 }} />
                 <Tooltip 
                   cursor={{ fill: 'rgba(241,245,249,0.1)' }} 
                   contentStyle={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', borderRadius: '12px', border: '1px solid var(--border-color)', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)', fontWeight: 'bold' }} 
                   itemStyle={{ color: 'var(--text-primary)' }}
                 />
-                <Legend iconType="circle" wrapperStyle={{ paddingTop: '15px', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-secondary)' }} />
+                <Legend
+                  iconType="circle"
+                  wrapperStyle={{ paddingTop: '15px', fontWeight: 600, fontSize: '0.9rem' }}
+                  formatter={value => <span style={{ color: 'var(--text-secondary)' }}>{value}</span>}
+                />
                 <Bar dataKey="In" name={t('Stock In')} fill="url(#colorIn)" radius={[6, 6, 0, 0]} maxBarSize={35} />
                 <Bar dataKey="Out" name={t('Stock Out')} fill="url(#colorOut)" radius={[6, 6, 0, 0]} maxBarSize={35} />
               </BarChart>
@@ -290,7 +294,7 @@ const Dashboard = () => {
         </div>
 
         {/* Pie Chart: Items per Category */}
-        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
+        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--slate-800)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Tag size={20} color="#8b5cf6" /> {t('Items per Category')}
           </h2>
@@ -347,7 +351,7 @@ const Dashboard = () => {
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ArrowDownCircle size={20} color="#10b981" /> {t('Recent Stock IN')}
             </h2>
-            <Link to="/stock-in" style={{ fontSize: '0.85rem', color: 'var(--primary-color)', textDecoration: 'none', fontWeight: '600' }}>View All &rarr;</Link>
+            <Link to="/stock-in" style={{ fontSize: '0.85rem', color: 'var(--primary-text)', textDecoration: 'none', fontWeight: '600' }}>View All &rarr;</Link>
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -363,7 +367,7 @@ const Dashboard = () => {
                   <tr key={idx} style={{ borderBottom: '1px solid var(--slate-100)' }}>
                     <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: '600' }}>{item.itemCode}</td>
                     <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: '500' }}>{item.itemName}</td>
-                    <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: '#10b981', fontWeight: 'bold', textAlign: 'right' }}>+{item.quantity}</td>
+                    <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--success-text)', fontWeight: 'bold', textAlign: 'right' }}>+{item.quantity}</td>
                   </tr>
                 )) : (
                   <tr>
@@ -381,7 +385,7 @@ const Dashboard = () => {
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ArrowUpCircle size={20} color="#ef4444" /> {t('Recent Stock OUT')}
             </h2>
-            <Link to="/stock-out" style={{ fontSize: '0.85rem', color: 'var(--primary-color)', textDecoration: 'none', fontWeight: '600' }}>View All &rarr;</Link>
+            <Link to="/stock-out" style={{ fontSize: '0.85rem', color: 'var(--primary-text)', textDecoration: 'none', fontWeight: '600' }}>View All &rarr;</Link>
           </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -397,7 +401,7 @@ const Dashboard = () => {
                   <tr key={idx} style={{ borderBottom: '1px solid var(--slate-100)' }}>
                     <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: '600' }}>{item.itemCode}</td>
                     <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: '500' }}>{item.itemName}</td>
-                    <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: '#ef4444', fontWeight: 'bold', textAlign: 'right' }}>-{item.quantity}</td>
+                    <td style={{ padding: '0.85rem 0', fontSize: '0.85rem', color: 'var(--danger-text)', fontWeight: 'bold', textAlign: 'right' }}>-{item.quantity}</td>
                   </tr>
                 )) : (
                   <tr>

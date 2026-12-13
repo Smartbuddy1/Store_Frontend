@@ -51,9 +51,9 @@ const CurrentStock = () => {
 
   // Determine status based on quantity
   const getStatus = (current, min) => {
-    if (current === 0) return { label: 'Empty', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.15)', rowBg: 'rgba(239, 68, 68, 0.05)', icon: AlertTriangle };
-    if (current <= min) return { label: 'Low', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', rowBg: 'rgba(245, 158, 11, 0.05)', icon: AlertCircle };
-    return { label: 'Good', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', rowBg: 'rgba(16, 185, 129, 0.05)', icon: CheckCircle };
+    if (current === 0) return { label: 'Empty', color: 'var(--danger-text)', bg: 'rgba(239, 68, 68, 0.15)', rowBg: 'rgba(239, 68, 68, 0.05)', icon: AlertTriangle };
+    if (current <= min) return { label: 'Low', color: 'var(--warning-text)', bg: 'rgba(245, 158, 11, 0.15)', rowBg: 'rgba(245, 158, 11, 0.05)', icon: AlertCircle };
+    return { label: 'Good', color: 'var(--success-text)', bg: 'rgba(16, 185, 129, 0.15)', rowBg: 'rgba(16, 185, 129, 0.05)', icon: CheckCircle };
   };
 
   const uniqueCategories = [...new Set(stockData.map(item => item.category))].filter(c => c !== 'N/A').sort();
@@ -122,10 +122,10 @@ const CurrentStock = () => {
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>Real-time inventory levels and alerts</p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: '#dc2626', border: '1.5px solid #dc2626', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <Download size={18} /> PDF
           </button>
-            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: '#059669', border: '1.5px solid #059669', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+            <button onClick={handleExportExcel} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <FileSpreadsheet size={18} /> Excel
           </button>
           </div>
@@ -185,7 +185,7 @@ const CurrentStock = () => {
         <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
-            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid #e2e8f0' }}>
+            <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>{t('ITEM CODE')}</div>
               </th>
@@ -258,10 +258,10 @@ const CurrentStock = () => {
                   <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontWeight: '600', fontSize: '0.95rem' }}>
                     {item.minStock}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: '#10b981', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--success-text)', whiteSpace: 'nowrap' }}>
                     + {(item.unit === 'Ltr' && item.totalIn > 0 && item.totalIn < 1) ? `${item.totalIn * 1000} ml` : (item.unit === 'Kgs' && item.totalIn > 0 && item.totalIn < 1) ? `${item.totalIn * 1000} gms` : item.totalIn}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: '#ef4444', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--danger-text)', whiteSpace: 'nowrap' }}>
                     - {(item.unit === 'Ltr' && item.totalOut > 0 && item.totalOut < 1) ? `${item.totalOut * 1000} ml` : (item.unit === 'Kgs' && item.totalOut > 0 && item.totalOut < 1) ? `${item.totalOut * 1000} gms` : item.totalOut}
                   </td>
                   <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
@@ -318,7 +318,7 @@ const CurrentStock = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: currentPage === 1 ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
               Previous
             </button>
             <span style={{ padding: '0.35rem 0.75rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>
@@ -327,7 +327,7 @@ const CurrentStock = () => {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages || totalPages === 0}
-              style={{ padding: '0.35rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
+              style={{ padding: '0.35rem 0.75rem', border: '1px solid var(--divider)', borderRadius: '4px', backgroundColor: (currentPage === totalPages || totalPages === 0) ? 'var(--slate-50)' : 'var(--surface-bg)', cursor: (currentPage === totalPages || totalPages === 0) ? 'not-allowed' : 'pointer', color: 'var(--slate-500)' }}>
               Next
             </button>
           </div>
@@ -352,7 +352,7 @@ const CurrentStock = () => {
             >
               ×
             </button>
-            <img src={parsePhotos(viewingPhoto.photoUrl)[0]} alt={viewingPhoto.name} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: '#f1f5f9' }} />
+            <img src={parsePhotos(viewingPhoto.photoUrl)[0]} alt={viewingPhoto.name} style={{ width: '100%', display: 'block', maxHeight: '70vh', objectFit: 'contain', backgroundColor: 'var(--slate-100)' }} />
             <div style={{ padding: '1rem', textAlign: 'center', fontWeight: 'bold', color: 'var(--slate-900)' }}>
               {viewingPhoto.name}
             </div>

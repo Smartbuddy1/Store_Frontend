@@ -66,7 +66,10 @@ function App() {
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Router>
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{ style: { background: 'var(--surface-bg)', color: 'var(--text-primary)', border: '1px solid var(--border-color)' } }}
+      />
     </AuthProvider>
   );
 }

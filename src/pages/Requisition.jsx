@@ -309,11 +309,11 @@ const Requisition = () => {
           </h2>
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--table-header-bg)', borderBottom: '1px solid var(--border-color)' }}>
                 {activeTab === 'REGULAR' && (
-                  <th style={{ padding: '1rem', width: '80px', textAlign: 'center' }}>
+                  <th className="select-all" style={{ padding: '1rem', width: '80px', textAlign: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
                       <input 
                         type="checkbox" 
@@ -337,7 +337,7 @@ const Requisition = () => {
               {records.map((item) => (
                 <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'transparent' }}>
                   {activeTab === 'REGULAR' && (
-                    <td style={{ padding: '1rem', textAlign: 'center' }}>
+                    <td data-label={t('SELECT')} style={{ padding: '1rem', textAlign: 'center' }}>
                       <input 
                         type="checkbox" 
                         checked={selectedItems.has(item.id)}
@@ -346,13 +346,13 @@ const Requisition = () => {
                       />
                     </td>
                   )}
-                  <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.code}</td>
-                  <td style={{ padding: '1rem', color: 'var(--text-primary)', fontWeight: '500' }}>{item.name}</td>
-                  <td style={{ padding: '1rem', color: 'var(--slate-500)' }}>{item.category.toUpperCase()}</td>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : 'var(--warning-text)', textAlign: 'right' }}>
+                  <td data-label={t('ITEM CODE')} style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.code}</td>
+                  <td data-label={t('ITEM NAME')} style={{ padding: '1rem', color: 'var(--text-primary)', fontWeight: '500' }}>{item.name}</td>
+                  <td data-label={t('CATEGORY')} style={{ padding: '1rem', color: 'var(--slate-500)' }}>{item.category.toUpperCase()}</td>
+                  <td data-label={t('CURRENT QTY')} style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : 'var(--warning-text)', textAlign: 'right' }}>
                     {item.currentQty} <span style={{ fontSize: '0.78rem', fontWeight: '400', color: 'var(--slate-500)' }}>{item.unit || 'Nos'}</span>
                   </td>
-                  <td style={{ padding: '1rem', textAlign: 'center' }}>
+                  <td data-label={t('REQ QTY')} style={{ padding: '1rem', textAlign: 'center' }}>
                     {activeTab === 'KIT' ? (
                       <span style={{ fontWeight: 'bold', color: 'var(--slate-900)' }}>{item.reqQty}</span>
                     ) : (
@@ -367,7 +367,7 @@ const Requisition = () => {
                       />
                     )}
                   </td>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : item.currentQty <= item.minStock ? 'var(--warning-text)' : 'var(--success-text)', textAlign: 'right' }}>
+                  <td data-label={t('STATUS')} style={{ padding: '1rem', fontWeight: 'bold', color: item.currentQty <= 0 ? 'var(--danger-text)' : item.currentQty <= item.minStock ? 'var(--warning-text)' : 'var(--success-text)', textAlign: 'right' }}>
                     {item.currentQty <= 0 ? "OUT OF STOCK" : item.currentQty <= item.minStock ? "LOW STOCK" : "GOOD STOCK"}
                   </td>
                 </tr>
@@ -392,7 +392,7 @@ const Requisition = () => {
     const pagedHistory = history.slice(startIdx, endIdx);
 
     return (
-      <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginTop: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
+      <div className="entry-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginTop: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
         <h2 style={{ margin: '0 0 1rem 0', color: 'var(--slate-800)', fontSize: '1.1rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <FileText size={20} color="var(--primary-color)" /> {t(title)} {t('History')}
           {historyStatus === 'ready' && (
@@ -402,7 +402,7 @@ const Requisition = () => {
           )}
         </h2>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--table-header-bg)', borderBottom: '1px solid var(--border-color)' }}>
                 <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('DATE')}</th>
@@ -429,11 +429,11 @@ const Requisition = () => {
               ) : (
                 pagedHistory.map((req) => (
                   <tr key={req.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ padding: '1rem', color: 'var(--slate-900)' }}>{new Date(req.createdAt).toLocaleString()}</td>
-                    <td style={{ padding: '1rem', color: 'var(--slate-500)', fontWeight: 'bold' }}>{req.exportFormat}</td>
-                    {isKit && <td style={{ padding: '1rem', color: 'var(--text-primary)' }}>{req.kitName || 'N/A'} {req.kitMultiplier ? `(x${req.kitMultiplier})` : ''}</td>}
-                    <td style={{ padding: '1rem', color: 'var(--slate-500)', textAlign: 'center' }}>{req.items?.length || 0}</td>
-                    <td style={{ padding: '1rem', textAlign: 'right' }}>
+                    <td data-label={t('DATE')} style={{ padding: '1rem', color: 'var(--slate-900)' }}>{new Date(req.createdAt).toLocaleString()}</td>
+                    <td data-label={t('EXPORT FORMAT')} style={{ padding: '1rem', color: 'var(--slate-500)', fontWeight: 'bold' }}>{req.exportFormat}</td>
+                    {isKit && <td data-label={t('KIT NAME')} style={{ padding: '1rem', color: 'var(--text-primary)' }}>{req.kitName || 'N/A'} {req.kitMultiplier ? `(x${req.kitMultiplier})` : ''}</td>}
+                    <td data-label={t('ITEMS COUNT')} style={{ padding: '1rem', color: 'var(--slate-500)', textAlign: 'center' }}>{req.items?.length || 0}</td>
+                    <td data-label={t('ACTIONS')} style={{ padding: '1rem', textAlign: 'right' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', alignItems: 'center' }}>
                         <button 
                           onClick={() => setSelectedHistory(req)}
@@ -457,7 +457,7 @@ const Requisition = () => {
           </table>
         </div>
         {historyStatus === 'ready' && totalPages > 1 && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <div className="record-pagination" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap', gap: '0.5rem' }}>
             <span style={{ color: 'var(--slate-500)', fontSize: '0.85rem' }}>
               {t('Showing')} {startIdx + 1}–{Math.min(endIdx, history.length)} {t('of')} {history.length}
             </span>
@@ -481,16 +481,16 @@ const Requisition = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
       
       {/* Header Section */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Requisition')}</h1>
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Generate material requisition for out of stock items or kits')}</p>
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="export-actions" style={{ display: 'flex', gap: '0.75rem' }}>
             <button disabled={exporting} onClick={() => handleExport('PDF')} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
               <FileText size={18} /> {selectedItems.size > 0 ? `PDF (${selectedItems.size})` : t('PDF')}
             </button>
@@ -501,7 +501,7 @@ const Requisition = () => {
         </div>
 
         {/* Tabs Navigation (Matches uploaded image format) */}
-        <div style={{ display: 'flex', borderBottom: '1px solid var(--border-color)', marginTop: '0.5rem' }}>
+        <div className="request-tabs" style={{ display: 'flex', borderBottom: '1px solid var(--border-color)', marginTop: '0.5rem' }}>
           <button
             onClick={() => { setActiveTab('REGULAR'); setSelectedHistory(null); }}
             style={{
@@ -541,12 +541,12 @@ const Requisition = () => {
         </div>
         
         {activeTab === 'REGULAR' && (
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
             <Search size={18} color="var(--slate-400)" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
             <input 
               type="text" 
-              placeholder={t("Search by Item Name or Code...")}
+              placeholder={t('Item name or code...')}
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
               style={{ width: '100%', padding: '0.75rem 1rem 0.75rem 2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--input-bg)', color: 'var(--text-primary)', fontSize: '0.95rem' }}
@@ -578,7 +578,7 @@ const Requisition = () => {
       </div>
 
       {activeTab === 'REGULAR' && (
-        <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
+        <div className="entry-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
           <h2 style={{ margin: '0 0 0.5rem 0', color: 'var(--slate-800)', fontSize: '1.1rem', fontWeight: 'bold' }}>{t('Add Good Stock Items')}</h2>
           <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-500)', fontSize: '0.9rem' }}>{t('Search and add normal stock items to this requisition.')}</p>
           
@@ -586,7 +586,7 @@ const Requisition = () => {
             <Search size={18} color="var(--slate-400)" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)' }} />
             <input 
               type="text" 
-              placeholder={t("Search by Item Name or Code...")}
+              placeholder={t('Item name or code...')}
               value={addSearchTerm}
               onChange={(e) => setAddSearchTerm(e.target.value)}
               style={{ width: '100%', padding: '0.75rem 1rem 0.75rem 2.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', fontSize: '0.95rem' }}
@@ -642,7 +642,7 @@ const Requisition = () => {
               {renderTable(currentRecords, t('Requisition Items'))}
 
               {/* Simple Pagination Buttons */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2rem' }}>
+              <div className="page-buttons" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2rem' }}>
                 <button 
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
@@ -666,11 +666,11 @@ const Requisition = () => {
 
       {activeTab === 'KIT' && (
         <>
-          <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
+          <div className="entry-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 2px 4px -1px rgba(0,0,0,0.05)' }}>
             <h2 style={{ margin: '0 0 0.5rem 0', color: 'var(--slate-800)', fontSize: '1.1rem', fontWeight: 'bold' }}>{t('Kit Requisition')}</h2>
             <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-500)', fontSize: '0.9rem' }}>{t('Select a kit/package to automatically generate a requisition list for its items.')}</p>
             
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="record-filters" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <RequiredField style={{ flex: 1 }}>
                 <select
                   value={selectedKitId}
@@ -714,14 +714,14 @@ const Requisition = () => {
       {/* History Items Modal */}
       {selectedHistory && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ backgroundColor: 'var(--surface-bg)', padding: '2rem', borderRadius: '12px', width: '90%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}>
+          <div className="dialog-panel" style={{ backgroundColor: 'var(--surface-bg)', padding: '2rem', borderRadius: '12px', width: '90%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <h2 style={{ margin: 0, color: 'var(--slate-800)', fontSize: '1.25rem', fontWeight: 'bold' }}>{t('Requisition Items')}</h2>
               <button onClick={() => setSelectedHistory(null)} style={{ background: 'none', border: 'none', fontSize: '2rem', cursor: 'pointer', color: 'var(--slate-500)', lineHeight: 1 }}>&times;</button>
             </div>
             
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--table-header-bg)', borderBottom: '1px solid var(--border-color)' }}>
                     <th style={{ padding: '1rem', color: 'var(--slate-600)', fontSize: '0.85rem', fontWeight: 'bold' }}>{t('ITEM CODE')}</th>
@@ -732,9 +732,9 @@ const Requisition = () => {
                 <tbody>
                   {selectedHistory.items?.map(item => (
                     <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                      <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.itemCode}</td>
-                      <td style={{ padding: '1rem', color: 'var(--text-primary)' }}>{item.itemName}</td>
-                      <td style={{ padding: '1rem', color: 'var(--primary-text)', textAlign: 'right', fontWeight: 'bold' }}>{item.reqQty}</td>
+                      <td data-label={t('ITEM CODE')} style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: 'bold' }}>{item.itemCode}</td>
+                      <td data-label={t('ITEM NAME')} style={{ padding: '1rem', color: 'var(--text-primary)' }}>{item.itemName}</td>
+                      <td data-label={t('REQ QTY')} style={{ padding: '1rem', color: 'var(--primary-text)', textAlign: 'right', fontWeight: 'bold' }}>{item.reqQty}</td>
                     </tr>
                   ))}
                 </tbody>

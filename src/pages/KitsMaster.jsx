@@ -136,8 +136,8 @@ const KitsMaster = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+      <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>Kits / Packages Master</h1>
           <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>Define reusable sets of items for bulk dispatch</p>
@@ -147,10 +147,10 @@ const KitsMaster = () => {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+      <div className="kit-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
         {kits.map(kit => (
           <div key={kit.id} style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '12px', border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-            <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--slate-50)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="kit-heading" style={{ padding: '1.25rem', borderBottom: '1px solid var(--border-color)', backgroundColor: 'var(--slate-50)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Package size={20} color="#3b82f6" />
                 <h3 style={{ margin: 0, fontWeight: 'bold', color: 'var(--slate-900)' }}>{kit.kitName}</h3>
@@ -198,7 +198,7 @@ const KitsMaster = () => {
 
       {isModalOpen && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '90%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div className="dialog-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '90%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto' }}>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>{editingKitId ? 'Edit Kit' : 'Create New Kit'}</h2>
             
             <div style={{ marginBottom: '2rem' }}>
@@ -208,14 +208,14 @@ const KitsMaster = () => {
               </div>
             </div>
 
-            <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="kit-heading" style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ fontWeight: 'bold' }}>Kit Items</h3>
               <button onClick={addKitItemRow} style={{ backgroundColor: 'var(--slate-100)', color: 'var(--primary-text)', border: 'none', padding: '0.5rem 1rem', borderRadius: '8px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Plus size={16} /> Add Item
               </button>
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '2rem' }}>
+            <table className="record-table kit-editor" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '2rem' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--slate-50)' }}>
                   <th style={{ padding: '0.75rem', textAlign: 'left' }}>Item Code / Name<RequiredMark /></th>
@@ -226,7 +226,7 @@ const KitsMaster = () => {
               <tbody>
                 {kitItems.map((ki, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ padding: '0.75rem', verticalAlign: 'top' }}>
+                    <td data-label="Item Code / Name" style={{ padding: '0.75rem', verticalAlign: 'top' }}>
                       <div 
                         style={{ position: 'relative' }}
                         onBlur={(e) => {
@@ -240,16 +240,16 @@ const KitsMaster = () => {
                           value={ki.itemCode}
                           onChange={e => updateKitItem(i, 'itemCode', e.target.value)}
                           onFocus={() => setActiveDropdownIndex(i)}
-                          placeholder="Type Code or Name (Click to search)"
+                          placeholder="Item name or code"
                           style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
                         />
                         
                         {activeDropdownIndex === i && (
-                          <div style={{ position: 'absolute', top: '100%', left: 0, width: '350px', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)', zIndex: 50, marginTop: '4px', overflow: 'hidden' }}>
+                          <div className="item-options" style={{ position: 'absolute', top: '100%', left: 0, width: '350px', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)', zIndex: 50, marginTop: '4px', overflow: 'hidden' }}>
                             <div style={{ padding: '0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                               <input 
                                 type="text" 
-                                placeholder="Search by Item Name or Code..." 
+                                placeholder="Item name or code..."
                                 value={itemSearchTerm}
                                 onChange={(e) => setItemSearchTerm(e.target.value)}
                                 autoFocus
@@ -289,7 +289,7 @@ const KitsMaster = () => {
                         </div>
                       )}
                     </td>
-                    <td style={{ padding: '0.75rem', verticalAlign: 'top' }}>
+                    <td data-label="Quantity" style={{ padding: '0.75rem', verticalAlign: 'top' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                         <input 
                           type="number" 
@@ -322,7 +322,7 @@ const KitsMaster = () => {
                         )}
                       </div>
                     </td>
-                    <td style={{ padding: '0.75rem', textAlign: 'center', verticalAlign: 'top' }}>
+                    <td data-label="Action" style={{ padding: '0.75rem', textAlign: 'center', verticalAlign: 'top' }}>
                       <button onClick={() => removeKitItem(i)} style={{ background: 'none', border: 'none', color: 'var(--danger-text)', cursor: 'pointer' }}>
                         <Trash2 size={18} />
                       </button>
@@ -345,7 +345,7 @@ const KitsMaster = () => {
               ))}
             </datalist>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+            <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
               <button onClick={() => setIsModalOpen(false)} style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'transparent', cursor: 'pointer', fontWeight: 'bold' }}>
                 Cancel
               </button>

@@ -81,10 +81,10 @@ const Dashboard = () => {
   ];
 
   return (
-    <div style={{ padding: '0 2rem 2rem 2rem', fontFamily: 'var(--font-sans)', minHeight: '100%', backgroundColor: 'var(--slate-50)' }}>
+    <div className="store-page dashboard-page" style={{ padding: '0 2rem 2rem 2rem', fontFamily: 'var(--font-sans)', minHeight: '100%', backgroundColor: 'var(--slate-50)' }}>
       
       {/* Header Section */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+      <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
         <div>
           <h1 style={{ fontSize: '2.2rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, fontFamily: 'var(--font-heading)' }}>
             {t('Welcome to')} <span style={{ color: 'var(--primary-text)' }}>{t('Dashboard')}</span>
@@ -183,7 +183,7 @@ const Dashboard = () => {
       {/* Quick Links */}
       <div style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--slate-900)', marginBottom: '1rem' }}>{t('Quick Actions')}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
+        <div className="quick-links" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
           
           <Link to="/item-master" state={{ openAddModal: true }} style={{ textDecoration: 'none' }}>
             <div className="hover-card" style={{ backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'all 0.2s', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
@@ -256,7 +256,7 @@ const Dashboard = () => {
       <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
         
         {/* Bar Chart: Last 7 Days Stock In vs Out */}
-        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
+        <div className="chart-panel" style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--slate-800)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Activity size={20} color="#3b82f6" /> {t('Last 7 Days (Stock In vs Out)')}
           </h2>
@@ -294,7 +294,7 @@ const Dashboard = () => {
         </div>
 
         {/* Pie Chart: Items per Category */}
-        <div style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
+        <div className="chart-panel" style={{ flex: '1 1 min(400px, 100%)', backgroundColor: 'var(--surface-bg)', padding: '1.5rem', borderRadius: '16px', border: '1px solid var(--divider)', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.05)' }}>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--slate-800)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Tag size={20} color="#8b5cf6" /> {t('Items per Category')}
           </h2>
@@ -346,7 +346,7 @@ const Dashboard = () => {
       <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
         
         {/* Recent Stock In Card */}
-        <div style={{ flex: '1 1 calc(50% - 0.75rem)', minWidth: '300px', backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+        <div className="recent-panel" style={{ flex: '1 1 calc(50% - 0.75rem)', minWidth: '300px', backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ArrowDownCircle size={20} color="#10b981" /> {t('Recent Stock IN')}
@@ -380,7 +380,7 @@ const Dashboard = () => {
         </div>
 
         {/* Recent Stock Out Card */}
-        <div style={{ flex: '1 1 calc(50% - 0.75rem)', minWidth: '300px', backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
+        <div className="recent-panel" style={{ flex: '1 1 calc(50% - 0.75rem)', minWidth: '300px', backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '1.5rem', border: '1px solid var(--border-color)', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ArrowUpCircle size={20} color="#ef4444" /> {t('Recent Stock OUT')}

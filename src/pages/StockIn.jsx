@@ -1,3 +1,4 @@
+import ItemThumbnail from '../components/ItemThumbnail';
 import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
@@ -520,7 +521,7 @@ const StockIn = () => {
   ));
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
 
       {/* Header Section */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -531,7 +532,7 @@ const StockIn = () => {
       </div>
 
       {/* Inline Form Section (Add New) */}
-      <div ref={formRef} style={{
+      <div className="entry-panel" ref={formRef} style={{
         backgroundColor: 'var(--surface-bg)',
         borderRadius: '12px',
         padding: '1.5rem',
@@ -544,7 +545,7 @@ const StockIn = () => {
           {t('Record Stock In')}
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+        <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Date')}<RequiredMark /></label>
             <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
@@ -595,7 +596,7 @@ const StockIn = () => {
                 <Hash size={18} color='var(--text-secondary)' />
                 <input
                   type="text"
-                  placeholder="e.g. E-001 (Click to search)"
+                  placeholder="Search item code..."
                   value={newItemCode}
                   onChange={handleItemCodeChange}
                   onFocus={() => setShowItemDropdown(true)}
@@ -604,11 +605,11 @@ const StockIn = () => {
               </div>
 
               {showItemDropdown && (
-                <div style={{ position: 'absolute', top: '100%', left: 0, width: '350px', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)', zIndex: 50, marginTop: '4px', overflow: 'hidden' }}>
+                <div className="item-options" style={{ position: 'absolute', top: '100%', left: 0, width: '350px', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1)', zIndex: 50, marginTop: '4px', overflow: 'hidden' }}>
                   <div style={{ padding: '0.75rem', borderBottom: '1px solid var(--border-color)' }}>
                     <input
                       type="text"
-                      placeholder="Search by Item Name or Code..."
+                      placeholder="Item name or code..."
                       value={itemSearchTerm}
                       onChange={(e) => setItemSearchTerm(e.target.value)}
                       autoFocus
@@ -755,7 +756,7 @@ const StockIn = () => {
             </div>
           </div>
 
-          <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
+          <div className="form-actions" style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
             <button
               onClick={() => {
                 setNewTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
@@ -795,7 +796,7 @@ const StockIn = () => {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           backdropFilter: 'blur(4px)'
         }}>
-          <div style={{
+          <div className="dialog-panel" style={{
             backgroundColor: 'var(--surface-bg)',
             borderRadius: '16px',
             padding: '2rem',
@@ -813,7 +814,7 @@ const StockIn = () => {
               {t('Edit Stock In')}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+            <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Date')}<RequiredMark /></label>
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--slate-100)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
@@ -907,7 +908,7 @@ const StockIn = () => {
                 </div>
               </div>
 
-              <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
+              <div className="form-actions" style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
                 <button
                   onClick={cancelStockEdit}
                   style={{
@@ -934,7 +935,7 @@ const StockIn = () => {
       )}
 
       {/* Export Buttons */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
+      <div className="export-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
         <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <Download size={18} /> PDF
         </button>
@@ -944,12 +945,12 @@ const StockIn = () => {
       </div>
 
       {/* Filters Section */}
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
+      <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
         <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
           <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
           <input
             type="text"
-            placeholder="Search by Item Name or Code..."
+            placeholder="Item name or code..."
             value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
             style={{
@@ -991,12 +992,12 @@ const StockIn = () => {
         </SearchableSelect>
       </div>
 
-      <div style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '2rem', padding: '1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+      <div className="period-filters" style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '2rem', padding: '1rem', backgroundColor: 'var(--surface-bg)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
 
         {/* Filter Type Options */}
         <div>
           <label style={{ display: 'block', marginBottom: '0.75rem', fontWeight: 'bold', color: 'var(--slate-600)', fontSize: '0.85rem' }}>Filter Type</label>
-          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', height: '42px' }}>
+          <div className="period-options" style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', height: '42px' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--slate-700)', fontSize: '0.95rem' }}>
               <input
                 type="radio"
@@ -1038,7 +1039,7 @@ const StockIn = () => {
             </select>
           </div>
         ) : (
-          <div style={{ display: 'flex', gap: '1rem' }}>
+          <div className="period-range" style={{ display: 'flex', gap: '1rem' }}>
             <div>
               <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', color: 'var(--slate-600)', fontSize: '0.85rem' }}>From Date</label>
               <input
@@ -1071,7 +1072,7 @@ const StockIn = () => {
           const currentRecords = stockEntries;
           return (
             <>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
                     <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
@@ -1107,46 +1108,28 @@ const StockIn = () => {
                 <tbody>
                   {currentRecords.map((entry) => (
                     <tr key={entry.id} style={{ borderBottom: '1px solid var(--divider)' }}>
-                      <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{entry.date}</td>
-                      <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{formatTime12h(entry.time) || 'N/A'}</td>
-                      <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>{entry.itemCode}</td>
-                      <td style={{ padding: '1.25rem 1rem' }}>
+                      <td data-label={t('DATE')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{entry.date}</td>
+                      <td data-label={t('TIME')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{formatTime12h(entry.time) || 'N/A'}</td>
+                      <td data-label={t('ITEM CODE')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>{entry.itemCode}</td>
+                      <td data-label={t('ITEM NAME')} style={{ padding: '1.25rem 1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                          {(() => {
-                            const coverPhoto = getCoverPhoto(entry.photoUrl);
-                            return coverPhoto ? (
-                              <img
-                                loading="lazy"
-                                src={coverPhoto}
-                                alt={entry.itemName}
-                                onClick={() => setViewingPhoto(entry)}
-                                style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover', cursor: 'pointer', border: '1px solid var(--border-color)', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}
-                              />
-                            ) : (
-                              <div style={{
-                                width: '32px', height: '32px', borderRadius: '50%',
-                                backgroundColor: 'var(--slate-200)', color: 'var(--slate-700)',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontWeight: 'bold', fontSize: '0.8rem'
-                              }}>{entry.itemName ? entry.itemName.charAt(0) : '?'}</div>
-                            );
-                          })()}
+                          <ItemThumbnail compact src={getCoverPhoto(entry.photoUrl)} itemName={entry.itemName} onPreview={() => setViewingPhoto(entry)} />
                           <span style={{ color: 'var(--slate-700)', fontWeight: '600', fontSize: '0.95rem' }}>{entry.itemName}</span>
                         </div>
                       </td>
-                      <td style={{ padding: '1.25rem 1rem' }}>
+                      <td data-label={t('CATEGORY')} style={{ padding: '1.25rem 1rem' }}>
                         <span style={{ backgroundColor: 'var(--slate-100)', color: 'var(--slate-600)', padding: '0.35rem 0.75rem', borderRadius: '20px', fontWeight: 'bold', fontSize: '0.85rem' }}>
                           {entry.category}
                         </span>
                       </td>
-                      <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>
+                      <td data-label={t('UNIT')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>
                         {entry.unit}
                       </td>
-                      <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>
+                      <td data-label={t('RECEIVED FROM')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>
                         {(entry.isSiteOutReturn ? entry.receivedFrom : entry.source) || '—'}
                       </td>
-                      <td className="stock-in-supplier-cell">{entry.supplierName ?? '—'}</td>
-                      <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
+                      <td data-label={t('SUPPLIER NAME')} className="stock-in-supplier-cell">{entry.supplierName ?? '—'}</td>
+                      <td data-label={t('QUANTITY ADDED')} style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                         <span style={{
                           backgroundColor: 'var(--success-bg)', color: 'var(--success-text)',
                           padding: '0.35rem 0.75rem', borderRadius: '20px',
@@ -1159,7 +1142,7 @@ const StockIn = () => {
                               : `${entry.quantity} ${entry.unit}`}
                         </span>
                       </td>
-                      <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
+                      <td data-label={t('ACTION')} style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
                           <button onClick={() => setViewingItem(entry)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--success-text)' }}><Eye size={16} /></button>
                           {entry.isSiteOutReturn ? (
@@ -1192,7 +1175,7 @@ const StockIn = () => {
               </table>
 
               {/* Pagination UI */}
-              <div style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+              <div className="record-pagination" style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
                 <span>Showing {stockEntries.length} entries of {totalRecords} total</span>
                 <div style={{ display: 'flex', gap: '0.25rem' }}>
                   <button
@@ -1227,7 +1210,7 @@ const StockIn = () => {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 1000, padding: '1rem'
         }}>
-          <div style={{
+          <div className="dialog-panel" style={{
             backgroundColor: 'var(--surface-bg)', borderRadius: '16px', width: '100%', maxWidth: '500px',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', overflow: 'hidden'
           }}>
@@ -1241,39 +1224,39 @@ const StockIn = () => {
               </button>
             </div>
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Date:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.date}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Code:</span>
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.itemCode}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Name:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.itemName}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Category:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.category}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Unit:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.unit}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Received From:</span>
                 <span style={{ color: 'var(--slate-900)' }}>
                   {(viewingItem.isSiteOutReturn ? viewingItem.receivedFrom : viewingItem.source) || '—'}
                 </span>
               </div>
               {viewingItem.supplierName && (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+                <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                   <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>{t('Supplier Name')}</span>
                   <span style={{ color: 'var(--slate-900)' }}>{viewingItem.supplierName}</span>
                 </div>
               )}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Quantity Added:</span>
                 <span style={{ color: 'var(--success-text)', fontWeight: 'bold' }}>+ {viewingItem.quantity}</span>
               </div>
@@ -1350,7 +1333,7 @@ const StockIn = () => {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           backdropFilter: 'blur(4px)', padding: '1rem'
         }}>
-          <div style={{
+          <div className="dialog-panel" style={{
             backgroundColor: 'var(--surface-bg)',
             borderRadius: '16px',
             padding: '2rem',
@@ -1378,7 +1361,7 @@ const StockIn = () => {
               {t('Add Item to Item Master')}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+            <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ gridColumn: '1 / -1' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--slate-600)', fontWeight: '600', fontSize: '0.875rem' }}>
                   {t('Item Name')}<RequiredMark />
@@ -1518,7 +1501,7 @@ const StockIn = () => {
                   </div>
 
                   {addModalPhotos.length > 0 && (
-                    <div style={{ display: 'flex', gap: '10px' }}>
+                    <div className="photo-strip" style={{ display: 'flex', gap: '10px' }}>
                       {addModalPhotos.map((photo, idx) => (
                         <div key={idx} style={{ position: 'relative', width: '50px', height: '50px', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', flexShrink: 0 }}>
                           <img src={photo} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1531,7 +1514,7 @@ const StockIn = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
+            <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', borderTop: '1px solid var(--border-color)', paddingTop: '1.25rem' }}>
               <button
                 type="button"
                 onClick={() => setIsAddItemModalOpen(false)}

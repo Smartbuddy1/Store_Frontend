@@ -1,3 +1,4 @@
+import ItemThumbnail from '../components/ItemThumbnail';
 import SearchableSelect from '../components/SearchableSelect';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import RequiredMark from '../components/RequiredMark';
@@ -22,7 +23,7 @@ const newMovement = () => {
 const displayQuantity = (quantity, unit) => `${Number(quantity.toPrecision(12))} ${unit}`;
 const displayDate = (date) => date.slice(0, 10);
 const quantityLimit = quantity => Number(quantity.toPrecision(15));
-const historyColumns = ['Date', 'Site Location', 'Item Code', 'Item Name', 'Category (Auto)', 'Quantity Return', 'Actions'];
+const historyColumns = ['Date', 'Site Location', 'Item Code', 'Item Name', 'Category (Auto)', 'Quantity Out', 'Actions'];
 const returnColumns = ['Date', 'Site Location', 'Item Code', 'Item Name', 'Category (Auto)', 'Quantity Return', 'Actions'];
 const returnHasChanged = (entry, original) => entry.itemCode !== original.itemCode || Number(entry.quantity) !== original.quantity ||
   (entry.condition || null) !== original.condition;
@@ -51,18 +52,6 @@ const getCoverPhoto = (photoData) => {
   }
 };
 
-const ItemThumbnail = ({ photoData, itemName }) => {
-  const source = getCoverPhoto(photoData);
-  const [failedSource, setFailedSource] = useState(null);
-
-  return source && source !== failedSource ? (
-    <img className="site-out-item-thumbnail" src={source} alt="" loading="lazy"
-      onError={() => setFailedSource(source)} />
-  ) : (
-    <span className="site-out-item-thumbnail" aria-hidden="true">{itemName?.trim().charAt(0).toUpperCase() || 'Ã¢â‚¬â€'}</span>
-  );
-};
-
 const SiteOutDetails = ({ record, photoData, onReturn }) => {
   const fields = [
     ['Date', displayDate(record.date)],
@@ -78,7 +67,7 @@ const SiteOutDetails = ({ record, photoData, onReturn }) => {
   return (
     <div className="site-out-details">
       <div className="site-out-item-label">
-        <ItemThumbnail photoData={photoData} itemName={record.itemName} />
+        <ItemThumbnail src={getCoverPhoto(photoData)} itemName={record.itemName} />
         <div>
           <strong>{record.itemName}</strong>
           <span className="site-out-secondary">{record.itemCode}</span>
@@ -189,7 +178,7 @@ const SiteItemPicker = ({ id = 'site-out-item', label = 'Item Code', placeholder
         <div id={`${id}-options`} className="site-out-item-options">
           <div className="site-out-item-search">
             <input type="search" className="form-input" value={search} autoFocus
-              aria-label={t('Search by Item Name or Code...')} placeholder={t('Search by Item Name or Code...')}
+              aria-label={t('Search by Item Name or Code...')} placeholder={t('Item name or code...')}
               onChange={event => setSearch(event.target.value)}
               onKeyDown={event => { if (event.key === 'Enter') event.preventDefault(); }} />
           </div>
@@ -927,7 +916,7 @@ const SiteOut = () => {
             <div className="site-out-search-input">
               <Search size={18} aria-hidden="true" />
               <input className="form-input" type="search" aria-label={t('Search')}
-                placeholder={t('Search by Item Name or Code...')} value={returnQuery.search}
+                placeholder={t('Item name or code...')} value={returnQuery.search}
                 onChange={event => setReturnQuery(previous => ({ ...previous, search: event.target.value }))} />
             </div>
             <select className="form-input" aria-label={t('All Categories')} value={returnQuery.category}
@@ -972,17 +961,25 @@ const SiteOut = () => {
               </div>
             )}
           </div>
-          <div className="site-out-table"><table className="premium-table">
+          <div className="site-out-table"><table className="premium-table record-table">
             <thead><tr>{returnColumns.map(label => <th key={label}>{t(label)}</th>)}</tr></thead>
             <tbody>
               {historyStatus === 'loading' && <tr><td colSpan={returnColumns.length} role="status">{t('Loading Site ReturnsÃ¢â‚¬Â¦')}</td></tr>}
               {historyStatus === 'error' && <tr><td colSpan={returnColumns.length} role="alert">{t(historyError)}</td></tr>}
               {historyStatus === 'ready' && returnedRows.length === 0 && <tr><td colSpan={returnColumns.length}>{t('No Site Returns records found.')}</td></tr>}
               {returnedRows.map(entry => <tr key={entry.id}>
-                <td>{displayDate(entry.date)}</td><td>{entry.location || 'Ã¢â‚¬â€'}</td><td>{entry.itemCode}</td><td>{entry.itemName}</td>
-                <td>{entry.category ? <span className="site-out-category-badge">{entry.category}</span> : 'Ã¢â‚¬â€'}</td>
-                <td>{displayQuantity(entry.quantity, entry.unit)}</td>
-                <td>
+                <td data-label={t('Date')}>{displayDate(entry.date)}</td>
+                <td data-label={t('Site Location')}>{entry.location || 'Ã¢â‚¬â€'}</td>
+                <td data-label={t('Item Code')}>{entry.itemCode}</td>
+                <td data-label={t('Item Name')}>
+                  <div className="site-out-item-label">
+                    <ItemThumbnail src={getCoverPhoto(itemsByCode.get(entry.itemCode)?.photo_url)} itemName={entry.itemName} />
+                    <strong>{entry.itemName}</strong>
+                  </div>
+                </td>
+                <td data-label={t('Category')}>{entry.category ? <span className="site-out-category-badge">{entry.category}</span> : 'Ã¢â‚¬â€'}</td>
+                <td data-label={t('Quantity Return')}>{displayQuantity(entry.quantity, entry.unit)}</td>
+                <td data-label={t('Actions')}>
                   <div className="site-out-record-actions">
                     <button type="button" className="btn btn-secondary site-out-action-icon site-out-view"
                       aria-label={t('View Site Return details')} title={t('View Site Return details')}
@@ -1027,7 +1024,7 @@ const SiteOut = () => {
           <div className="site-out-search-input">
             <Search size={18} aria-hidden="true" />
             <input id="site-out-search" className="form-input" type="search" aria-label={t('Search')}
-              placeholder={t('Search by Item Name or Code...')}
+              placeholder={t('Item name or code...')}
               value={query.search} onChange={event => updateFilter('search', event.target.value)} />
           </div>
           <select className="form-input" aria-label={t('All Categories')} value={query.category}
@@ -1086,7 +1083,7 @@ const SiteOut = () => {
         </div>
 
         <div className="site-out-table">
-          <table className="premium-table">
+          <table className="premium-table record-table">
             <thead>
               <tr>
                 {historyColumns.map(label => (
@@ -1104,18 +1101,18 @@ const SiteOut = () => {
               {historyStatus === 'ready' && history.records.length === 0 && <tr><td colSpan={historyColumns.length}>{t('No Site Out records found.')}</td></tr>}
               {historyStatus === 'ready' && history.records.map(record => (
                 <tr key={record.id}>
-                  <td>{displayDate(record.date)}</td>
-                  <td>{record.location || record.projectName || 'Ã¢â‚¬â€'}</td>
-                  <td>{record.itemCode}</td>
-                  <td>
+                  <td data-label={t('Date')}>{displayDate(record.date)}</td>
+                  <td data-label={t('Site Location')}>{record.location || record.projectName || 'Ã¢â‚¬â€'}</td>
+                  <td data-label={t('Item Code')}>{record.itemCode}</td>
+                  <td data-label={t('Item Name')}>
                     <div className="site-out-item-label">
-                      <ItemThumbnail photoData={itemsByCode.get(record.itemCode)?.photo_url} itemName={record.itemName} />
+                      <ItemThumbnail src={getCoverPhoto(itemsByCode.get(record.itemCode)?.photo_url)} itemName={record.itemName} />
                       <strong>{record.itemName}</strong>
                     </div>
                   </td>
-                  <td>{record.category ? <span className="site-out-category-badge">{record.category}</span> : 'Ã¢â‚¬â€'}</td>
-                  <td>{displayQuantity(record.quantity, record.unit)}</td>
-                  <td>
+                  <td data-label={t('Category')}>{record.category ? <span className="site-out-category-badge">{record.category}</span> : 'Ã¢â‚¬â€'}</td>
+                  <td data-label={t('Quantity Out')}>{displayQuantity(record.quantity, record.unit)}</td>
+                  <td data-label={t('Actions')}>
                     <div className="site-out-record-actions">
                       <button type="button" className="btn btn-secondary site-out-action-icon site-out-view"
                         onClick={() => setViewingRecord(record)} aria-label={t('View Site Out details')}

@@ -127,16 +127,16 @@ const Alerts = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
       
       {/* Header Section */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Alerts')}</h1>
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Monitor items that need immediate attention or restocking')}</p>
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="export-actions" style={{ display: 'flex', gap: '0.75rem' }}>
             <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <Download size={18} /> PDF
           </button>
@@ -146,7 +146,7 @@ const Alerts = () => {
           </div>
         </div>
         
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
             <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
             <input 
@@ -192,7 +192,7 @@ const Alerts = () => {
       {/* Out of Stock Section */}
       {(selectedStatus === '' || selectedStatus === 'OUT OF STOCK') && (
       <div style={{ marginBottom: '3rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+        <div className="alert-heading" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
           <AlertTriangle size={24} color="#ef4444" />
           <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--danger-text)', margin: 0 }}>Out of Stock</h2>
           <span style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
@@ -201,7 +201,7 @@ const Alerts = () => {
         </div>
 
         <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--danger-bg)', borderBottom: '1px solid var(--border-color)' }}>
                 <th style={{ color: 'var(--danger-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
@@ -214,13 +214,13 @@ const Alerts = () => {
             <tbody>
               {currentOutRecords.map((item) => (
                 <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--danger-text)' }}>{item.code}</td>
-                  <td style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '600' }}>{item.name}</td>
-                  <td style={{ padding: '1rem' }}>
+                  <td data-label={t('ITEM CODE')} style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--danger-text)' }}>{item.code}</td>
+                  <td data-label={t('ITEM NAME')} style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '600' }}>{item.name}</td>
+                  <td data-label={t('CATEGORY')} style={{ padding: '1rem' }}>
                     <span style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
                   </td>
-                  <td style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '500' }}>{item.unit}</td>
-                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--danger-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
+                  <td data-label={t('UNIT')} style={{ padding: '1rem', color: 'var(--danger-text)', fontWeight: '500' }}>{item.unit}</td>
+                  <td data-label={t('CURRENT QTY')} style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--danger-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
                     {item.currentQty}
                   </td>
                 </tr>
@@ -237,7 +237,7 @@ const Alerts = () => {
         </div>
         
         {/* Pagination UI for Out of Stock */}
-        <div style={{ padding: '1rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+        <div className="record-pagination" style={{ padding: '1rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
           <span>Showing {outOfStockItems.length > 0 ? (Math.min(indexOfFirstOut + recordsPerPage, outOfStockItems.length)) - (indexOfFirstOut) : 0} of {outOfStockItems.length} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button
@@ -263,7 +263,7 @@ const Alerts = () => {
       {/* Low Stock Section */}
       {(selectedStatus === '' || selectedStatus === 'LOW STOCK') && (
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+        <div className="alert-heading" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
           <AlertCircle size={24} color="#f59e0b" />
           <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--warning-text)', margin: 0 }}>Low Stock</h2>
           <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 'bold' }}>
@@ -272,7 +272,7 @@ const Alerts = () => {
         </div>
 
         <div style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--warning-bg)', borderBottom: '1px solid var(--border-color)' }}>
                 <th style={{ color: 'var(--warning-text)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('ITEM CODE')}</th>
@@ -286,16 +286,16 @@ const Alerts = () => {
             <tbody>
               {currentLowRecords.map((item) => (
                 <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
-                  <td style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--warning-text)' }}>{item.code}</td>
-                  <td style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '600' }}>{item.name}</td>
-                  <td style={{ padding: '1rem' }}>
+                  <td data-label={t('ITEM CODE')} style={{ padding: '1rem', fontWeight: 'bold', color: 'var(--warning-text)' }}>{item.code}</td>
+                  <td data-label={t('ITEM NAME')} style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '600' }}>{item.name}</td>
+                  <td data-label={t('CATEGORY')} style={{ padding: '1rem' }}>
                     <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.8rem' }}>{item.category}</span>
                   </td>
-                  <td style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '500' }}>{item.unit}</td>
-                  <td style={{ padding: '1rem', textAlign: 'right', color: 'var(--warning-text)', fontWeight: '600' }}>
+                  <td data-label={t('UNIT')} style={{ padding: '1rem', color: 'var(--warning-text)', fontWeight: '500' }}>{item.unit}</td>
+                  <td data-label={t('MIN STOCK')} style={{ padding: '1rem', textAlign: 'right', color: 'var(--warning-text)', fontWeight: '600' }}>
                     {item.minStock}
                   </td>
-                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--warning-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
+                  <td data-label={t('CURRENT QTY')} style={{ padding: '1rem', textAlign: 'right', fontWeight: 'bold', color: 'var(--warning-text)', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
                     {item.currentQty}
                   </td>
                 </tr>
@@ -312,7 +312,7 @@ const Alerts = () => {
         </div>
 
         {/* Pagination UI for Low Stock */}
-        <div style={{ padding: '1rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+        <div className="record-pagination" style={{ padding: '1rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
           <span>Showing {lowStockItems.length > 0 ? (Math.min(indexOfFirstLow + recordsPerPage, lowStockItems.length)) - (indexOfFirstLow) : 0} of {lowStockItems.length} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button

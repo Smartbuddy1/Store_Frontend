@@ -295,7 +295,7 @@ const Layout = () => {
 
               {/* PROFILE DROPDOWN CARD */}
               {isProfileOpen && (
-                <div style={{ 
+                <div className="profile-menu" style={{
                   position: 'absolute', top: '50px', right: '0', width: '320px', 
                   backgroundColor: 'var(--surface-bg)', borderRadius: '12px', 
                   boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)', overflow: 'hidden', zIndex: 1000,
@@ -361,7 +361,7 @@ const Layout = () => {
             </div>
           </div>
         </header>
-        <div className="page-content" style={{ display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 64px)' }}>
+        <div className="page-content" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           <div style={{ flex: '1 0 auto' }}>
             <Outlet />
           </div>

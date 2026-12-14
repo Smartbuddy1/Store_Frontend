@@ -1,3 +1,4 @@
+import ItemThumbnail from '../components/ItemThumbnail';
 import React, { useState, useEffect } from 'react';
 import { Search, ArrowUpDown, AlertTriangle, CheckCircle, AlertCircle, FileText, FileSpreadsheet, Download } from 'lucide-react';
 import { exportToPDF } from '../utils/pdfExport';
@@ -112,16 +113,16 @@ const CurrentStock = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', minHeight: '100%' }}>
       
       {/* Header Section */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Current Stock')}</h1>
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>Real-time inventory levels and alerts</p>
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="export-actions" style={{ display: 'flex', gap: '0.75rem' }}>
             <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
             <Download size={18} /> PDF
           </button>
@@ -131,7 +132,7 @@ const CurrentStock = () => {
           </div>
         </div>
         
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
             <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
             <input 
@@ -183,7 +184,7 @@ const CurrentStock = () => {
         overflow: 'hidden'
       }}>
         <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
             <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
@@ -222,52 +223,36 @@ const CurrentStock = () => {
               
               return (
                 <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: status.rowBg }}>
-                  <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>
+                  <td data-label={t('ITEM CODE')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>
                     {item.code}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem' }}>
+                  <td data-label={t('ITEM NAME')} style={{ padding: '1.25rem 1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                      {parsePhotos(item.photoUrl).length > 0 ? (
-                        <img 
-                          src={parsePhotos(item.photoUrl)[0]} 
-                          alt={item.name} 
-                          onClick={() => setViewingPhoto(item)}
-                          style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', cursor: 'pointer', border: '1px solid var(--border-color)', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }} 
-                        />
-                      ) : (
-                        <div style={{ 
-                          width: '40px', height: '40px', borderRadius: '50%', 
-                          backgroundColor: 'var(--slate-200)', color: 'var(--slate-700)',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          fontWeight: 'bold', fontSize: '0.9rem'
-                        }}>
-                          {item.name.charAt(0)}
-                        </div>
-                      )}
+                      <ItemThumbnail src={parsePhotos(item.photoUrl)[0]} itemName={item.name} onPreview={() => setViewingPhoto(item)} />
                       <span style={{ color: 'var(--slate-700)', fontWeight: '600', fontSize: '0.95rem' }}>
                         {item.name}
                       </span>
                     </div>
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>
+                  <td data-label={t('CATEGORY')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>
                     {item.category.toUpperCase()}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>
+                  <td data-label={t('UNIT')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>
                     {item.unit}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontWeight: '600', fontSize: '0.95rem' }}>
+                  <td data-label={t('MIN STOCK')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontWeight: '600', fontSize: '0.95rem' }}>
                     {item.minStock}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--success-text)', whiteSpace: 'nowrap' }}>
+                  <td data-label={t('TOTAL IN')} style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--success-text)', whiteSpace: 'nowrap' }}>
                     + {(item.unit === 'Ltr' && item.totalIn > 0 && item.totalIn < 1) ? `${item.totalIn * 1000} ml` : (item.unit === 'Kgs' && item.totalIn > 0 && item.totalIn < 1) ? `${item.totalIn * 1000} gms` : item.totalIn}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--danger-text)', whiteSpace: 'nowrap' }}>
+                  <td data-label={t('TOTAL OUT')} style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--danger-text)', whiteSpace: 'nowrap' }}>
                     - {(item.unit === 'Ltr' && item.totalOut > 0 && item.totalOut < 1) ? `${item.totalOut * 1000} ml` : (item.unit === 'Kgs' && item.totalOut > 0 && item.totalOut < 1) ? `${item.totalOut * 1000} gms` : item.totalOut}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
+                  <td data-label={t('CURRENT QTY')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '1.1rem', whiteSpace: 'nowrap' }}>
                     {(item.unit === 'Ltr' && item.currentQty > 0 && item.currentQty < 1) ? `${item.currentQty * 1000} ml` : (item.unit === 'Kgs' && item.currentQty > 0 && item.currentQty < 1) ? `${item.currentQty * 1000} gms` : item.currentQty}
                   </td>
-                  <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
+                  <td data-label={t('STATUS')} style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                     <span style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -312,7 +297,7 @@ const CurrentStock = () => {
         </div>
 
         {/* Pagination UI */}
-        <div style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+        <div className="record-pagination" style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
           <span>Showing {filteredData.length > 0 ? (Math.min(indexOfLast, filteredData.length)) - (indexOfFirst) : 0} of {filteredData.length} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button

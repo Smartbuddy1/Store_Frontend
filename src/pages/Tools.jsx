@@ -266,12 +266,12 @@ const Tools = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
 
       {/* Edit Modal */}
       {editingLog && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '480px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+          <div className="dialog-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '480px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>Edit Tool Log</h2>
               <button onClick={() => setEditingLog(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--slate-500)' }}>
@@ -299,7 +299,7 @@ const Tools = () => {
                 </SearchableSelect>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: editStatus?.toUpperCase() === 'RETURNED' ? '1fr 1fr' : '1fr', gap: '1rem' }}>
+              <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: editStatus?.toUpperCase() === 'RETURNED' ? '1fr 1fr' : '1fr', gap: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--slate-600)', marginBottom: '0.4rem' }}>Issue Time<RequiredMark /></label>
                   <input type="time" value={editIssueTime} onChange={e => setEditIssueTime(e.target.value)}
@@ -314,7 +314,7 @@ const Tools = () => {
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+              <div className="form-actions" style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
                 <button onClick={() => setEditingLog(null)}
                   style={{ padding: '0.65rem 1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'transparent', color: 'var(--slate-600)', cursor: 'pointer', fontWeight: '600' }}>
                   Cancel
@@ -329,12 +329,12 @@ const Tools = () => {
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Tools Tracking')}</h1>
           <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Track borrowed tools and equipment')}</p>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className="export-actions tool-actions" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
             <Download size={18} /> PDF
           </button>
@@ -354,7 +354,7 @@ const Tools = () => {
 
       {/* Add New Tool Inline Form */}
       {isAddToolOpen && (
-        <div style={{ backgroundColor: 'var(--info-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+        <div className="entry-panel tool-form" style={{ backgroundColor: 'var(--info-bg)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
           <div style={{ flex: '1' }}>
             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--info-text)', marginBottom: '0.5rem' }}>{t('Tool Code')}<RequiredMark /></label>
             <input type="text" value={newToolCode} onChange={e => setNewToolCode(e.target.value)}
@@ -377,7 +377,7 @@ const Tools = () => {
       {/* Manage Tools Modal */}
       {isManageToolsOpen && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-          <div style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '650px', maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+          <div className="dialog-panel" style={{ backgroundColor: 'var(--surface-bg)', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '650px', maxHeight: '85vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>Manage Tools ({toolsMaster.length})</h2>
               <button onClick={() => { setIsManageToolsOpen(false); setEditingToolId(null); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--slate-500)' }}><X size={22} /></button>
@@ -386,7 +386,7 @@ const Tools = () => {
             {toolsMaster.length === 0 ? (
               <p style={{ textAlign: 'center', color: 'var(--slate-400)', padding: '2rem' }}>No tools added yet.</p>
             ) : (
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--table-header-bg)' }}>
                     <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontSize: '0.82rem', fontWeight: 'bold', color: 'var(--slate-600)', borderBottom: '2px solid var(--border-color)' }}>{t('TOOL CODE')}</th>
@@ -397,7 +397,7 @@ const Tools = () => {
                 <tbody>
                   {toolsMaster.map(tool => (
                     <tr key={tool.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                      <td style={{ padding: '0.75rem 1rem' }}>
+                      <td data-label={t('TOOL CODE')} style={{ padding: '0.75rem 1rem' }}>
                         {editingToolId === tool.id ? (
                           <RequiredField>
                             <input
@@ -410,7 +410,7 @@ const Tools = () => {
                           <span style={{ fontWeight: '600', color: 'var(--slate-700)', fontSize: '0.9rem' }}>{tool.toolCode}</span>
                         )}
                       </td>
-                      <td style={{ padding: '0.75rem 1rem' }}>
+                      <td data-label={t('TOOL NAME')} style={{ padding: '0.75rem 1rem' }}>
                         {editingToolId === tool.id ? (
                           <RequiredField>
                             <input
@@ -423,7 +423,7 @@ const Tools = () => {
                           <span style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>{tool.toolName}</span>
                         )}
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
+                      <td data-label={t('ACTIONS')} style={{ padding: '0.75rem 1rem', textAlign: 'center' }}>
                         {editingToolId === tool.id ? (
                           <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                             <button onClick={() => handleSaveToolEdit(tool.id)}
@@ -467,7 +467,7 @@ const Tools = () => {
       )}
 
       {/* Issue Tool Form */}
-      <div style={{ backgroundColor: 'var(--slate-50)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+      <div className="entry-panel tool-form" style={{ backgroundColor: 'var(--slate-50)', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--divider)', marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '2', minWidth: '200px' }}>
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Tool')}<RequiredMark /></label>
           <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
@@ -511,7 +511,7 @@ const Tools = () => {
       </div>
 
       {/* Filters Section */}
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
+      <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
         <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
           <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
           <input type="text" placeholder="Search tool name or code..." value={searchTerm}
@@ -535,7 +535,7 @@ const Tools = () => {
 
       {/* Tools Log Table */}
       <div style={{ backgroundColor: 'var(--surface-bg)' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
             <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem' }}>{t('DATE')}</th>
@@ -550,16 +550,16 @@ const Tools = () => {
           <tbody>
             {currentRecords.map((log) => (
               <tr key={log.id} style={{ borderBottom: '1px solid var(--divider)' }}>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{log.date}</td>
-                <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>{log.toolCode}</td>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-700)' }}>{log.toolName}</td>
-                <td style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{log.helperName}</td>
-                <td style={{ padding: '1.25rem 1rem' }}>
+                <td data-label={t('DATE')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{log.date}</td>
+                <td data-label={t('TOOL CODE')} style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-900)' }}>{log.toolCode}</td>
+                <td data-label={t('TOOL NAME')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-700)' }}>{log.toolName}</td>
+                <td data-label={t('NAME')} style={{ padding: '1.25rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{log.helperName}</td>
+                <td data-label={t('OUT TIME')} style={{ padding: '1.25rem 1rem' }}>
                   <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
                     {formatTime12h(log.issueTime)}
                   </span>
                 </td>
-                <td style={{ padding: '1.25rem 1rem' }}>
+                <td data-label={t('RETURN TIME')} style={{ padding: '1.25rem 1rem' }}>
                   {log.returnTime ? (
                     <span style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
                       {formatTime12h(log.returnTime)}
@@ -568,7 +568,7 @@ const Tools = () => {
                     <span style={{ color: 'var(--slate-400)', fontStyle: 'italic', fontSize: '0.9rem' }}>Pending...</span>
                   )}
                 </td>
-                <td style={{ padding: '1.25rem 1rem', textAlign: 'center' }}>
+                <td data-label={t('ACTION / STATUS')} style={{ padding: '1.25rem 1rem', textAlign: 'center' }}>
                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
                     {log.status?.toUpperCase() === 'ISSUED' && (
                       <button onClick={() => handleMarkReturned(log.id)}
@@ -608,7 +608,7 @@ const Tools = () => {
         </table>
 
         {/* Pagination */}
-        <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem', borderTop: '1px solid var(--divider)' }}>
+        <div className="record-pagination" style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem', borderTop: '1px solid var(--divider)' }}>
           <span>Showing {filteredLogs.length > 0 ? (Math.min(indexOfFirst + recordsPerPage, filteredLogs.length)) - indexOfFirst : 0} of {filteredLogs.length} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1}

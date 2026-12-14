@@ -18,6 +18,8 @@ export const t = (key) => {
   if (lang === 'en') return key;
 
   const dict = {
+    'Item name or code...': 'वस्तूचे नाव किंवा कोड...',
+    'Item or recipient...': 'वस्तू किंवा प्राप्तकर्ता...',
     'Search name...': 'नाव शोधा...',
     'Select Name': 'नाव निवडा',
     'All Names': 'सर्व नावे',

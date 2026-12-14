@@ -1,3 +1,4 @@
+import ItemThumbnail from '../components/ItemThumbnail';
 import React, { useState, useEffect, useRef } from 'react';
 import RequiredMark from '../components/RequiredMark';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -331,7 +332,7 @@ const ItemMaster = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
 
       {/* Header Section */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2rem' }}>
@@ -344,7 +345,7 @@ const ItemMaster = () => {
       </div>
 
       {/* Inline Form Section (Add New) */}
-      <div ref={formRef} style={{
+      <div className="entry-panel" ref={formRef} style={{
         backgroundColor: 'var(--surface-bg)',
         borderRadius: '12px',
         padding: '1.5rem',
@@ -357,7 +358,7 @@ const ItemMaster = () => {
           {t('Add New Item')}
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+        <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--slate-600)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Item Name')}<RequiredMark /></label>
             <input
@@ -423,7 +424,7 @@ const ItemMaster = () => {
             />
           </div>
 
-          <div style={{ gridColumn: 'span 4' }}>
+          <div style={{ gridColumn: '1 / -1' }}>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--slate-600)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Item Photo')}</label>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
 
@@ -486,7 +487,7 @@ const ItemMaster = () => {
               </div>
 
               {newItemPhotos.length > 0 && (
-                <div style={{ display: 'flex', gap: '10px' }}>
+                <div className="photo-strip" style={{ display: 'flex', gap: '10px' }}>
                   {newItemPhotos.map((photo, idx) => (
                     <div key={idx} style={{ position: 'relative', width: '50px', height: '50px', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', flexShrink: 0 }}>
                       <img src={photo} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -498,7 +499,7 @@ const ItemMaster = () => {
             </div>
           </div>
 
-          <div style={{ gridColumn: 'span 4', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+          <div className="form-actions" style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
             <button
               onClick={() => {
                 setNewItemName('');
@@ -535,7 +536,7 @@ const ItemMaster = () => {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           backdropFilter: 'blur(4px)'
         }}>
-          <div style={{
+          <div className="dialog-panel" style={{
             backgroundColor: 'var(--surface-bg)',
             borderRadius: '16px',
             padding: '2rem',
@@ -553,7 +554,7 @@ const ItemMaster = () => {
               {t('Edit Item')}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--slate-600)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Item Name')}<RequiredMark /></label>
                 <input
@@ -619,7 +620,7 @@ const ItemMaster = () => {
                   }}
                 />
               </div>
-              <div style={{ gridColumn: 'span 2' }}>
+              <div style={{ gridColumn: '1 / -1' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--slate-600)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Item Photo')}</label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
 
@@ -682,7 +683,7 @@ const ItemMaster = () => {
                   </div>
 
                   {editItemPhotos.length > 0 && (
-                    <div style={{ display: 'flex', gap: '10px' }}>
+                    <div className="photo-strip" style={{ display: 'flex', gap: '10px' }}>
                       {editItemPhotos.map((photo, idx) => (
                         <div key={idx} style={{ position: 'relative', width: '50px', height: '50px', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', flexShrink: 0 }}>
                           <img src={photo} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -695,7 +696,7 @@ const ItemMaster = () => {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
+            <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
               <button
                 onClick={() => {
                   setEditingId(null);
@@ -728,7 +729,7 @@ const ItemMaster = () => {
       )}
 
       {/* Export Buttons */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
+      <div className="export-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginBottom: '1rem' }}>
         <button onClick={handleExportPDF} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
           <Download size={18} /> PDF
         </button>
@@ -738,7 +739,7 @@ const ItemMaster = () => {
       </div>
 
       {/* Search and Filter Section (Above Table) */}
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+      <div className="record-filters" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
         <div style={{ position: 'relative', flex: '1', minWidth: '250px' }}>
           <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
           <input
@@ -790,7 +791,7 @@ const ItemMaster = () => {
         backgroundColor: 'var(--surface-bg)',
         border: 'none',
       }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <thead>
             <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '2px solid var(--divider)' }}>
               <th style={{ color: 'var(--slate-600)', padding: '1rem', fontWeight: 'bold', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
@@ -810,33 +811,17 @@ const ItemMaster = () => {
           <tbody>
             {currentRecords.map((item, index) => (
               <tr key={item.id} style={{ borderBottom: '1px solid var(--divider)' }}>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{item.code}</td>
-                <td style={{ padding: '1.25rem 1rem' }}>
+                <td data-label={t('ITEM CODE')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.95rem' }}>{item.code}</td>
+                <td data-label={t('ITEM NAME')} style={{ padding: '1.25rem 1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    {item.photos && item.photos.length > 0 ? (
-                      <div style={{ position: 'relative', display: 'inline-block' }} onClick={() => openPhotoView(item)}>
-                        <img
-                          src={item.photos[0]}
-                          alt={item.name}
-                          loading="lazy"
-                          style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', cursor: 'pointer', border: '1px solid var(--border-color)', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}
-                        />
-                      </div>
-                    ) : (
-                      <div style={{
-                        width: '40px', height: '40px', borderRadius: '50%',
-                        backgroundColor: 'var(--slate-200)', color: 'var(--slate-700)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontWeight: 'bold', fontSize: '0.9rem'
-                      }}>{item.name.charAt(0)}</div>
-                    )}
+                    <ItemThumbnail src={item.photos?.[0]} itemName={item.name} onPreview={() => openPhotoView(item)} />
                     <span style={{ color: 'var(--slate-900)', fontWeight: 'bold', fontSize: '0.95rem' }}>{item.name}</span>
                   </div>
                 </td>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>{item.category.toUpperCase()}</td>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>{item.unit}</td>
-                <td style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: '600', fontSize: '0.95rem' }}>{item.minStock}</td>
-                <td style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
+                <td data-label={t('CATEGORY')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-600)', fontSize: '0.9rem', fontWeight: 'bold' }}>{item.category.toUpperCase()}</td>
+                <td data-label={t('UNIT')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-500)', fontSize: '0.9rem' }}>{item.unit}</td>
+                <td data-label={t('MIN STOCK')} style={{ padding: '1.25rem 1rem', color: 'var(--slate-900)', fontWeight: '600', fontSize: '0.95rem' }}>{item.minStock}</td>
+                <td data-label={t('ACTION')} style={{ padding: '1.25rem 1rem', textAlign: 'right' }}>
                   <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
                     <button onClick={() => setViewingItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--success-text)' }}><Eye size={16} /></button>
                     <button onClick={() => handleEditItem(item)} style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--divider)', borderRadius: '6px', padding: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--slate-600)' }}><Edit size={16} /></button>
@@ -851,7 +836,7 @@ const ItemMaster = () => {
         </table>
 
         {/* Pagination */}
-        <div style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+        <div className="record-pagination" style={{ padding: '1.5rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
           <span>Showing {items.length} of {totalRecords} entries</span>
           <div style={{ display: 'flex', gap: '0.25rem' }}>
             <button
@@ -882,7 +867,7 @@ const ItemMaster = () => {
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 1000, padding: '1rem'
         }}>
-          <div style={{
+          <div className="dialog-panel" style={{
             backgroundColor: 'var(--surface-bg)', borderRadius: '16px', width: '100%', maxWidth: '500px',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)', overflow: 'hidden',
             display: 'flex', flexDirection: 'column', maxHeight: '90vh'
@@ -897,23 +882,23 @@ const ItemMaster = () => {
               </button>
             </div>
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', overflowY: 'auto' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Code:</span>
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.code}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Item Name:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.name}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Category:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.category}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', borderBottom: '1px solid var(--divider)', paddingBottom: '0.75rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Unit:</span>
                 <span style={{ color: 'var(--slate-900)' }}>{viewingItem.unit}</span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
+              <div className="detail-field" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
                 <span style={{ color: 'var(--slate-500)', fontWeight: '600' }}>Min Stock:</span>
                 <span style={{ color: 'var(--slate-900)', fontWeight: 'bold' }}>{viewingItem.minStock}</span>
               </div>

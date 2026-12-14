@@ -300,7 +300,7 @@ const SiteDispatch = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
       {/* Header */}
       <div style={{ marginBottom: '2rem' }}>
         <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Site Dispatch (Kits/Assemblies)')}</h1>
@@ -308,7 +308,7 @@ const SiteDispatch = () => {
       </div>
 
       {/* Setup Form */}
-      <div style={{
+      <div className="entry-panel" style={{
         backgroundColor: 'var(--surface-bg)',
         borderRadius: '12px',
         padding: '1.5rem',
@@ -316,7 +316,7 @@ const SiteDispatch = () => {
         border: '1px solid var(--border-color)',
         boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
       }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+        <div className="entry-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Date')}<RequiredMark /></label>
             <input
@@ -377,7 +377,7 @@ const SiteDispatch = () => {
         </div>
 
         {!isGenerated && (
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button
               onClick={handleGenerate}
               style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)', color: 'white', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
@@ -390,14 +390,14 @@ const SiteDispatch = () => {
 
       {/* Checklist Section */}
       {isGenerated && (
-        <div style={{
+        <div className="entry-panel" style={{
           backgroundColor: 'var(--surface-bg)',
           borderRadius: '12px',
           padding: '1.5rem',
           border: '1px solid var(--border-color)',
           boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <ClipboardList size={20} color='#3b82f6' />
               {t('Dispatch Checklist')}
@@ -408,7 +408,7 @@ const SiteDispatch = () => {
           </div>
 
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '1px solid var(--border-color)' }}>
                   <th style={{ padding: '1rem', color: 'var(--slate-500)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Item Code')}</th>
@@ -419,9 +419,9 @@ const SiteDispatch = () => {
               <tbody>
                 {checklist.map((item) => (
                   <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background-color 0.2s' }}>
-                    <td style={{ padding: '1rem', color: 'var(--slate-600)', fontWeight: '500' }}>{item.itemCode}</td>
-                    <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: '500' }}>{item.itemName}</td>
-                    <td style={{ padding: '1rem' }}>
+                    <td data-label={t('Item Code')} style={{ padding: '1rem', color: 'var(--slate-600)', fontWeight: '500' }}>{item.itemCode}</td>
+                    <td data-label={t('Item Name')} style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: '500' }}>{item.itemName}</td>
+                    <td data-label={t('Req. Qty')} style={{ padding: '1rem' }}>
                       <span style={{ fontWeight: 'bold', color: 'var(--slate-900)' }}>{item.displayQty}</span> <span style={{ color: 'var(--slate-500)', fontSize: '0.875rem' }}>{item.unit}</span>
                     </td>
                   </tr>
@@ -430,7 +430,7 @@ const SiteDispatch = () => {
             </table>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem' }}>
+          <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem' }}>
             <button
               onClick={() => { setIsGenerated(false); setChecklist([]); }}
               style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'transparent', color: 'var(--text-primary)', fontWeight: '600', cursor: 'pointer' }}
@@ -449,7 +449,7 @@ const SiteDispatch = () => {
       )}
 
       {/* History Section */}
-      <div style={{
+      <div className="entry-panel" style={{
         backgroundColor: 'var(--surface-bg)',
         borderRadius: '12px',
         padding: '1.5rem',
@@ -457,17 +457,17 @@ const SiteDispatch = () => {
         border: '1px solid var(--border-color)',
         boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+        <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <ClipboardList size={20} color='#10b981' />
             {t('Recent Dispatches (via Kits)')}
           </h2>
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', flex: 1, justifyItems: 'flex-end', justifyContent: 'flex-end' }}>
+          <div className="export-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', flex: 1, justifyItems: 'flex-end', justifyContent: 'flex-end' }}>
             <div style={{ position: 'relative', width: '300px', maxWidth: '100%' }}>
               <Search size={18} color="var(--slate-400)" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
-                placeholder={t('Search item name or handover to...')}
+                placeholder={t('Item or recipient...')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ width: '100%', padding: '0.6rem 1rem 0.6rem 2.2rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none' }}
@@ -483,7 +483,7 @@ const SiteDispatch = () => {
         </div>
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--slate-50)', borderBottom: '1px solid var(--border-color)' }}>
                 <th style={{ padding: '1rem', color: 'var(--slate-500)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Date & Time')}</th>
@@ -503,17 +503,17 @@ const SiteDispatch = () => {
               ) : (
                 filteredHistory.map((item) => (
                   <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ padding: '1rem', color: 'var(--slate-700)' }}>
-                      {new Date(item.date).toLocaleDateString()} <span style={{ color: 'var(--slate-400)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>{formatTime12h(item.time)}</span>
+                    <td data-label={t('Date & Time')} style={{ padding: '1rem', color: 'var(--slate-700)' }}>
+                      <span className="record-date">{new Date(item.date).toLocaleDateString()} <span style={{ color: 'var(--slate-400)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>{formatTime12h(item.time)}</span></span>
                     </td>
-                    <td style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: '500' }}>
+                    <td data-label={t('Item Name')} style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: '500' }}>
                       {item.itemName} <span style={{ color: 'var(--slate-400)', fontSize: '0.8rem', display: 'block' }}>{item.itemCode}</span>
                     </td>
-                    <td style={{ padding: '1rem' }}>
+                    <td data-label={t('Quantity')} style={{ padding: '1rem' }}>
                       <span style={{ fontWeight: 'bold', color: 'var(--slate-900)' }}>{item.quantity}</span>
                     </td>
-                    <td style={{ padding: '1rem', color: 'var(--slate-700)' }}>{item.handoverTo}</td>
-                    <td style={{ padding: '1rem', textAlign: 'center' }}>
+                    <td data-label={t('Handover To')} style={{ padding: '1rem', color: 'var(--slate-700)' }}>{item.handoverTo}</td>
+                    <td data-label={t('Actions')} style={{ padding: '1rem', textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                         <button onClick={() => handleDeleteDispatch(item.ids)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-text)' }}>
                           <Trash2 size={18} />

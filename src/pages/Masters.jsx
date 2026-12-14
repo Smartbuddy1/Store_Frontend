@@ -388,7 +388,7 @@ const Masters = () => {
   };
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
+    <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem' }}>
         <div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--slate-900)', margin: 0 }}>{t('Masters / Settings')}</h1>
@@ -397,10 +397,10 @@ const Masters = () => {
 
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+      <div className="settings-list" style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
 
         {/* Kits Master Link Section */}
-        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden', padding: '1.5rem', backgroundColor: 'var(--surface-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="settings-intro" style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden', padding: '1.5rem', backgroundColor: 'var(--surface-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', margin: '0 0 0.5rem 0', color: 'var(--slate-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Package size={22} color="#3b82f6" />
@@ -414,17 +414,17 @@ const Masters = () => {
         </div>
 
         {/* Categories Section */}
-        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+        <div className="settings-panel" style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Tag size={20} color="#3b82f6" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 2: Category Master</h2>
           </div>
           <div style={{ padding: '1.5rem' }}>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            <div className="settings-form" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
               <RequiredField style={{ flex: 2 }}>
                 <input
                   type="text"
-                  placeholder="Category Name (e.g. Electrical)"
+                  placeholder="Category Name"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
                   style={{ width: '100%', padding: '0.65rem 1rem', borderRadius: '6px', border: '1px solid var(--border-color)', outline: 'none' }}
@@ -470,7 +470,7 @@ const Masters = () => {
               />
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--slate-100)', color: 'var(--slate-600)', fontSize: '0.85rem' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>#</th>
@@ -483,11 +483,11 @@ const Masters = () => {
                 {currentCategories.map((cat, i) => {
                   return (
                     <tr key={i} style={{ borderBottom: '1px solid var(--divider)' }}>
-                      <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstCat + i + 1}</td>
+                      <td data-label="#" style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstCat + i + 1}</td>
 
                       {editingCatId === cat.id ? (
                         <>
-                          <td style={{ padding: '0.75rem 1rem' }}>
+                          <td data-label={t('CATEGORY NAME')} style={{ padding: '0.75rem 1rem' }}>
                             <RequiredField>
                               <input
                                 type="text"
@@ -497,7 +497,7 @@ const Masters = () => {
                               />
                             </RequiredField>
                           </td>
-                          <td style={{ padding: '0.75rem 1rem' }}>
+                          <td data-label={t('PREFIX CODE')} style={{ padding: '0.75rem 1rem' }}>
                             <RequiredField>
                               <input
                                 type="text"
@@ -507,7 +507,7 @@ const Masters = () => {
                               />
                             </RequiredField>
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                          <td data-label={t('ACTION')} style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                               <button onClick={saveEditCategory} style={{ background: 'var(--success-button)', color: 'white', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Save</button>
                               <button onClick={() => setEditingCatId(null)} style={{ background: 'var(--slate-300)', color: 'var(--slate-800)', border: 'none', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' }}>Cancel</button>
@@ -516,13 +516,13 @@ const Masters = () => {
                         </>
                       ) : (
                         <>
-                          <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{cat.name}</td>
-                          <td style={{ padding: '0.75rem 1rem' }}>
+                          <td data-label={t('CATEGORY NAME')} style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{cat.name}</td>
+                          <td data-label={t('PREFIX CODE')} style={{ padding: '0.75rem 1rem' }}>
                             <span style={{ backgroundColor: 'var(--info-bg)', color: 'var(--info-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.8rem' }}>
                               {cat.prefix}
                             </span>
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                          <td data-label={t('ACTION')} style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                               <button onClick={() => {
                                 setEditingCatId(cat.id);
@@ -546,7 +546,7 @@ const Masters = () => {
             </table>
 
             {/* Category Pagination */}
-            <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+            <div className="record-pagination" style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
               <span>Showing {filteredCategories.length > 0 ? (Math.min(indexOfFirstCat + recordsPerPage, filteredCategories.length)) - (indexOfFirstCat) : 0} of {filteredCategories.length} entries</span>
               <div style={{ display: 'flex', gap: '0.25rem' }}>
                 <button
@@ -570,13 +570,13 @@ const Masters = () => {
         </div>
 
         {/* Staff/Helpers Section */}
-        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+        <div className="settings-panel" style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Users size={20} color="#10b981" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 3: Staff & Helpers Master</h2>
           </div>
           <div style={{ padding: '1.5rem' }}>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', alignItems: 'stretch' }}>
+            <div className="settings-form" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', alignItems: 'stretch' }}>
               <RequiredField style={{ flex: 2 }}>
                 <input
                   type="text"
@@ -633,7 +633,7 @@ const Masters = () => {
               <Search size={18} color='var(--slate-400)' style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
-                placeholder="Search staff or helpers..."
+                placeholder="Search by name..."
                 value={staffSearch}
                 onChange={(e) => {
                   setStaffSearch(e.target.value);
@@ -651,7 +651,7 @@ const Masters = () => {
               />
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--slate-100)', color: 'var(--slate-600)', fontSize: '0.85rem' }}>
                   <th style={{ padding: '0.75rem 1rem' }}>#</th>
@@ -664,9 +664,9 @@ const Masters = () => {
                 {currentStaff.map((person, i) => {
                   return (
                     <tr key={i} style={{ borderBottom: '1px solid var(--divider)' }}>
-                      <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstStaff + i + 1}</td>
-                      <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{person.name}</td>
-                      <td style={{ padding: '0.75rem 1rem' }}>
+                      <td data-label="#" style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{indexOfFirstStaff + i + 1}</td>
+                      <td data-label={t('NAME')} style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>{person.name}</td>
+                      <td data-label={t('ROLE')} style={{ padding: '0.75rem 1rem' }}>
                         <span style={{
                           backgroundColor: person.type === 'Staff' ? 'var(--success-bg)' : person.type === 'Helper' ? 'var(--warning-bg)' : 'var(--info-bg)',
                           color: person.type === 'Staff' ? 'var(--success-text)' : person.type === 'Helper' ? 'var(--warning-text)' : 'var(--info-text)',
@@ -677,7 +677,7 @@ const Masters = () => {
                           {person.type || t('Unassigned')}
                         </span>
                       </td>
-                      <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                      <td data-label={t('ACTION')} style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                         <button
                           onClick={() => {
                             setEditingStaffId(person.id);
@@ -700,7 +700,7 @@ const Masters = () => {
             </table>
 
             {/* Staff Pagination */}
-            <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
+            <div className="record-pagination" style={{ marginTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--slate-500)', fontSize: '0.875rem' }}>
               <span>Showing {filteredStaff.length > 0 ? (Math.min(indexOfFirstStaff + recordsPerPage, filteredStaff.length)) - (indexOfFirstStaff) : 0} of {filteredStaff.length} entries</span>
               <div style={{ display: 'flex', gap: '0.25rem' }}>
                 <button
@@ -724,17 +724,17 @@ const Masters = () => {
         </div>
 
         {/* Setting 4: Units Master Section */}
-        <div style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
+        <div className="settings-panel" style={{ border: '1px solid var(--divider)', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={{ backgroundColor: 'var(--slate-50)', padding: '1rem 1.5rem', borderBottom: '1px solid var(--divider)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Scale size={20} color="#f59e0b" />
             <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Setting 4: Units Master</h2>
           </div>
           <div style={{ padding: '1.5rem' }}>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            <div className="settings-form" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem' }}>
               <RequiredField style={{ flex: 1 }}>
                 <input
                   type="text"
-                  placeholder="Unit Name (e.g. Mtr, Box, Pcs, Roll)..."
+                  placeholder="Unit Name (e.g. Box)"
                   value={newUnitName}
                   onChange={(e) => setNewUnitName(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') addUnit(); }}
@@ -770,7 +770,7 @@ const Masters = () => {
             </div>
 
             {/* Units Table */}
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <table className="record-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--slate-100)', color: 'var(--slate-600)', fontSize: '0.85rem' }}>
                   <th style={{ padding: '0.75rem 1rem', width: '60px' }}>#</th>
@@ -783,10 +783,10 @@ const Masters = () => {
                   .filter(u => (u.name || '').toLowerCase().includes(unitSearch.toLowerCase()))
                   .map((u, i) => (
                     <tr key={u.id || i} style={{ borderBottom: '1px solid var(--divider)' }}>
-                      <td style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{i + 1}</td>
+                      <td data-label="#" style={{ padding: '0.75rem 1rem', color: 'var(--slate-500)' }}>{i + 1}</td>
                       {editingUnitId === u.id ? (
                         <>
-                          <td style={{ padding: '0.75rem 1rem' }}>
+                          <td data-label={t('UNIT NAME')} style={{ padding: '0.75rem 1rem' }}>
                             <RequiredField>
                               <input
                                 type="text"
@@ -801,7 +801,7 @@ const Masters = () => {
                               />
                             </RequiredField>
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                          <td data-label={t('ACTION')} style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                               <button
                                 onClick={saveEditUnit}
@@ -821,12 +821,12 @@ const Masters = () => {
                         </>
                       ) : (
                         <>
-                          <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>
+                          <td data-label={t('UNIT NAME')} style={{ padding: '0.75rem 1rem', fontWeight: 'bold', color: 'var(--slate-700)' }}>
                             <span style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning-text)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontSize: '0.85rem' }}>
                               {u.name}
                             </span>
                           </td>
-                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
+                          <td data-label={t('ACTION')} style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', alignItems: 'center' }}>
                               <button
                                 onClick={() => handleOpenEditUnit(u)}
@@ -866,7 +866,7 @@ const Masters = () => {
       {/* Edit Staff Modal */}
       {editingStaffId !== null && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ backgroundColor: 'var(--surface-bg)', padding: '2rem', borderRadius: '12px', width: '100%', maxWidth: '400px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' }}>
+          <div className="dialog-panel" style={{ backgroundColor: 'var(--surface-bg)', padding: '2rem', borderRadius: '12px', width: '100%', maxWidth: '400px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', margin: 0, color: 'var(--slate-900)' }}>Edit Person</h2>
               <button onClick={() => setEditingStaffId(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--slate-500)' }}>

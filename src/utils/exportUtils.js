@@ -1,13 +1,11 @@
+import { finishPdf, loadPdfLogo } from './pdfBranding';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
-export const exportToPDF = (title, columns, rows) => {
+export const exportToPDF = async (title, columns, rows) => {
   try {
     const doc = new jsPDF();
     doc.text(title, 14, 15);
-    doc.setFontSize(10);
-    doc.text(`Generated on: ${new Date().toLocaleString()}`, 14, 22);
-
     const safeRows = rows.map(row => row.map(cell => cell ? cell.toString() : '-'));
 
     if (typeof autoTable === 'function') {
@@ -15,6 +13,7 @@ export const exportToPDF = (title, columns, rows) => {
         head: [columns],
         body: safeRows,
         startY: 28,
+        margin: { bottom: 22 },
         styles: { fontSize: 9 },
         headStyles: { fillColor: [15, 23, 42] }
       });
@@ -23,6 +22,7 @@ export const exportToPDF = (title, columns, rows) => {
         head: [columns],
         body: safeRows,
         startY: 28,
+        margin: { bottom: 22 },
         styles: { fontSize: 9 },
         headStyles: { fillColor: [15, 23, 42] }
       });
@@ -31,6 +31,7 @@ export const exportToPDF = (title, columns, rows) => {
       return;
     }
     
+    finishPdf(doc, await loadPdfLogo());
     doc.save(`${title.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
     window.open(doc.output('bloburl'), '_blank');
   } catch (error) {

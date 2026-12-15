@@ -1,3 +1,4 @@
+import { finishPdf, loadPdfLogo } from '../../utils/pdfBranding';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
@@ -129,19 +130,6 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
         );
     }
 
-    const formatDateTime = (date) => {
-        const d = new Date(date);
-        const day = String(d.getDate()).padStart(2, '0');
-        const month = String(d.getMonth() + 1).padStart(2, '0');
-        const year = d.getFullYear();
-        let hours = d.getHours();
-        const minutes = String(d.getMinutes()).padStart(2, '0');
-        const ampm = hours >= 12 ? 'PM' : 'AM';
-        hours = hours % 12;
-        hours = hours ? hours : 12;
-        return `${day}-${month}-${year} ${hours}:${minutes} ${ampm}`;
-    };
-
     const getBase64FromUrl = async (url, originalUrl) => {
         const urlsToTry = [];
         if (originalUrl && originalUrl.includes('amazonaws.com')) {
@@ -226,7 +214,7 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
         }
 
         // SB Logo
-        if (sbImgObj && sbImgObj.base64) {
+        if (sbImgObj) {
           const sbMaxWidth = 35;
           const sbMaxHeight = 20;
           let sbCalcWidth = sbMaxWidth;
@@ -237,7 +225,7 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
           }
           const sbYOffset = 8 + (sbMaxHeight - sbCalcHeight) / 2;
           const sbXOffset = pageWidth - 14 - sbCalcWidth;
-          doc.addImage(sbImgObj.base64, sbImgObj.ext, sbXOffset, sbYOffset, sbCalcWidth, sbCalcHeight);
+          doc.addImage(sbImgObj, 'PNG', sbXOffset, sbYOffset, sbCalcWidth, sbCalcHeight, 'aarya-logo');
         }
         
         // Header Text
@@ -283,37 +271,9 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
           headStyles: { fillColor: [16, 185, 129], textColor: 255, fontStyle: 'bold', halign: 'center' },
           bodyStyles: { halign: 'center' },
           alternateRowStyles: { fillColor: [240, 253, 244] },
-          margin: { bottom: 35 },
-          didDrawPage: (data) => {
-            // Watermark
-            try {
-              if (sbImgObj && sbImgObj.base64) {
-                doc.setGState(new doc.GState({opacity: 0.05}));
-                const wmMaxWidth = 110;
-                let wmWidth = wmMaxWidth;
-                let wmHeight = (sbImgObj.height * wmMaxWidth) / sbImgObj.width;
-                doc.addImage(sbImgObj.base64, sbImgObj.ext, (pageWidth/2) - (wmWidth/2), (pageHeight/2) - (wmHeight/2), wmWidth, wmHeight);
-                doc.setGState(new doc.GState({opacity: 1}));
-              }
-            } catch (e) {}
-
-            // Footer
-            const sepY = pageHeight - 15;
-            doc.setDrawColor(200, 200, 200);
-            doc.setLineWidth(0.5);
-            doc.line(14, sepY, pageWidth - 14, sepY);
-
-            doc.setFontSize(8);
-            doc.setTextColor(100, 100, 100);
-            doc.text('AARYA INNOVTECH PVT. LTD. CIN: U29305MH2019PTC327551 | +91 9359604384 | https://aaryainnovtech.com/', 14, sepY + 5);
-            doc.text('Nashik Office: Flat No.4A, Sayali Darshan A-Wing, Makhamalabad Road, Nashik-422003.', 14, sepY + 9);
-            
-            const generateDate = formatDateTime(new Date());
-            doc.text(`Page ${data.pageNumber} of ${doc.internal.getNumberOfPages()}`, pageWidth - 14, sepY + 5, { align: 'right' });
-            doc.text(`Generated on: ${generateDate}`, pageWidth - 14, sepY + 9, { align: 'right' });
-          }
+          margin: { bottom: 35 }
         });
-        
+
         // Signatures (Last Page)
         const sigY = pageHeight - 25;
         doc.setFontSize(9);
@@ -329,6 +289,7 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
         doc.text('Authorized Signatory', pageWidth - 39, sigY + 5, { align: 'center' });
         
         const reportId = `DIAG-${machineId}-${Math.floor(Math.random() * 100000)}`;
+        finishPdf(doc, sbImgObj);
         doc.save(`${reportId}.pdf`);
     };
 
@@ -369,8 +330,7 @@ const IODashboard = ({ machineId, status, machineDetails }) => {
           clientImgObj = await getBase64FromUrl(defaultLeftUrl, defaultLeftUrl);
         }
 
-        const sbLogoUrl = window.location.origin + `/logo_new.png`;
-        const sbImgObj = await getBase64FromUrl(sbLogoUrl, sbLogoUrl);
+        const sbImgObj = await loadPdfLogo();
 
         toast.dismiss('pdfGen');
         drawPDF(clientImgObj, sbImgObj);

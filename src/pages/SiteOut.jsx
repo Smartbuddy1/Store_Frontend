@@ -81,22 +81,6 @@ const SiteOutDetails = ({ record, photoData, onReturn }) => {
           </div>
         ))}
       </dl>
-      <section className="site-out-detail-returns" aria-labelledby="site-out-return-history-title">
-        <h4 id="site-out-return-history-title">{t('Return history')}</h4>
-        {record.returns.length > 0 ? (
-          <ul>
-            {record.returns.map(entry => (
-              <li key={entry.id}>
-                <strong>{entry.itemCode ?? record.itemCode} Ã¢â‚¬â€ {entry.itemName ?? record.itemName}</strong>
-                <span className="site-out-secondary">
-                  {displayDate(entry.date)} {formatTime12h(entry.time)} Ã‚Â· {displayQuantity(entry.quantity, entry.unit ?? record.unit)}
-                  {entry.condition && ` Ã‚Â· ${t(entry.condition)}`}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="site-out-secondary">{t('No returns recorded.')}</p>}
-      </section>
       <div className="site-out-actions">
         <button type="button" className="btn btn-secondary" onClick={onReturn}>
           <RotateCcw size={16} aria-hidden="true" />{t('Record Return')}

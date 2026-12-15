@@ -7,6 +7,13 @@ import { t } from '../utils/translator';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 
+const RequisitionPdfButton = ({ disabled, onClick, count = 0 }) => (
+  <button type="button" disabled={disabled} onClick={onClick}
+    style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: disabled ? 'wait' : 'pointer', opacity: disabled ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
+    <FileText size={18} aria-hidden="true" /> {t('PDF')}{count > 0 && ' (' + count + ')'}
+  </button>
+);
+
 const Requisition = () => {
   const [currentStockData, setCurrentStockData] = useState([]);
   const [kits, setKits] = useState([]);
@@ -252,8 +259,11 @@ const Requisition = () => {
     }
   };
 
-  const handleExport = async (format) => {
-    const itemsToExport = getExportData();
+  const handleExport = async (format, historyRecord = null) => {
+    // Reprints must use the saved stock quantities, even if inventory has changed.
+    const itemsToExport = historyRecord
+      ? historyRecord.items.map(item => ({ ...item, code: item.itemCode, name: item.itemName }))
+      : getExportData();
     if (itemsToExport.length === 0) {
       alert("No items selected or available to export.");
       return;
@@ -270,10 +280,12 @@ const Requisition = () => {
     }
     
     setExporting(true);
-    let saved = false;
+    let saved = Boolean(historyRecord);
     try {
-      await saveRequisitionHistory(format, validItemsToExport);
-      saved = true;
+      if (!historyRecord) {
+        await saveRequisitionHistory(format, validItemsToExport);
+        saved = true;
+      }
       if (format === 'PDF') {
         const columns = ['ITEM CODE', 'ITEM NAME', 'CATEGORY', 'ORDER QTY'];
         const rows = validItemsToExport.map(item => [item.code, item.name, item.category, item.orderQty]);
@@ -491,9 +503,7 @@ const Requisition = () => {
             <p style={{ color: 'var(--slate-500)', marginTop: '0.25rem' }}>{t('Generate material requisition for out of stock items or kits')}</p>
           </div>
           <div className="export-actions" style={{ display: 'flex', gap: '0.75rem' }}>
-            <button disabled={exporting} onClick={() => handleExport('PDF')} style={{ backgroundColor: 'transparent', color: 'var(--danger-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
-              <FileText size={18} /> {selectedItems.size > 0 ? `PDF (${selectedItems.size})` : t('PDF')}
-            </button>
+            <RequisitionPdfButton disabled={exporting} onClick={() => handleExport('PDF')} count={selectedItems.size} />
             <button disabled={exporting} onClick={() => handleExport('EXCEL')} style={{ backgroundColor: 'transparent', color: 'var(--success-text)', border: '1.5px solid currentColor', padding: '0.4rem 1.25rem', borderRadius: '8px', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: exporting ? 'wait' : 'pointer', opacity: exporting ? 0.6 : 1, fontFamily: 'var(--font-sans)', letterSpacing: '0.5px' }}>
               <FileSpreadsheet size={18} /> {selectedItems.size > 0 ? `Excel (${selectedItems.size})` : t('Excel')}
             </button>
@@ -741,8 +751,10 @@ const Requisition = () => {
               </table>
             </div>
             
-            <div style={{ marginTop: '1.5rem', textAlign: 'right' }}>
-              <button onClick={() => setSelectedHistory(null)} style={{ backgroundColor: 'var(--primary-button)', color: 'white', padding: '0.5rem 1.5rem', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+            <div className="export-actions" style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+              <RequisitionPdfButton disabled={exporting || !selectedHistory.items?.length}
+                onClick={() => handleExport('PDF', selectedHistory)} />
+              <button type="button" onClick={() => setSelectedHistory(null)} style={{ backgroundColor: 'var(--primary-button)', color: 'white', padding: '0.5rem 1.5rem', borderRadius: '6px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
                 {t('Close')}
               </button>
             </div>

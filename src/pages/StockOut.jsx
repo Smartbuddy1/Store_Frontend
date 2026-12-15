@@ -1,4 +1,5 @@
 import ItemThumbnail from '../components/ItemThumbnail';
+import KitOutForm from '../components/KitOutForm';
 import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
@@ -19,6 +20,9 @@ const StockOut = () => {
     return [photoStr];
   };
   const [stockEntries, setStockEntries] = useState([]);
+  const [kitMode, setKitMode] = useState(false);
+  const [kitBusy, setKitBusy] = useState(false);
+  const [dispatchRevision, setDispatchRevision] = useState(0);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const location = useLocation();
@@ -161,7 +165,19 @@ const StockOut = () => {
 
   useEffect(() => {
     fetchData();
-  }, [currentPage, searchQuery, selectedCategory, selectedHandover, filterType, selectedFY, fromDate, toDate]);
+  }, [currentPage, searchQuery, selectedCategory, selectedHandover, filterType, selectedFY, fromDate, toDate, dispatchRevision]);
+
+  const refreshAfterKitDispatch = () => {
+    setCurrentPage(1);
+    setSearchQuery('');
+    setSelectedCategory('');
+    setSelectedHandover('');
+    setSelectedFY('');
+    setFromDate('');
+    setToDate('');
+    setDispatchRevision(value => value + 1);
+    fetchMasters();
+  };
 
   useEffect(() => {
     let active = true;
@@ -411,8 +427,17 @@ const StockOut = () => {
         </div>
       </div>
 
-      {/* Inline Form Section (Add New) */}
-      <div className="entry-panel" ref={formRef} style={{
+      <div className="site-out-tabs stock-out-tabs" role="group" aria-label={t('Record Dispatch')} ref={formRef}>
+        <button type="button" className={kitMode ? 'site-out-tab' : 'site-out-tab active'}
+          aria-pressed={!kitMode} disabled={kitBusy} onClick={() => setKitMode(false)}>{t('Item Out')}</button>
+        <button type="button" className={kitMode ? 'site-out-tab active' : 'site-out-tab'}
+          aria-pressed={kitMode} onClick={() => setKitMode(true)}>{t('Kit Out')}</button>
+      </div>
+      {kitMode ? (
+        <KitOutForm staff={staffList} stock={currentStockMap} onDispatched={refreshAfterKitDispatch}
+          busy={kitBusy} setBusy={setKitBusy} />
+      ) : (
+      <div className="entry-panel" style={{
         backgroundColor: 'var(--surface-bg)',
         borderRadius: '12px',
         padding: '1.5rem',
@@ -610,6 +635,7 @@ const StockOut = () => {
         </div>
       </div>
 
+      )}
       {/* Modal Form Section (Edit Only) */}
       {isModalOpen && editingId && (
         <div style={{

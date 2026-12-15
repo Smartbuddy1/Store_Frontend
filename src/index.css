@@ -1802,6 +1802,63 @@ textarea:focus {
   border-bottom-color: var(--primary-color);
 }
 
+.stock-out-tabs { margin-bottom: 1.25rem; }
+.stock-out-tabs button:focus-visible, .kit-out button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.kit-out {
+  margin-bottom: 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+.kit-out fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.kit-out-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.kit-out-list { border: 1px solid var(--divider); border-radius: 10px; overflow: hidden; }
+.kit-out-summary, .kit-out-summary label, .kit-out .form-actions, .kit-out button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.kit-out-summary {
+  padding: .85rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--table-header-bg);
+  color: var(--slate-700);
+}
+.kit-out-list label { cursor: pointer; }
+.kit-out-list input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: var(--primary-color); }
+.kit-out-item { display: flex; align-items: center; gap: .75rem; }
+.kit-out-quantity input { margin-top: .25rem; max-width: 10rem; padding: .5rem .625rem; }
+.kit-out-quantity input:disabled { background: var(--table-header-bg); color: var(--text-secondary); }
+.kit-out-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 1fr minmax(8rem, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  border-top: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+}
+.kit-out-row:hover { background: var(--table-hover); }
+.kit-out-row:has(:checked) { background: var(--primary-light); }
+.kit-out-row small { display: block; color: var(--slate-600); }
+.kit-out .form-actions { margin-top: 1.5rem; justify-content: flex-end; }
+.kit-out button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+@media (max-width: 600px) {
+  .kit-out-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: .85rem; }
+  .kit-out-item { grid-column: 1 / -1; }
+  .kit-out button { gap: .3rem; }
+}
+
 .site-out-return-history {
   margin-top: 2rem;
 }

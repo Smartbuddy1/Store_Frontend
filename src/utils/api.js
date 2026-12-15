@@ -202,6 +202,9 @@ const api = {
     create: (body) => apiFetch(`${BASE_URL}/stock-out`, {
       method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(res => res.json()).then(d => { if(!d.success) throw new Error(d.message); return d.data; }),
+    dispatchKit: (body) => apiFetch(`${BASE_URL}/stock-out/kit`, {
+      method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
     update: (id, body) => apiFetch(`${BASE_URL}/stock-out/${id}`, {
       method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(handleResponse),

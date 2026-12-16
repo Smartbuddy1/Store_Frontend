@@ -1,3 +1,5 @@
+import useStockSave from '../utils/useStockSave';
+import { indiaNow, isFutureMovement, staffLabel } from '../utils/stockMovement';
 import ItemThumbnail from '../components/ItemThumbnail';
 import KitOutForm from '../components/KitOutForm';
 import SearchableSelect from '../components/SearchableSelect';
@@ -81,9 +83,8 @@ const StockOut = () => {
       }
       return [photoStr];
     };
-    const currentYear = new Date().getFullYear();
-    const currentMonth = new Date().getMonth();
-    const fyStartYear = currentMonth >= 3 ? currentYear : currentYear - 1;
+    const [currentYear, month] = indiaNow().date.split('-').map(Number);
+    const fyStartYear = month >= 4 ? currentYear : currentYear - 1;
 
     return [
       `${fyStartYear}-${(fyStartYear + 1).toString().slice(-2)}`,
@@ -149,6 +150,7 @@ const StockOut = () => {
         category: entry.category,
         quantity: entry.quantity,
         handoverTo: entry.handoverTo,
+        staffId: entry.staffId,
         unit: entry.item?.unit || itemsMaster[entry.itemCode]?.unit || 'Nos',
         photoUrl: entry.photoUrl,
         isSiteOut: Boolean(entry.isSiteOut)
@@ -189,8 +191,10 @@ const StockOut = () => {
   }, []);
 
   // Form State
-  const [newDate, setNewDate] = useState(new Date().toISOString().split('T')[0]);
-  const [newTime, setNewTime] = useState(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+  const { saving, save, createOnce } = useStockSave();
+  const [initialMovement] = useState(indiaNow);
+  const [newDate, setNewDate] = useState(initialMovement.date);
+  const [newTime, setNewTime] = useState(initialMovement.time);
   const [newItemCode, setNewItemCode] = useState('');
   const [newItemName, setNewItemName] = useState('');
   const [newCategory, setNewCategory] = useState('');
@@ -220,12 +224,16 @@ const StockOut = () => {
     }
   };
 
-  const handleSaveDispatch = async () => {
-    if (!newDate || !newItemCode || !newItemName || !newCategory || !newQuantity || !newHandoverTo) {
+  const handleSaveDispatch = () => save(async () => {
+    if (!newDate || !newTime || !newItemCode || !newItemName || !newCategory || !newQuantity || !newHandoverTo) {
       alert(t('Please fill all mandatory fields.'));
       return;
     }
 
+    if (isFutureMovement(newDate, newTime)) {
+      toast.error(t('Date and time cannot be in the future.'));
+      return;
+    }
     try {
       let finalQty = parseFloat(newQuantity);
       if (newSubUnit === 'ml' || newSubUnit === 'gms') {
@@ -238,26 +246,16 @@ const StockOut = () => {
         return;
       }
 
+      const entry = {
+        date: newDate, time: newTime,
+        item_code: newItemCode, item_name: newItemName, category: newCategory,
+        quantity: finalQty,
+        ...(newHandoverTo === 'recorded' ? {} : { staff_id: newHandoverTo })
+      };
       if (editingId) {
-        await api.stockOut.update(editingId, {
-          date: newDate,
-          time: newTime,
-          item_code: newItemCode,
-          item_name: newItemName,
-          category: newCategory,
-          quantity: finalQty,
-          handover_to: newHandoverTo || 'Unknown'
-        });
+        await api.stockOut.update(editingId, entry);
       } else {
-        await api.stockOut.create({
-          date: newDate,
-          time: newTime,
-          item_code: newItemCode,
-          item_name: newItemName,
-          category: newCategory,
-          quantity: finalQty,
-          handover_to: newHandoverTo || 'Unknown'
-        });
+        await createOnce(api.stockOut.create, entry);
         setCurrentPage(1);
       }
 
@@ -266,7 +264,7 @@ const StockOut = () => {
 
       // Reset form fields
       setEditingId(null);
-      setNewTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+      setNewTime(indiaNow().time);
       setNewItemCode('');
       setNewItemName('');
       setNewCategory('');
@@ -277,17 +275,19 @@ const StockOut = () => {
     } catch (err) {
       toast.error('Save failed: ' + err.message);
     }
-  };
+  });
 
   const handleEditDispatch = (entry) => {
     setEditingId(entry.id);
     setNewDate(entry.date);
-    setNewTime(entry.time || new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+    setNewTime(entry.time || indiaNow().time);
     setNewItemCode(entry.itemCode);
     setNewItemName(entry.itemName);
     setNewCategory(entry.category);
     setNewQuantity(entry.quantity.toString());
-    setNewHandoverTo(entry.handoverTo);
+    const assigned = staffList.some(person => person.id === entry.staffId);
+    setRecordedHandover(assigned ? '' : entry.handoverTo || '');
+    setNewHandoverTo(assigned ? entry.staffId : entry.handoverTo ? 'recorded' : '');
     setIsModalOpen(true);
   };
 
@@ -313,8 +313,8 @@ const StockOut = () => {
       return [photoStr];
     };
     setEditingId(null);
-    setNewDate(new Date().toISOString().split('T')[0]);
-    setNewTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+    setNewDate(indiaNow().date);
+    setNewTime(indiaNow().time);
     setNewItemCode('');
     setNewItemName('');
     setNewCategory('');
@@ -334,45 +334,6 @@ const StockOut = () => {
       navigate(location.pathname, { replace: true, state: {} });
     }
   }, [location]);
-
-  const handleReturn = async (id) => {
-    const entry = stockEntries.find(e => e.id === id);
-    if (!entry) return;
-
-    const returnStr = window.prompt(`How many ${entry.itemName} are being returned? (Currently out: ${entry.quantity})`);
-    if (!returnStr) return;
-
-    const returnQty = parseFloat(returnStr);
-    if (isNaN(returnQty) || returnQty <= 0) {
-      alert("Please enter a valid positive number.");
-      return;
-    }
-
-    if (returnQty > entry.quantity) {
-      alert("Cannot return more than the currently dispatched quantity.");
-      return;
-    }
-
-    try {
-      const now = new Date();
-      await api.stockIn.create({
-        date: now.toISOString().split('T')[0],
-        time: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-        item_code: entry.itemCode,
-        item_name: entry.itemName,
-        category: entry.category,
-        quantity: returnQty,
-        source: 'Return',
-        remarks: `Returned by ${entry.handoverTo || 'Unknown'}`
-      });
-
-      toast.success(`Successfully recorded return of ${returnQty} ${entry.unit || 'units'}`);
-      await fetchData(); // Refresh the list from the server
-      await fetchMasters();
-    } catch (err) {
-      toast.error('Failed to process return: ' + err.message);
-    }
-  };
 
   const fetchAllFilteredData = async () => {
     const params = buildQueryParams();
@@ -411,10 +372,10 @@ const StockOut = () => {
     exportToExcel(excelData, "StockOut", "stock_out.xlsx");
   };
 
+  const [recordedHandover, setRecordedHandover] = useState('');
   const handoverOptions = staffList.map(person => (
-    <option key={person.id} value={person.name} style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{person.name}</option>
+    <option key={person.id} value={person.id}>{staffLabel(person, staffList)}</option>
   ));
-  const savedHandoverIsMissing = newHandoverTo && !staffList.some(person => person.name === newHandoverTo);
 
   return (
     <div className="store-page" style={{ padding: '2rem', fontFamily: 'var(--font-sans)', backgroundColor: 'var(--surface-bg)', minHeight: '100%' }}>
@@ -431,7 +392,7 @@ const StockOut = () => {
         <button type="button" className={kitMode ? 'site-out-tab' : 'site-out-tab active'}
           aria-pressed={!kitMode} disabled={kitBusy} onClick={() => setKitMode(false)}>{t('Item Out')}</button>
         <button type="button" className={kitMode ? 'site-out-tab active' : 'site-out-tab'}
-          aria-pressed={kitMode} onClick={() => setKitMode(true)}>{t('Kit Out')}</button>
+          aria-pressed={kitMode} disabled={saving} onClick={() => setKitMode(true)}>{t('Kit Out')}</button>
       </div>
       {kitMode ? (
         <KitOutForm staff={staffList} stock={currentStockMap} onDispatched={refreshAfterKitDispatch}
@@ -456,10 +417,10 @@ const StockOut = () => {
             <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
               <input
                 type="date"
-                max={new Date().toISOString().split('T')[0]}
+                max={indiaNow().date}
                 value={newDate}
                 onChange={(e) => {
-                  const today = new Date().toISOString().split('T')[0];
+                  const today = indiaNow().date;
                   setNewDate(e.target.value > today ? today : e.target.value);
                 }}
                 style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)', fontWeight: '600' }}
@@ -474,8 +435,8 @@ const StockOut = () => {
                 type="time"
                 value={newTime}
                 onChange={(e) => {
-                  const today = new Date().toISOString().split('T')[0];
-                  const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                  const today = indiaNow().date;
+                  const now = indiaNow().time;
                   if (newDate === today && e.target.value > now) {
                     setNewTime(now);
                   } else {
@@ -575,7 +536,7 @@ const StockOut = () => {
               <Users size={18} color='var(--text-secondary)' />
               <SearchableSelect aria-label={t("Handover To")} className="stock-person-select" value={newHandoverTo} onValueChange={nextValue => setNewHandoverTo(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                 <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>-- Select --</option>
-                {savedHandoverIsMissing && <option value={newHandoverTo}>{newHandoverTo}</option>}
+                {editingId && recordedHandover && <option value="recorded">{recordedHandover}</option>}
                 {handoverOptions}
               </SearchableSelect>
             </div>
@@ -607,7 +568,7 @@ const StockOut = () => {
           <div className="form-actions" style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
             <button
               onClick={() => {
-                setNewTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+                setNewTime(indiaNow().time);
                 setNewItemCode('');
                 setNewItemName('');
                 setNewCategory('');
@@ -622,7 +583,7 @@ const StockOut = () => {
               {t('Cancel')}
             </button>
             <button
-              onClick={handleSaveDispatch}
+              disabled={saving} onClick={handleSaveDispatch}
               style={{
                 padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)',
                 color: '#ffffff', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem'
@@ -668,10 +629,10 @@ const StockOut = () => {
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--slate-100)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
                   <input
                     type="date"
-                    max={new Date().toISOString().split('T')[0]}
+                    max={indiaNow().date}
                     value={newDate}
                     onChange={(e) => {
-                      const today = new Date().toISOString().split('T')[0];
+                      const today = indiaNow().date;
                       setNewDate(e.target.value > today ? today : e.target.value);
                     }}
                     style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)', fontWeight: '600' }}
@@ -686,8 +647,8 @@ const StockOut = () => {
                     type="time"
                     value={newTime}
                     onChange={(e) => {
-                      const today = new Date().toISOString().split('T')[0];
-                      const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                      const today = indiaNow().date;
+                      const now = indiaNow().time;
                       if (newDate === today && e.target.value > now) {
                         setNewTime(now);
                       } else {
@@ -734,7 +695,7 @@ const StockOut = () => {
                   <Users size={18} color='var(--text-secondary)' />
                   <SearchableSelect aria-label={t("Handover To")} className="stock-person-select" value={newHandoverTo} onValueChange={nextValue => setNewHandoverTo(nextValue)} style={{ border: 'none', outline: 'none', padding: '0.75rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent', color: 'var(--text-primary)' }}>
                     <option value="">-- Select --</option>
-                    {savedHandoverIsMissing && <option value={newHandoverTo}>{newHandoverTo}</option>}
+                    {editingId && recordedHandover && <option value="recorded">{recordedHandover}</option>}
                     {handoverOptions}
                   </SearchableSelect>
                 </div>
@@ -777,7 +738,7 @@ const StockOut = () => {
                   {t('Cancel')}
                 </button>
                 <button
-                  onClick={handleSaveDispatch}
+                  disabled={saving} onClick={handleSaveDispatch}
                   style={{
                     padding: '0.6rem 1.5rem', borderRadius: '8px', border: 'none', backgroundColor: 'var(--primary-button)',
                     color: '#ffffff', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem'
@@ -902,7 +863,7 @@ const StockOut = () => {
               <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', color: 'var(--slate-600)', fontSize: '0.85rem' }}>From Date</label>
               <input
                 type="date"
-                max={toDate || new Date().toISOString().split('T')[0]}
+                max={toDate || indiaNow().date}
                 value={fromDate}
                 onChange={(e) => { setFromDate(e.target.value); setCurrentPage(1); }}
                 style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', height: '42px' }}
@@ -913,7 +874,7 @@ const StockOut = () => {
               <input
                 type="date"
                 min={fromDate}
-                max={new Date().toISOString().split('T')[0]}
+                max={indiaNow().date}
                 value={toDate}
                 onChange={(e) => { setToDate(e.target.value); setCurrentPage(1); }}
                 style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', height: '42px' }}

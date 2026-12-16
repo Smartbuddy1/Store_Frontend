@@ -1,3 +1,5 @@
+import { indiaNow, staffLabel } from '../utils/stockMovement';
+import useStockSave from '../utils/useStockSave';
 import React, { useEffect, useState } from 'react';
 import { Send } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -6,14 +8,13 @@ import { t } from '../utils/translator';
 import RequiredMark from './RequiredMark';
 import SearchableSelect from './SearchableSelect';
 
-const today = () => new Date().toLocaleDateString('sv-SE');
-const currentTime = () => new Date().toTimeString().slice(0, 5);
-
 export default function KitOutForm({ staff, stock, onDispatched, busy, setBusy }) {
   const [kits, setKits] = useState([]);
   const [status, setStatus] = useState('loading');
-  const [date, setDate] = useState(today);
-  const [time, setTime] = useState(currentTime);
+  const { save, createOnce } = useStockSave();
+  const [initialMovement] = useState(indiaNow);
+  const [date, setDate] = useState(initialMovement.date);
+  const [time, setTime] = useState(initialMovement.time);
   const [staffId, setStaffId] = useState('');
   const [kitId, setKitId] = useState('');
   const [kitQuantity, setKitQuantity] = useState('1');
@@ -59,7 +60,7 @@ export default function KitOutForm({ staff, stock, onDispatched, busy, setBusy }
     chooseKit('');
     setKitQuantity('1');
     setStaffId('');
-    setTime(currentTime());
+    setTime(indiaNow().time);
   }
 
   async function dispatch(event) {
@@ -75,20 +76,22 @@ export default function KitOutForm({ staff, stock, onDispatched, busy, setBusy }
       }
       overrides[id] = total;
     }
-    setBusy(true);
-    try {
-      await api.stockOut.dispatchKit({
-        date, time, kit_id: kit.id, staff_id: staffId, kit_item_ids: [...selected],
-        kit_quantity: count, quantity_overrides: overrides
-      });
-      toast.success(t('Selected kit items dispatched.'));
-      reset();
-      onDispatched();
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      setBusy(false);
-    }
+    return save(async () => {
+      setBusy(true);
+      try {
+        await createOnce(api.stockOut.dispatchKit, {
+          date, time, kit_id: kit.id, staff_id: staffId, kit_item_ids: [...selected],
+          kit_quantity: count, quantity_overrides: overrides
+        });
+        toast.success(t('Selected kit items dispatched.'));
+        reset();
+        onDispatched();
+      } catch (error) {
+        toast.error(error.message);
+      } finally {
+        setBusy(false);
+      }
+    });
   }
 
   return (
@@ -97,12 +100,12 @@ export default function KitOutForm({ staff, stock, onDispatched, busy, setBusy }
         <div className="entry-fields kit-out-fields">
           <div>
             <label className="form-label" htmlFor="kit-out-date">{t('Date')}<RequiredMark /></label>
-            <input className="form-input" id="kit-out-date" type="date" required max={today()}
+            <input className="form-input" id="kit-out-date" type="date" required max={indiaNow().date}
               value={date} onChange={event => setDate(event.target.value)} />
           </div>
           <div>
             <label className="form-label" htmlFor="kit-out-time">{t('Time')}<RequiredMark /></label>
-            <input className="form-input" id="kit-out-time" type="time" required max={date === today() ? currentTime() : undefined}
+            <input className="form-input" id="kit-out-time" type="time" required max={date === indiaNow().date ? indiaNow().time : undefined}
               value={time} onChange={event => setTime(event.target.value)} />
           </div>
           <div>
@@ -127,7 +130,7 @@ export default function KitOutForm({ staff, stock, onDispatched, busy, setBusy }
             <SearchableSelect id="kit-out-person" className="form-input" aria-label={t('Handover To')}
               value={staffId} onValueChange={setStaffId} required disabled={busy}>
               <option value="">{t('Select Name')}</option>
-              {staff.map(person => <option key={person.id} value={person.id}>{person.name}</option>)}
+              {staff.map(person => <option key={person.id} value={person.id}>{staffLabel(person, staff)}</option>)}
             </SearchableSelect>
           </div>
         </div>

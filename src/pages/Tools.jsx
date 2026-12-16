@@ -1,3 +1,4 @@
+import { staffLabel } from '../utils/stockMovement';
 import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark, { RequiredField } from '../components/RequiredMark';
@@ -15,6 +16,15 @@ const toolClock = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
   hourCycle: 'h23'
 });
+
+const laterReturnDate = log =>
+  log.returnTime && log.date && log.returnDate > log.date ? log.returnDate : '';
+
+const returnTimeText = (log, separator) => {
+  const time = formatTime12h(log.returnTime) || 'Pending';
+  const date = laterReturnDate(log);
+  return date ? time + separator + date : time;
+};
 
 const Tools = () => {
   const location = useLocation();
@@ -48,13 +58,13 @@ const Tools = () => {
 
   // States for Issue Form
   const [selectedTool, setSelectedTool] = useState('');
-  const [selectedHelper, setSelectedHelper] = useState('');
+  const [selectedStaffId, setSelectedStaffId] = useState('');
   const [issueTime, setIssueTime] = useState(() => toolClock.format(new Date()));
 
   // Edit Modal State
   const [editingLog, setEditingLog] = useState(null);
   const [editToolCode, setEditToolCode] = useState('');
-  const [editHelperName, setEditHelperName] = useState('');
+  const [editStaffId, setEditStaffId] = useState('');
   const [editIssueTime, setEditIssueTime] = useState('');
   const [editReturnTime, setEditReturnTime] = useState('');
   const [editStatus, setEditStatus] = useState('');
@@ -150,19 +160,19 @@ const Tools = () => {
 
   // Issue Tool
   const handleIssueTool = async () => {
-    if (!selectedTool || !selectedHelper || !issueTime) {
+    if (!selectedTool || !selectedStaffId || !issueTime) {
       alert(t('Please fill all mandatory fields.'));
       return;
     }
     try {
       await api.tools.issueTool({
         toolCode: selectedTool,
-        helperName: selectedHelper,
+        staffId: selectedStaffId,
         issueTime: issueTime
       });
       await fetchData();
       setSelectedTool('');
-      setSelectedHelper('');
+      setSelectedStaffId('');
       setIssueTime(toolClock.format(new Date()));
       toast.success('Tool issued successfully!');
     } catch (error) {
@@ -173,8 +183,8 @@ const Tools = () => {
   // Mark as Returned
   const handleMarkReturned = async (logId) => {
     try {
-      const { returnTime, status } = await api.tools.returnTool(logId);
-      setToolsLog(logs => logs.map(log => log.id === logId ? { ...log, returnTime, status } : log));
+      const { returnTime, returnDate, status } = await api.tools.returnTool(logId);
+      setToolsLog(logs => logs.map(log => log.id === logId ? { ...log, returnTime, returnDate, status } : log));
       toast.success('Marked as returned!');
     } catch (error) {
       toast.error('Failed to return tool: ' + error.message);
@@ -185,7 +195,7 @@ const Tools = () => {
   const handleOpenEdit = (log) => {
     setEditingLog(log);
     setEditToolCode(log.toolCode);
-    setEditHelperName(log.helperName);
+    setEditStaffId(staff.some(person => person.id === log.staffId) ? log.staffId : 'recorded');
     // Ensure time is in HH:MM format for input type="time"
     const normalizeTime = (t) => {
       if (!t) return '';
@@ -204,7 +214,7 @@ const Tools = () => {
     try {
       const body = {
         toolCode: editToolCode,
-        helperName: editHelperName,
+        ...(editStaffId === 'recorded' ? {} : { staffId: editStaffId }),
         issueTime: editIssueTime,
       };
       if (editStatus === 'RETURNED') body.returnTime = editReturnTime || null;
@@ -230,11 +240,14 @@ const Tools = () => {
   };
 
   const staffOptions = staff.map(person => (
-    <option key={person.id} value={person.name}>{person.name}{person.type && ` (${person.type})`}</option>
+    <option key={person.id} value={person.id}>{staffLabel(person, staff, true)}</option>
   ));
+  const recordedNames = [...new Set(toolsLog.filter(log =>
+    !staff.some(person => person.id === log.staffId)).map(log => log.helperName))];
   const filteredLogs = toolsLog.filter(log => {
     const matchesSearch = log.toolName.toLowerCase().includes(searchTerm.toLowerCase()) || log.toolCode.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesHelper = filterHelper === '' || log.helperName === filterHelper;
+    const matchesHelper = filterHelper === '' || log.staffId === filterHelper ||
+      (filterHelper === 'recorded:' + log.helperName && !staff.some(person => person.id === log.staffId));
     const matchesStatus = filterStatus === '' || log.status?.toUpperCase() === filterStatus.toUpperCase();
     return matchesSearch && matchesHelper && matchesStatus;
   });
@@ -247,7 +260,7 @@ const Tools = () => {
     const tableColumn = ["DATE", "TOOL CODE", "TOOL NAME", "NAME", "OUT TIME", "RETURN TIME", "STATUS"];
     const tableRows = [];
     filteredLogs.forEach(log => {
-      tableRows.push([log.date, log.toolCode, log.toolName, log.helperName, formatTime12h(log.issueTime), formatTime12h(log.returnTime) || 'Pending', log.status]);
+      tableRows.push([log.date, log.toolCode, log.toolName, log.helperName, formatTime12h(log.issueTime), returnTimeText(log, '\n'), log.status]);
     });
     await exportToPDF("Tools Tracking Report", tableColumn, tableRows, "tools_log.pdf");
   };
@@ -259,7 +272,7 @@ const Tools = () => {
       "TOOL NAME": log.toolName,
       "NAME": log.helperName,
       "OUT TIME": formatTime12h(log.issueTime),
-      "RETURN TIME": formatTime12h(log.returnTime) || 'Pending',
+      "RETURN TIME": returnTimeText(log, ' '),
       "STATUS": log.status
     }));
     exportToExcel(data, "ToolsTracking", "tools_log.xlsx");
@@ -292,9 +305,9 @@ const Tools = () => {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', color: 'var(--slate-600)', marginBottom: '0.4rem' }}>{t('Select Name')}<RequiredMark /></label>
-                <SearchableSelect required aria-label={t('Select Name')} value={editHelperName} onValueChange={setEditHelperName}
+                <SearchableSelect required aria-label={t('Select Name')} value={editStaffId} onValueChange={setEditStaffId}
                   style={{ width: '100%', padding: '0.65rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
-                  {editHelperName && !staff.some(person => person.name === editHelperName) && <option value={editHelperName}>{editHelperName}</option>}
+                  {!staff.some(person => person.id === editingLog.staffId) && <option value="recorded">{editingLog.helperName}</option>}
                   {staffOptions}
                 </SearchableSelect>
               </div>
@@ -486,7 +499,7 @@ const Tools = () => {
           <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--slate-600)', marginBottom: '0.5rem' }}>{t('Select Name')}<RequiredMark /></label>
           <div style={{ display: 'flex', alignItems: 'center', backgroundColor: 'var(--surface-bg)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '0 0.5rem' }}>
             <Users size={18} color='var(--slate-500)' />
-            <SearchableSelect required aria-label={t('Select Name')} value={selectedHelper} onValueChange={setSelectedHelper}
+            <SearchableSelect required aria-label={t('Select Name')} value={selectedStaffId} onValueChange={setSelectedStaffId}
               style={{ border: 'none', outline: 'none', padding: '0.65rem', width: '100%', fontSize: '0.95rem', backgroundColor: 'transparent' }}>
               <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{t('Select Name')}</option>
               {staffOptions}
@@ -523,6 +536,7 @@ const Tools = () => {
           style={{ padding: '0.65rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)', minWidth: '200px', cursor: 'pointer' }}>
           <option value="" style={{ backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>{t('All Names')}</option>
           {staffOptions}
+          {recordedNames.map(name => <option key={name} value={'recorded:' + name}>{name} (recorded)</option>)}
         </SearchableSelect>
 
         <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}
@@ -561,8 +575,15 @@ const Tools = () => {
                 </td>
                 <td data-label={t('RETURN TIME')} style={{ padding: '1.25rem 1rem' }}>
                   {log.returnTime ? (
-                    <span style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem' }}>
-                      {formatTime12h(log.returnTime)}
+                    <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
+                      <span style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success-text)', padding: '0.25rem 0.6rem', borderRadius: '4px', fontWeight: 'bold', fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+                        {formatTime12h(log.returnTime)}
+                      </span>
+                      {laterReturnDate(log) && (
+                        <time dateTime={log.returnDate} style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+                          {log.returnDate}
+                        </time>
+                      )}
                     </span>
                   ) : (
                     <span style={{ color: 'var(--slate-400)', fontStyle: 'italic', fontSize: '0.9rem' }}>Pending...</span>

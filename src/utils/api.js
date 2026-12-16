@@ -205,6 +205,12 @@ const api = {
     dispatchKit: (body) => apiFetch(`${BASE_URL}/stock-out/kit`, {
       method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(handleResponse),
+    dispatchSiteKit: (body) => apiFetch(`${BASE_URL}/stock-out/site-dispatch`, {
+      method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(body)
+    }).then(handleResponse),
+    deleteSiteDispatch: (ids) => apiFetch(`${BASE_URL}/stock-out/site-dispatch`, {
+      method: 'DELETE', headers: getAuthHeaders(), body: JSON.stringify({ ids })
+    }).then(handleResponse),
     update: (id, body) => apiFetch(`${BASE_URL}/stock-out/${id}`, {
       method: 'PUT', headers: getAuthHeaders(), body: JSON.stringify(body)
     }).then(handleResponse),

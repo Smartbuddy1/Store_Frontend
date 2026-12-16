@@ -402,7 +402,10 @@ const SiteOut = () => {
   const saveDispatch = async (event) => {
     event.preventDefault();
     const validItems = dispatchItems.filter(row => row.itemCode && Number(row.quantity) > 0);
-    if (validItems.length !== dispatchItems.length || !validItems.length) {
+    const invalid = edit
+      ? !formValues.itemCode || !(Number(formValues.quantity) > 0)
+      : validItems.length !== dispatchItems.length || !validItems.length;
+    if (invalid) {
       toast.error(t('Select an item and enter a valid quantity for every row.'));
       return;
     }

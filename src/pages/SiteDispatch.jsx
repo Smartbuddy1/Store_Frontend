@@ -1,3 +1,5 @@
+import useStockSave from '../utils/useStockSave';
+import { indiaNow, isFutureMovement, staffLabel } from '../utils/stockMovement';
 import SearchableSelect from '../components/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import RequiredMark from '../components/RequiredMark';
@@ -44,19 +46,16 @@ const SiteDispatch = () => {
 
   const [selectedKitId, setSelectedKitId] = useState('');
   const [kitQuantity, setKitQuantity] = useState(1);
-  const [handoverTo, setHandoverTo] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
-  const [time, setTime] = useState(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+  const [staffId, setStaffId] = useState('');
+  const [initialMovement] = useState(indiaNow);
+  const [date, setDate] = useState(initialMovement.date);
+  const [time, setTime] = useState(initialMovement.time);
+  const { saving: loading, save, createOnce } = useStockSave();
 
   const [checklist, setChecklist] = useState([]);
   const [isGenerated, setIsGenerated] = useState(false);
-  const [editingDispatchIds, setEditingDispatchIds] = useState(null);
-  const [loading, setLoading] = useState(false);
-
   const [dispatchHistory, setDispatchHistory] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
-
-  const [currentStockMap, setCurrentStockMap] = useState({});
 
   useEffect(() => {
     fetchData();
@@ -64,26 +63,19 @@ const SiteDispatch = () => {
 
   const fetchData = async () => {
     try {
-      const [kitsData, staffData, stockOutData, currentStockData] = await Promise.all([
+      const [kitsData, staffData, stockOutData] = await Promise.all([
         api.kits.getAll(),
         api.staff.getAssignable(),
-        api.stockOut.getAll(),
-        api.currentStock.getAll()
+        api.stockOut.getAll()
       ]);
       setKits(kitsData || []);
       setStaffList(staffData || []);
-
-      const stockMap = {};
-      (currentStockData || []).forEach(item => {
-        stockMap[item.item_code] = item.current_qty;
-      });
-      setCurrentStockMap(stockMap);
 
       const historyItems = (stockOutData || []).filter(item => item.remarks === 'Auto-dispatched via Site Dispatch');
 
       const grouped = {};
       historyItems.forEach(item => {
-        const key = `${item.date}-${item.time}-${item.purpose}-${item.handoverTo}`;
+        const key = `${item.date}-${item.time}-${item.purpose}-${item.staffId || item.handoverTo}`;
         if (!grouped[key]) {
           grouped[key] = {
             id: item.id,
@@ -127,7 +119,7 @@ const SiteDispatch = () => {
   };
 
   const handleGenerate = () => {
-    if (!selectedKitId || kitQuantity <= 0 || !handoverTo) {
+    if (!selectedKitId || !Number.isSafeInteger(kitQuantity) || kitQuantity <= 0 || !staffId) {
       alert('Please select a kit, valid quantity, and handover person.');
       return;
     }
@@ -136,33 +128,21 @@ const SiteDispatch = () => {
     if (!kit) return;
 
     // Generate checklist based on kit items and quantity
-    const list = kit.kitItems.map(ki => {
-      let requiredQty = ki.quantity * kitQuantity;
-      let displayUnit = ki.unit || ki.item.unit;
-      let baseQuantity = requiredQty;
-
-      if (ki.item.unit?.toLowerCase() === 'ltrs' || ki.item.unit?.toLowerCase() === 'ltr') {
-        if (ki.unit?.toLowerCase() === 'ml') {
-          baseQuantity = requiredQty / 1000;
-        }
-      } else if (ki.item.unit?.toLowerCase() === 'kgs' || ki.item.unit?.toLowerCase() === 'kg') {
-        if (ki.unit?.toLowerCase() === 'gms') {
-          baseQuantity = requiredQty / 1000;
-        }
-      }
-
-      return {
-        id: ki.id,
-        itemCode: ki.itemCode,
-        itemName: ki.item.itemName,
-        category: ki.item.categoryName,
-        unit: displayUnit,
-        baseUnit: ki.item.unit,
-        displayQty: requiredQty,
-        requiredQty: baseQuantity,
-        verified: false
-      };
-    });
+    if (!date || !time || isFutureMovement(date, time)) {
+      alert('Enter a valid date and time that is not in the future.');
+      return;
+    }
+    if (!kit.kitItems.length) {
+      alert('This kit has no items.');
+      return;
+    }
+    const list = kit.kitItems.map(line => ({
+      id: line.id,
+      itemCode: line.itemCode,
+      itemName: line.item.itemName,
+      unit: line.unit || line.item.unit,
+      displayQty: Number((line.quantity * kitQuantity).toPrecision(15))
+    }));
 
     setChecklist(list);
     setIsGenerated(true);
@@ -181,86 +161,32 @@ const SiteDispatch = () => {
     await exportToPDF(`Dispatch Checklist - ${kitName}`, tableColumn, rows, `checklist_${kitName.replace(/\s+/g, '_')}.pdf`);
   };
 
-  const handleDispatch = async () => {
-    // Ensure checklist is generated
-    if (checklist.length === 0) return;
-
-    // Check current stock for all items
-    for (const item of checklist) {
-      const available = currentStockMap[item.itemCode] || 0;
-      if (item.requiredQty > available) {
-        alert(t(`Cannot dispatch! Not enough stock for ${item.itemName} (${item.itemCode}). Required: ${item.requiredQty}, Available: ${available}`));
-        return;
-      }
-    }
-
-    setLoading(true);
+  const handleDispatch = () => save(async () => {
+    if (!checklist.length) return;
     try {
-      if (editingDispatchIds) {
-        await Promise.all(editingDispatchIds.map(id => api.stockOut.delete(id)));
-      }
-
-      // Bulk dispatch
-      await Promise.all(checklist.map(item => {
-        return api.stockOut.create({
-          date,
-          time,
-          item_code: item.itemCode,
-          item_name: item.itemName,
-          category: item.category,
-          quantity: item.requiredQty,
-          handover_to: handoverTo,
-          purpose: `Kit Dispatch: ${kits.find(k => k.id === selectedKitId)?.kitName} (Qty: ${kitQuantity})`,
-          remarks: 'Auto-dispatched via Site Dispatch'
-        });
-      }));
-
+      await createOnce(api.stockOut.dispatchSiteKit, {
+        date, time, staff_id: staffId, kit_id: selectedKitId, kit_quantity: kitQuantity,
+        kit_item_ids: checklist.map(item => item.id)
+      });
       alert('Dispatch successful!');
-
-      // Reset form
       setSelectedKitId('');
       setKitQuantity(1);
-      setHandoverTo('');
+      setStaffId('');
       setChecklist([]);
       setIsGenerated(false);
-      setEditingDispatchIds(null);
-      setDate(new Date().toISOString().split('T')[0]);
-      setTime(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
-
-      // Refresh history
-      fetchData();
-
+      const now = indiaNow();
+      setDate(now.date);
+      setTime(now.time);
+      await fetchData();
     } catch (error) {
-      console.error('Error in bulk dispatch:', error);
-      alert('Error during dispatch. Some items may not have been recorded.');
-    } finally {
-      setLoading(false);
+      alert('Dispatch could not be confirmed. ' + error.message);
     }
-  };
-
-  const handleEditDispatch = (item) => {
-    const kit = kits.find(k => k.kitName === item.itemName);
-    if (kit) {
-      setSelectedKitId(kit.id);
-    } else {
-      alert("The original kit name was not found. Please select the appropriate kit from the dropdown.");
-      setSelectedKitId('');
-    }
-
-    setKitQuantity(item.quantity);
-    setHandoverTo(item.handoverTo);
-    setDate(new Date(item.date).toISOString().split('T')[0]);
-    setTime(item.time);
-    setEditingDispatchIds(item.ids);
-    setIsGenerated(false);
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  });
 
   const handleDeleteDispatch = async (ids) => {
     if (window.confirm('Are you sure you want to delete this kit dispatch?')) {
       try {
-        await Promise.all(ids.map(id => api.stockOut.delete(id)));
+        await api.stockOut.deleteSiteDispatch(ids);
         fetchData();
         alert('Dispatch deleted successfully!');
       } catch (err) {
@@ -280,7 +206,7 @@ const SiteDispatch = () => {
     const tableRows = [];
     filteredHistory.forEach(item => {
       tableRows.push([
-        `${new Date(item.date).toLocaleDateString()} ${formatTime12h(item.time)}`.trimEnd(),
+        `${new Date(item.date).toLocaleDateString(undefined, { timeZone: 'Asia/Kolkata' })} ${formatTime12h(item.time)}`.trimEnd(),
         item.itemName,
         item.quantity,
         item.handoverTo || '-'
@@ -291,7 +217,7 @@ const SiteDispatch = () => {
 
   const handleExportExcel = () => {
     const data = filteredHistory.map(item => ({
-      "DATE": new Date(item.date).toLocaleDateString() + ' ' + item.time,
+      "DATE": new Date(item.date).toLocaleDateString(undefined, { timeZone: 'Asia/Kolkata' }) + ' ' + item.time,
       "ITEM NAME": item.itemName,
       "QUANTITY": item.quantity,
       "HANDOVER TO": item.handoverTo || '-'
@@ -321,10 +247,10 @@ const SiteDispatch = () => {
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Date')}<RequiredMark /></label>
             <input
               type="date"
-              max={new Date().toISOString().split('T')[0]}
+              max={indiaNow().date}
               value={date}
               onChange={(e) => {
-                const today = new Date().toISOString().split('T')[0];
+                const today = indiaNow().date;
                 setDate(e.target.value > today ? today : e.target.value);
               }}
               disabled={isGenerated}
@@ -337,8 +263,8 @@ const SiteDispatch = () => {
               type="time"
               value={time}
               onChange={(e) => {
-                const today = new Date().toISOString().split('T')[0];
-                const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                const today = indiaNow().date;
+                const now = indiaNow().time;
                 if (date === today && e.target.value > now) {
                   setTime(now);
                 } else {
@@ -367,10 +293,10 @@ const SiteDispatch = () => {
 
           <div>
             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.875rem' }}>{t('Handover To')}<RequiredMark /></label>
-            <SearchableSelect aria-label={t("Handover To")} value={handoverTo} onValueChange={nextValue => setHandoverTo(nextValue)} disabled={isGenerated} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
+            <SearchableSelect aria-label={t("Handover To")} value={staffId} onValueChange={setStaffId} disabled={isGenerated} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)', outline: 'none', backgroundColor: 'var(--surface-bg)', color: 'var(--text-primary)' }}>
               <option value="">-- Select --</option>
               {staffList.map(s => (
-                <option key={s.id} value={s.name}>{s.name}</option>
+                <option key={s.id} value={s.id}>{staffLabel(s, staffList)}</option>
               ))}
             </SearchableSelect>
           </div>
@@ -432,7 +358,7 @@ const SiteDispatch = () => {
 
           <div className="form-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '2rem' }}>
             <button
-              onClick={() => { setIsGenerated(false); setChecklist([]); }}
+              disabled={loading} onClick={() => { setIsGenerated(false); setChecklist([]); }}
               style={{ padding: '0.75rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'transparent', color: 'var(--text-primary)', fontWeight: '600', cursor: 'pointer' }}
             >
               {t('Cancel')}
@@ -504,7 +430,7 @@ const SiteDispatch = () => {
                 filteredHistory.map((item) => (
                   <tr key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                     <td data-label={t('Date & Time')} style={{ padding: '1rem', color: 'var(--slate-700)' }}>
-                      <span className="record-date">{new Date(item.date).toLocaleDateString()} <span style={{ color: 'var(--slate-400)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>{formatTime12h(item.time)}</span></span>
+                      <span className="record-date">{new Date(item.date).toLocaleDateString(undefined, { timeZone: 'Asia/Kolkata' })} <span style={{ color: 'var(--slate-400)', fontSize: '0.85rem', marginLeft: '0.5rem' }}>{formatTime12h(item.time)}</span></span>
                     </td>
                     <td data-label={t('Item Name')} style={{ padding: '1rem', color: 'var(--slate-900)', fontWeight: '500' }}>
                       {item.itemName} <span style={{ color: 'var(--slate-400)', fontSize: '0.8rem', display: 'block' }}>{item.itemCode}</span>
